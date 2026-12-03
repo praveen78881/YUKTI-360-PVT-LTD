@@ -8,9 +8,9 @@ export function OtpGate({
   onCancel: () => void;
 }) {
   return (
-    <div className="mx-auto max-w-sm rounded-xl border border-gray-200 bg-white p-5 text-center">
-      <p className="text-sm font-semibold text-gray-900">Enter the OTP</p>
-      <p className="mt-1 text-xs text-gray-500">Sent to the taxpayer's registered mobile/email.</p>
+    <div className="mx-auto max-w-sm rounded-xl border border-[var(--sand)] bg-white p-5 text-center">
+      <p className="text-sm font-semibold text-[var(--ink)]">Enter the OTP</p>
+      <p className="mt-1 text-xs text-[var(--ink-3)]">Sent to the taxpayer's registered mobile/email.</p>
       <div className="mt-3 flex gap-2">
         <input
           value={otp}
@@ -20,7 +20,7 @@ export function OtpGate({
           maxLength={8}
           inputMode="numeric"
           autoFocus
-          className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          className="flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]"
         />
         <button
           type="button"
@@ -30,7 +30,7 @@ export function OtpGate({
           Verify
         </button>
       </div>
-      <button type="button" onClick={onCancel} className="mt-3 text-xs text-gray-400 hover:text-gray-600">
+      <button type="button" onClick={onCancel} className="mt-3 text-xs text-[var(--ink-3)] hover:text-[var(--ink-2)]">
         Cancel
       </button>
     </div>

@@ -1,11 +1,10 @@
 'use client';
 
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Columns3, ChevronDown } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
 import { computeCashBook, type CashBookRow } from '@/lib/accounting/cashBookCompute';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { CashBookFormat } from '@/components/formats/CashBookFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -23,6 +22,8 @@ export default function CashBookPage() {
   const [toDate, setToDate] = useState(fy.end);
   const [cbType, setCbType] = useState<'single' | 'double' | 'triple'>('double');
   const [showNewEntry, setShowNewEntry] = useState(false);
+  const [showColMenu, setShowColMenu] = useState(false);
+  const colMenuRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
 
   const { entries, loading, createEntry } = useJournalEntries({
@@ -57,10 +58,19 @@ export default function CashBookPage() {
     if (changed) rangeExpanded.current = true;
   }, [allRange, fromDate, toDate]);
 
+  useEffect(() => {
+    if (!showColMenu) return;
+    const close = (e: MouseEvent) => { if (colMenuRef.current && !colMenuRef.current.contains(e.target as Node)) setShowColMenu(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowColMenu(false); };
+    window.addEventListener('mousedown', close);
+    window.addEventListener('keydown', esc);
+    return () => { window.removeEventListener('mousedown', close); window.removeEventListener('keydown', esc); };
+  }, [showColMenu]);
+
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -98,61 +108,74 @@ export default function CashBookPage() {
 
   return (
     <div>
-      <PageHeader title="Cash Book" description="Cash and bank transactions">
-        <div className="flex flex-col gap-2 items-end">
+      {/* toolbar */}
+      <div className="flex items-center gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(from, to) => { setFromDate(from); setToDate(to); }}
             allRange={allRange}
           />
-          <div className="flex items-center gap-2">
-            <button onClick={() => setShowNewEntry(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-              <Plus className="h-3.5 w-3.5" /> New Entry
-            </button>
-            <ExportButtons
-              title="Cash Book"
-              companyName={company.name}
-              entityType={entityLabel}
-              dateRange={`${fromDate} to ${toDate}`}
-              columns={exportColumns}
-              data={exportData}
-              pdfOrientation="landscape"
-              onPdf={() =>
-                exportElementAsImagePDF({
-                  element: printRef.current,
-                  title: 'Cash Book',
-                  orientation: 'landscape',
-                })
-              }
-            />
-          </div>
         </div>
-      </PageHeader>
-
-      <div className="flex items-center gap-1 mb-4">
-        {(['single', 'double', 'triple'] as const).map(t => (
+        <div className="relative" ref={colMenuRef}>
           <button
-            key={t}
-            onClick={() => setCbType(t)}
-            className={`h-7 px-3 text-xs font-semibold rounded-lg border transition-all ${
-              cbType === t
-                ? 'bg-blue-600 text-white border-blue-600'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300'
-            }`}
+            type="button"
+            onClick={() => setShowColMenu(v => !v)}
+            className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors"
           >
-            {t === 'single' ? 'Single Column' : t === 'double' ? 'Double Column' : 'Triple Column'}
+            <Columns3 className="h-3.5 w-3.5" /> Column
+            <ChevronDown className="h-3 w-3 ml-0.5" />
           </button>
-        ))}
+          {showColMenu && (
+            <div className="absolute left-0 mt-1 w-40 bg-white border border-[var(--sand)] rounded-xl shadow-xl z-30 p-1.5">
+              {(['single', 'double', 'triple'] as const).map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => { setCbType(t); setShowColMenu(false); }}
+                  className={`w-full h-8 px-2.5 text-left text-xs font-medium rounded-lg flex items-center gap-2.5 transition-colors hover:bg-[rgba(23,69,127,0.06)] ${
+                    cbType === t
+                      ? 'text-[var(--ink)] font-semibold'
+                      : 'text-[var(--ink)]'
+                  }`}
+                >
+                  {t === 'single' ? 'Single Column' : t === 'double' ? 'Double Column' : 'Triple Column'}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <button onClick={() => setShowNewEntry(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors">
+            <Plus className="h-3.5 w-3.5" /> New Entry
+          </button>
+          <ExportButtons
+            title="Cash Book"
+            companyName={company.name}
+            entityType={entityLabel}
+            dateRange={`${fromDate} to ${toDate}`}
+            columns={exportColumns}
+            data={exportData}
+            pdfOrientation="landscape"
+            onPdf={() =>
+              exportElementAsImagePDF({
+                element: printRef.current,
+                title: 'Cash Book',
+                orientation: 'landscape',
+              })
+            }
+          />
+        </div>
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : cashBook.receipts.length === 0 && cashBook.payments.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No cash/bank transactions found for this period.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No cash/bank transactions found for this period.</p>
         </div>
       ) : (
         <div ref={printRef}>

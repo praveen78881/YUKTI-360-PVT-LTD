@@ -212,7 +212,7 @@ export function QuickOpen({ companyId }: { companyId: string }) {
   return (
     <div className="relative">
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-3)] pointer-events-none" />
         <input
           ref={inputRef}
           value={query}
@@ -221,12 +221,12 @@ export function QuickOpen({ companyId }: { companyId: string }) {
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={onKeyDown}
           placeholder="Search & open… try 'tall' → Tally, 'bal' → Balance Sheet, 'gst'…"
-          className="w-full h-12 pl-11 pr-4 text-sm bg-white border border-gray-200 rounded-2xl shadow-[0_10px_30px_-16px_rgba(8,40,48,0.25)] focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20 placeholder:text-gray-400 transition-colors"
+          className="w-full h-12 pl-11 pr-4 text-sm bg-white border border-[var(--sand)] rounded-2xl shadow-[0_10px_30px_-16px_rgba(8,40,48,0.25)] focus:outline-none focus:border-[var(--navy)] focus:ring-2 focus:ring-[var(--navy)]/20 placeholder:text-[var(--ink-3)] transition-colors"
         />
       </div>
 
       {open && matches.length > 0 && (
-        <div className="absolute z-30 mt-2 w-full rounded-2xl border border-gray-100 bg-white shadow-[0_28px_60px_-22px_rgba(8,40,48,0.30)] overflow-hidden py-1.5">
+        <div className="absolute z-30 mt-2 w-full rounded-2xl border border-[var(--cream)] bg-white shadow-[0_28px_60px_-22px_rgba(8,40,48,0.30)] overflow-hidden py-1.5">
           {matches.map((d, i) => (
             <button
               key={d.path}
@@ -234,16 +234,16 @@ export function QuickOpen({ companyId }: { companyId: string }) {
               onMouseDown={(e) => { e.preventDefault(); go(d); }}
               onMouseEnter={() => setActive(i)}
               className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors ${
-                i === active ? 'bg-blue-50' : 'hover:bg-gray-50'
+                i === active ? 'bg-[var(--cream)]' : 'hover:bg-[var(--cream-2)]'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <span className={`text-sm font-semibold truncate ${i === active ? 'text-blue-700' : 'text-gray-800'}`}>{d.label}</span>
-                {d.section && <span className="text-[10px] font-bold uppercase tracking-wider text-gray-300 shrink-0">{d.section}</span>}
+                <span className={`text-sm font-semibold truncate ${i === active ? 'text-[var(--navy-2)]' : 'text-[var(--ink)]'}`}>{d.label}</span>
+                {d.section && <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--sand-2)] shrink-0">{d.section}</span>}
               </span>
               {i === active
-                ? <CornerDownLeft className="h-3.5 w-3.5 text-blue-500 shrink-0" />
-                : <ArrowRight className="h-3.5 w-3.5 text-gray-300 shrink-0" />}
+                ? <CornerDownLeft className="h-3.5 w-3.5 text-[var(--navy)] shrink-0" />
+                : <ArrowRight className="h-3.5 w-3.5 text-[var(--sand-2)] shrink-0" />}
             </button>
           ))}
         </div>

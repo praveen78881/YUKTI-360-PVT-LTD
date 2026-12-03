@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { computeGSTR3BFromInvoices } from '@/lib/accounting/gstComputeFromInvoices';
 import { listInvoicesV2, listPurchaseInvoices } from '@/lib/accounting/gstInvoices';
@@ -72,7 +71,7 @@ function diffMonth(before: Gstr3bMonthData, after: Gstr3bMonthData): Partial<Gst
 }
 
 const STATUS_STYLE: Record<string, string> = {
-  draft: 'border-gray-200 bg-gray-100 text-gray-600',
+  draft: 'border-[var(--sand)] bg-[var(--cream)] text-[var(--ink-2)]',
   imported: 'border-amber-200 bg-amber-50 text-amber-700',
   filed: 'border-green-200 bg-green-50 text-green-700',
 };
@@ -88,13 +87,13 @@ const hhmm = (iso: string) => {
    defined inline they would remount (and drop focus) on every keystroke. */
 function EditCell({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   return (
-    <td className="border-l border-gray-100 p-0">
+    <td className="border-l border-[var(--cream)] p-0">
       <input
         type="number"
         value={value === 0 ? '' : value}
         placeholder="0"
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-        className="h-full w-full min-w-[150px] bg-transparent px-2 py-1.5 text-right font-mono text-[11px] tabular-nums text-gray-800 placeholder:text-gray-300 focus:bg-blue-50/60 focus:outline-none"
+        className="h-full w-full min-w-[150px] bg-transparent px-2 py-1.5 text-right font-mono text-[11px] tabular-nums text-[var(--ink)] placeholder:text-[var(--sand-2)] focus:bg-[var(--cream)]/60 focus:outline-none"
       />
     </td>
   );
@@ -102,7 +101,7 @@ function EditCell({ value, onChange }: { value: number; onChange: (v: number) =>
 
 function RoCell({ value, bold = false }: { value: number; bold?: boolean }) {
   return (
-    <td className={`min-w-[150px] border-l border-gray-100 px-2 py-1.5 text-right font-mono text-[11px] tabular-nums whitespace-nowrap ${bold ? 'font-bold text-gray-900' : 'text-gray-500'}`}>
+    <td className={`min-w-[150px] border-l border-[var(--cream)] px-2 py-1.5 text-right font-mono text-[11px] tabular-nums whitespace-nowrap ${bold ? 'font-bold text-[var(--ink)]' : 'text-[var(--ink-3)]'}`}>
       {fmt(value)}
     </td>
   );
@@ -230,7 +229,7 @@ export default function GSTR3BPage() {
   }, [months]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const periodOf = (mi: number) => {
@@ -542,65 +541,63 @@ export default function GSTR3BPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="GSTR-3B" description="Summary report — month-wise return matrix with portal JSON export">
-        <div className="flex flex-col items-end gap-2">
-          <div className="flex items-center gap-2">
-            <div className="flex overflow-hidden rounded-lg border border-gray-200">
-              {([['month', 'Monthly'], ['quarter', 'Quarterly'], ['year', 'Yearly']] as const).map(([v, label]) => (
-                <button
-                  key={v}
-                  type="button"
-                  onClick={() => setView(v)}
-                  className={`px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
-                >
-                  {label}
-                </button>
+      <div className="flex flex-col items-end gap-2 mb-4">
+        <div className="flex items-center gap-2">
+          <div className="flex overflow-hidden rounded-lg border border-[var(--sand)]">
+            {([['month', 'Monthly'], ['quarter', 'Quarterly'], ['year', 'Yearly']] as const).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setView(v)}
+                className={`px-3 py-1.5 text-sm font-semibold transition-colors ${view === v ? 'bg-[var(--navy)] text-white' : 'bg-white text-[var(--ink-2)] hover:bg-[var(--cream-2)]'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {view === 'month' && (
+            <select value={jsonMonth} onChange={(e) => setJsonMonth(Number(e.target.value))} className="rounded-lg border border-[var(--sand)] px-3 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+              {MONTHS.map((label, mi) => (
+                <option key={label} value={mi}>{label} {fyMonth(startYear, mi).year}</option>
               ))}
-            </div>
-            {view === 'month' && (
-              <select value={jsonMonth} onChange={(e) => setJsonMonth(Number(e.target.value))} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-                {MONTHS.map((label, mi) => (
-                  <option key={label} value={mi}>{label} {fyMonth(startYear, mi).year}</option>
-                ))}
-              </select>
-            )}
-            {view === 'quarter' && (
-              <select value={qSel} onChange={(e) => setQSel(Number(e.target.value))} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-                <option value={0}>Q1 (Apr–Jun)</option>
-                <option value={1}>Q2 (Jul–Sep)</option>
-                <option value={2}>Q3 (Oct–Dec)</option>
-                <option value={3}>Q4 (Jan–Mar)</option>
-              </select>
-            )}
-            <select value={fyLabel} onChange={(e) => setFyLabel(e.target.value)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-              {fys.map((f) => <option key={f.label} value={f.label}>FY {f.label}</option>)}
             </select>
-            <button type="button" onClick={loadFromBooks} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-              <BookOpen className="h-4 w-4" /> Load from books
-            </button>
-          </div>
-          <div className="flex items-center gap-2">
-            {view !== 'month' && (
-              <select value={jsonMonth} onChange={(e) => setJsonMonth(Number(e.target.value))} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-                {MONTHS.map((label, mi) => {
-                  const { year } = fyMonth(startYear, mi);
-                  return <option key={label} value={mi}>{label} {year}</option>;
-                })}
-              </select>
-            )}
-            <button type="button" onClick={downloadJson} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700">
-              <FileDown className="h-4 w-4" /> Download JSON{view === 'month' ? ` — ${MONTHS[jsonMonth]}` : ''}
-            </button>
-          </div>
+          )}
+          {view === 'quarter' && (
+            <select value={qSel} onChange={(e) => setQSel(Number(e.target.value))} className="rounded-lg border border-[var(--sand)] px-3 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+              <option value={0}>Q1 (Apr–Jun)</option>
+              <option value={1}>Q2 (Jul–Sep)</option>
+              <option value={2}>Q3 (Oct–Dec)</option>
+              <option value={3}>Q4 (Jan–Mar)</option>
+            </select>
+          )}
+          <select value={fyLabel} onChange={(e) => setFyLabel(e.target.value)} className="rounded-lg border border-[var(--sand)] px-3 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+            {fys.map((f) => <option key={f.label} value={f.label}>FY {f.label}</option>)}
+          </select>
+          <button type="button" onClick={loadFromBooks} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-sm font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">
+            <BookOpen className="h-4 w-4" /> Load from books
+          </button>
         </div>
-      </PageHeader>
+        <div className="flex items-center gap-2">
+          {view !== 'month' && (
+            <select value={jsonMonth} onChange={(e) => setJsonMonth(Number(e.target.value))} className="rounded-lg border border-[var(--sand)] px-3 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+              {MONTHS.map((label, mi) => {
+                const { year } = fyMonth(startYear, mi);
+                return <option key={label} value={mi}>{label} {year}</option>;
+              })}
+            </select>
+          )}
+          <button type="button" onClick={downloadJson} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)]">
+            <FileDown className="h-4 w-4" /> Download JSON{view === 'month' ? ` — ${MONTHS[jsonMonth]}` : ''}
+          </button>
+        </div>
+      </div>
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-gray-50/60 px-4 py-2.5">
-          <p className="text-xs font-semibold text-gray-700">
-            Name: <span className="text-gray-900">{company.name}</span>
-            <span className="mx-2 text-gray-300">|</span>
-            GSTIN: <span className="font-mono text-gray-900">{gstin || '—'}</span>
+      <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--sand)] bg-[var(--cream-2)]/60 px-4 py-2.5">
+          <p className="text-xs font-semibold text-[var(--ink-2)]">
+            Name: <span className="text-[var(--ink)]">{company.name}</span>
+            <span className="mx-2 text-[var(--sand-2)]">|</span>
+            GSTIN: <span className="font-mono text-[var(--ink)]">{gstin || '—'}</span>
           </p>
           <div className="flex flex-wrap items-center justify-end gap-3">
             {savedAt && (
@@ -608,7 +605,7 @@ export default function GSTR3BPage() {
                 <CheckCircle className="h-3 w-3" /> Saved {savedAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
               </span>
             )}
-            <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-3)]">
               GSTR-3B Summary Report ({startYear}-{startYear + 1}) · {view === 'month' ? `${MONTHS[jsonMonth]} ${fyMonth(startYear, jsonMonth).year}` : view === 'quarter' ? `Q${qSel + 1}` : 'Full Year'}
             </p>
 
@@ -619,15 +616,15 @@ export default function GSTR3BPage() {
                 type="button"
                 onClick={() => setSrcOpen((o) => !o)}
                 disabled={!!running}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-60"
               >
                 {running ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                 Fill {monthLabel(jsonMonth)} from
-                <ChevronDown className="h-3.5 w-3.5 text-gray-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-3)]" />
               </button>
               {srcOpen && (
-                <div className="absolute right-0 z-40 mt-1 w-80 overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-lg">
-                  <p className="border-b border-gray-100 bg-gray-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                <div className="absolute right-0 z-40 mt-1 w-80 overflow-hidden rounded-lg border border-[var(--sand)] bg-white text-left shadow-lg">
+                  <p className="border-b border-[var(--cream)] bg-[var(--cream-2)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
                     Source for {monthLabel(jsonMonth)}
                   </p>
                   {GSTR3B_SOURCES.map((entry) => (
@@ -636,20 +633,20 @@ export default function GSTR3BPage() {
                       type="button"
                       onClick={() => void runSource(entry)}
                       disabled={!!running}
-                      className="flex w-full items-start gap-2 border-b border-gray-50 px-3 py-2 text-left hover:bg-blue-50/60 disabled:opacity-60"
+                      className="flex w-full items-start gap-2 border-b border-[var(--cream-2)] px-3 py-2 text-left hover:bg-[var(--cream)]/60 disabled:opacity-60"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[11px] font-semibold text-gray-800">{entry.label}</span>
-                        <span className="block text-[10px] leading-snug text-gray-500">{entry.hint}</span>
+                        <span className="block text-[11px] font-semibold text-[var(--ink)]">{entry.label}</span>
+                        <span className="block text-[10px] leading-snug text-[var(--ink-3)]">{entry.hint}</span>
                       </span>
                       <span className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${
-                        entry.online ? 'bg-blue-50 text-blue-700' : 'bg-green-50 text-green-700'
+                        entry.online ? 'bg-[var(--cream)] text-[var(--navy-2)]' : 'bg-green-50 text-green-700'
                       }`}>
                         {entry.online ? 'Portal' : 'Offline'}
                       </span>
                     </button>
                   ))}
-                  <p className="px-3 py-1.5 text-[10px] leading-snug text-gray-500">
+                  <p className="px-3 py-1.5 text-[10px] leading-snug text-[var(--ink-3)]">
                     {sessionState === 'active'
                       ? 'GST portal connected.'
                       : 'No portal session — anything already downloaded still works offline; a source that truly needs the portal will offer to connect.'}
@@ -662,25 +659,25 @@ export default function GSTR3BPage() {
         </div>
 
         {/* Per-month status + provenance: which source last filled this month. */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-gray-100 bg-white px-4 py-1.5 text-[10px]">
-          <span className="font-semibold text-gray-500">{monthLabel(jsonMonth)}</span>
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--cream)] bg-white px-4 py-1.5 text-[10px]">
+          <span className="font-semibold text-[var(--ink-3)]">{monthLabel(jsonMonth)}</span>
           <span className={`rounded border px-1.5 py-0.5 font-bold uppercase tracking-wide ${STATUS_STYLE[selStatus] ?? STATUS_STYLE.draft}`}>
             {selStatus}
           </span>
-          {selRec?.arn && <span className="font-mono text-gray-500">ARN {selRec.arn}</span>}
+          {selRec?.arn && <span className="font-mono text-[var(--ink-3)]">ARN {selRec.arn}</span>}
           {selApplied.length === 0 ? (
-            <span className="text-gray-400">No source applied yet — edit any cell, or fill the month from a source.</span>
+            <span className="text-[var(--ink-3)]">No source applied yet — edit any cell, or fill the month from a source.</span>
           ) : (
             <>
-              <span className="text-gray-400">filled by</span>
+              <span className="text-[var(--ink-3)]">filled by</span>
               {selApplied.map((a) => (
                 <span
                   key={a.source}
                   title={a.notes || undefined}
-                  className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 font-medium text-gray-600"
+                  className="rounded-full border border-[var(--sand)] bg-[var(--cream-2)] px-2 py-0.5 font-medium text-[var(--ink-2)]"
                 >
                   {SOURCE_LABELS[a.source] ?? a.source}
-                  <span className="ml-1 text-gray-400">· {hhmm(a.at)}</span>
+                  <span className="ml-1 text-[var(--ink-3)]">· {hhmm(a.at)}</span>
                 </span>
               ))}
             </>
@@ -688,7 +685,7 @@ export default function GSTR3BPage() {
         </div>
 
         {view !== 'month' && (
-          <div className="border-b border-blue-100 bg-blue-50/60 px-4 py-1.5 text-[11px] text-blue-700">
+          <div className="border-b border-[var(--sand)] bg-[var(--cream)]/60 px-4 py-1.5 text-[11px] text-[var(--navy-2)]">
             Total column sums the {view === 'quarter' ? 'quarter' : 'year'} — except Opening ITC (period&apos;s opening balance) and Closing ITC (period&apos;s closing balance).
           </div>
         )}
@@ -696,38 +693,38 @@ export default function GSTR3BPage() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-[11px]">
             <thead>
-              <tr className="bg-gray-100/80 text-gray-600">
-                <th className="sticky left-0 z-10 min-w-[130px] border-b border-gray-200 bg-gray-100 px-3 py-2 text-left font-bold uppercase tracking-wider">Section</th>
-                <th className="sticky left-[130px] z-10 min-w-[260px] border-b border-gray-200 bg-gray-100 px-3 py-2 text-left font-bold uppercase tracking-wider">Particulars</th>
+              <tr className="bg-[var(--cream)]/80 text-[var(--ink-2)]">
+                <th className="sticky left-0 z-10 min-w-[130px] border-b border-[var(--sand)] bg-[var(--cream)] px-3 py-2 text-left font-bold uppercase tracking-wider">Section</th>
+                <th className="sticky left-[130px] z-10 min-w-[260px] border-b border-[var(--sand)] bg-[var(--cream)] px-3 py-2 text-left font-bold uppercase tracking-wider">Particulars</th>
                 {visibleMonths.map((mi) => (
-                  <th key={mi} className="min-w-[150px] border-b border-l border-gray-200 px-2 py-2 text-right font-bold whitespace-nowrap">
+                  <th key={mi} className="min-w-[150px] border-b border-l border-[var(--sand)] px-2 py-2 text-right font-bold whitespace-nowrap">
                     {MONTHS[mi]} {fyMonth(startYear, mi).year}
                   </th>
                 ))}
                 {view !== 'month' && (
-                  <th className="min-w-[150px] border-b border-l-2 border-gray-300 px-2 py-2 text-right font-bold whitespace-nowrap">
+                  <th className="min-w-[150px] border-b border-l-2 border-[var(--sand-2)] px-2 py-2 text-right font-bold whitespace-nowrap">
                     {view === 'quarter' ? 'Quarter Total' : 'FY Total'}
                   </th>
                 )}
               </tr>
             </thead>
             {sections.map((sec) => (
-              <tbody key={sec.title} className="border-t-2 border-gray-200">
+              <tbody key={sec.title} className="border-t-2 border-[var(--sand)]">
                 {sec.rows.map((row, ri) => (
-                  <tr key={row.label + ri} className={row.isTotal ? 'bg-gray-50 font-semibold' : 'hover:bg-blue-50/20'}>
+                  <tr key={row.label + ri} className={row.isTotal ? 'bg-[var(--cream-2)] font-semibold' : 'hover:bg-[var(--cream)]/20'}>
                     {ri === 0 && (
-                      <td rowSpan={sec.rows.length} className="sticky left-0 z-10 w-[130px] border-b border-gray-100 bg-white px-3 py-1.5 align-top text-[10px] font-bold uppercase tracking-wide text-gray-500">
+                      <td rowSpan={sec.rows.length} className="sticky left-0 z-10 w-[130px] border-b border-[var(--cream)] bg-white px-3 py-1.5 align-top text-[10px] font-bold uppercase tracking-wide text-[var(--ink-3)]">
                         {sec.title}
                       </td>
                     )}
-                    <td className="sticky left-[130px] z-10 border-b border-gray-100 bg-white px-3 py-1.5 text-gray-700">{row.label}</td>
+                    <td className="sticky left-[130px] z-10 border-b border-[var(--cream)] bg-white px-3 py-1.5 text-[var(--ink-2)]">{row.label}</td>
                     {visibleMonths.map((mi) =>
                       row.set && !row.isTotal && !(sec.title === 'Opening ITC Balance' && mi > 0)
                         ? <EditCell key={mi} value={row.get(mi)} onChange={(v) => row.set!(mi, v)} />
                         : <RoCell key={mi} value={row.get(mi)} bold={!!row.isTotal} />
                     )}
                     {view !== 'month' && (
-                      <td className={`min-w-[150px] border-b border-gray-100 border-l-2 border-l-gray-300 px-2 py-1.5 text-right font-mono tabular-nums whitespace-nowrap ${row.isTotal ? 'font-bold text-gray-900' : 'font-semibold text-gray-700'}`}>
+                      <td className={`min-w-[150px] border-b border-[var(--cream)] border-l-2 border-l-gray-300 px-2 py-1.5 text-right font-mono tabular-nums whitespace-nowrap ${row.isTotal ? 'font-bold text-[var(--ink)]' : 'font-semibold text-[var(--ink-2)]'}`}>
                         {fmt(aggValue(row, visibleMonths))}
                       </td>
                     )}
@@ -739,7 +736,7 @@ export default function GSTR3BPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-relaxed text-blue-800">
+      <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream)] px-4 py-3 text-xs leading-relaxed text-[var(--navy-2)]">
         <p className="font-semibold">Portal JSON mapping</p>
         <p className="mt-1">
           Download JSON produces the official GSTR-3B save payload for the selected month — <span className="font-mono">sup_details</span> (3.1 a–e),

@@ -462,12 +462,12 @@ export const Sidebar = React.memo(function Sidebar(_props: SidebarProps) {
 
               {groups.map((group) => {
                 if (group.standalone && group.items[0]) {
-                  return <div key={group.heading} className="mt-0.5">{navItemLink(group.items[0], undefined, true)}</div>;
+                  return <div key={group.heading} className="mt-1">{navItemLink(group.items[0], undefined, true)}</div>;
                 }
                 const open = isGroupOpen(group.heading);
                 const GIcon = groupIcon(group.heading);
                 return (
-                  <div key={group.heading} className="mt-0.5">
+                  <div key={group.heading} className="mt-1">
                     <button
                       type="button"
                       className="nav-group-row gap-2.5"
@@ -494,7 +494,7 @@ export const Sidebar = React.memo(function Sidebar(_props: SidebarProps) {
               {showWorkspace && (() => {
                 const open = isGroupOpen('WORKSPACE');
                 return (
-                  <div className="mt-0.5" onContextMenu={openWorkspaceBg}>
+                  <div className="mt-1" onContextMenu={openWorkspaceBg}>
                     <div className="flex items-center">
                       <button
                         type="button"
@@ -532,7 +532,7 @@ export const Sidebar = React.memo(function Sidebar(_props: SidebarProps) {
         </nav>
 
         {/* Footer — settings / sign out */}
-        <div className="px-2 pt-2 pb-2.5 shrink-0 shadow-[0_-1px_0_rgba(212,226,240,0.7)]">
+        <div className="px-2 pt-2 pb-2.5 shrink-0 border-t border-[rgba(23,69,127,0.08)]">
           {userEmail && (
             <p className="px-2.5 pb-1.5 text-[11px] font-medium text-[var(--ink-3)] truncate" title={userEmail}>{userEmail}</p>
           )}

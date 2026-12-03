@@ -44,7 +44,7 @@ export function RegisterFormat({
       const href = linkColumns?.find(lc => lc.key === col.key)?.getHref(row)
         ?? (getRowHref ? getRowHref(row) : '#');
       return (
-        <Link to={href} className="text-blue-600 hover:underline font-medium">
+        <Link to={href} className="text-[var(--navy)] hover:underline font-medium">
           {formatted}
         </Link>
       );
@@ -53,27 +53,27 @@ export function RegisterFormat({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+    <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-        <p className="text-[11px] text-gray-400 uppercase tracking-wide">{companyName}</p>
-        <h3 className="text-base font-bold text-gray-900 mt-0.5">{title}</h3>
-        {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+      <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+        <p className="text-[11px] text-white/60 uppercase tracking-wide">{companyName}</p>
+        <h3 className="text-base font-bold text-white mt-0.5 uppercase tracking-wide">{title}</h3>
+        {subtitle && <p className="text-xs text-white/60 mt-0.5">{subtitle}</p>}
       </div>
 
       {data.length === 0 ? (
         <div className="text-center py-14">
-          <p className="text-sm text-gray-400">{emptyMessage}</p>
+          <p className="text-sm text-[var(--ink-3)]">{emptyMessage}</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-200">
+              <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                 {columns.map(col => (
                   <th
                     key={col.key}
-                    className={`px-3 py-2.5 text-[11px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap border-r border-gray-100 last:border-r-0 ${
+                    className={`px-3 py-2.5 text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap border-r border-[rgba(23,69,127,0.10)] last:border-r-0 ${
                       col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
                     } ${col.width || ''}`}
                   >
@@ -84,11 +84,11 @@ export function RegisterFormat({
             </thead>
             <tbody>
               {data.map((row, i) => (
-                <tr key={i} className={`border-b border-gray-100 hover:bg-blue-50/20 transition-colors ${i % 2 === 1 ? 'bg-gray-50/30' : ''}`}>
+                <tr key={i} className={`border-b border-[var(--cream)] hover:bg-[var(--cream)]/20 transition-colors ${i % 2 === 1 ? 'bg-[var(--cream-2)]/30' : ''}`}>
                   {columns.map(col => (
                     <td
                       key={col.key}
-                      className={`px-3 py-2 text-gray-700 border-r border-gray-100 last:border-r-0 ${
+                      className={`px-3 py-2 text-[var(--ink-2)] border-r border-[var(--cream)] last:border-r-0 ${
                         col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : ''
                       } ${col.isMono || typeof row[col.key] === 'number' ? 'font-mono text-[13px]' : ''}`}
                     >
@@ -100,11 +100,11 @@ export function RegisterFormat({
             </tbody>
             {totals && (
               <tfoot>
-                <tr className="bg-gray-50 border-t-2 border-gray-300">
+                <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)]">
                   {columns.map((col, i) => (
                     <td
                       key={col.key}
-                      className={`px-3 py-2.5 font-bold text-gray-900 border-r border-gray-100 last:border-r-0 ${
+                      className={`px-3 py-2.5 font-bold text-[var(--ink)] border-r border-[var(--cream)] last:border-r-0 ${
                         col.align === 'right' ? 'text-right' : ''
                       } ${totals[col.key] !== undefined ? 'font-mono' : ''}`}
                     >

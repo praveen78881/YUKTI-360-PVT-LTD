@@ -91,7 +91,7 @@ export default function CompanyOverviewPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -177,43 +177,43 @@ export default function CompanyOverviewPage() {
         {/* Journal entries */}
         <div className="stat-premium" style={{ '--accent': '#2563EB' } as CSSProperties}>
           <span className="stat-premium-icon"><BookOpen className="h-5 w-5" /></span>
-          <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Journal Entries</p>
-          <p className="text-[26px] leading-none font-extrabold text-gray-900 font-mono">
+          <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Journal Entries</p>
+          <p className="text-[26px] leading-none font-extrabold text-[var(--ink)] font-mono">
             {entriesLoading ? '—' : entries.length}
           </p>
-          <p className="text-xs text-gray-400 mt-1.5">This FY</p>
+          <p className="text-xs text-[var(--ink-3)] mt-1.5">This FY</p>
         </div>
 
         {/* Cash & Bank */}
         <div className="stat-premium" style={{ '--accent': cashBalance < 0 ? '#DC2626' : '#0D9488' } as CSSProperties}>
           <span className="stat-premium-icon"><Wallet className="h-5 w-5" /></span>
-          <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Cash &amp; Bank</p>
-          <p className={`text-[26px] leading-none font-extrabold font-mono ${cashBalance < 0 ? 'text-red-600' : 'text-gray-900'}`}>
+          <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Cash &amp; Bank</p>
+          <p className={`text-[26px] leading-none font-extrabold font-mono ${cashBalance < 0 ? 'text-red-600' : 'text-[var(--ink)]'}`}>
             {entriesLoading ? '—' : shortINR(cashBalance)}
           </p>
-          <p className="text-xs text-gray-400 mt-1.5">Net balance</p>
+          <p className="text-xs text-[var(--ink-3)] mt-1.5">Net balance</p>
         </div>
 
         {/* Net Profit / Loss */}
         <div className="stat-premium" style={{ '--accent': isProfit ? '#16A34A' : '#DC2626' } as CSSProperties}>
           <span className="stat-premium-icon">{isProfit ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}</span>
-          <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">
+          <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">
             {isProfit ? 'Net Profit' : 'Net Loss'}
           </p>
           <p className={`text-[26px] leading-none font-extrabold font-mono ${isProfit ? 'text-emerald-600' : 'text-red-600'}`}>
             {entriesLoading ? '—' : shortINR(Math.abs(netProfit))}
           </p>
-          <p className="text-xs text-gray-400 mt-1.5">This FY</p>
+          <p className="text-xs text-[var(--ink-3)] mt-1.5">This FY</p>
         </div>
 
         {/* Accounts */}
         <div className="stat-premium" style={{ '--accent': '#7C3AED' } as CSSProperties}>
           <span className="stat-premium-icon"><Scale className="h-5 w-5" /></span>
-          <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Active Accounts</p>
-          <p className="text-[26px] leading-none font-extrabold text-gray-900 font-mono">
+          <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Active Accounts</p>
+          <p className="text-[26px] leading-none font-extrabold text-[var(--ink)] font-mono">
             {entriesLoading ? '—' : balances.length}
           </p>
-          <p className="text-xs text-gray-400 mt-1.5">Ledger accounts</p>
+          <p className="text-xs text-[var(--ink-3)] mt-1.5">Ledger accounts</p>
         </div>
       </div>
 
@@ -222,12 +222,12 @@ export default function CompanyOverviewPage() {
         <div className="grid grid-cols-2 gap-3">
           <div className="stat-premium" style={{ '--accent': '#2563EB' } as CSSProperties}>
             <span className="stat-premium-icon"><Users className="h-5 w-5" /></span>
-            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Debtors (Receivable)</p>
-            <p className="text-[22px] leading-none font-extrabold text-blue-600 font-mono">{shortINR(totalDebtors)}</p>
+            <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Debtors (Receivable)</p>
+            <p className="text-[22px] leading-none font-extrabold text-[var(--navy)] font-mono">{shortINR(totalDebtors)}</p>
           </div>
           <div className="stat-premium" style={{ '--accent': '#D97706' } as CSSProperties}>
             <span className="stat-premium-icon"><Receipt className="h-5 w-5" /></span>
-            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Creditors (Payable)</p>
+            <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Creditors (Payable)</p>
             <p className="text-[22px] leading-none font-extrabold text-amber-600 font-mono">{shortINR(totalCreditors)}</p>
           </div>
         </div>
@@ -237,8 +237,8 @@ export default function CompanyOverviewPage() {
       <div>
         <div className="flex items-end justify-between mb-3">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Quick actions</h2>
-            <p className="text-xs text-gray-400 mt-0.5">Jump straight into your books and statements</p>
+            <h2 className="text-sm font-bold text-[var(--ink)]">Quick actions</h2>
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">Jump straight into your books and statements</p>
           </div>
           <span className="section-eyebrow hidden sm:block">{fy.label}</span>
         </div>
@@ -252,8 +252,8 @@ export default function CompanyOverviewPage() {
             >
               <span className="quick-tile-icon"><a.icon className="h-5 w-5" /></span>
               <span className="min-w-0">
-                <span className="block text-[13px] font-bold text-gray-900 truncate">{a.label}</span>
-                <span className="block text-[11px] text-gray-400 truncate">{a.desc}</span>
+                <span className="block text-[13px] font-bold text-[var(--ink)] truncate">{a.label}</span>
+                <span className="block text-[11px] text-[var(--ink-3)] truncate">{a.desc}</span>
               </span>
               <ArrowRight className="quick-tile-arrow" />
             </Link>
@@ -269,8 +269,8 @@ export default function CompanyOverviewPage() {
           <div className="relative flex items-start gap-3.5">
             <span className="icon-badge mt-0.5"><Sparkles className="h-5 w-5" /></span>
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-gray-900">Let's set up {company.name}</h3>
-              <p className="text-xs text-gray-500 mt-1 max-w-md leading-relaxed">
+              <h3 className="text-sm font-bold text-[var(--ink)]">Let's set up {company.name}</h3>
+              <p className="text-xs text-[var(--ink-3)] mt-1 max-w-md leading-relaxed">
                 No entries yet for this financial year. Start by recording a journal entry, importing
                 your Tally data, or bringing in a bank statement — the dashboard fills in automatically.
               </p>
@@ -279,12 +279,12 @@ export default function CompanyOverviewPage() {
                   <BookOpen className="h-4 w-4" /> Record entry
                 </Link>
                 <Link to={`/company/${companyId}/tally`}
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                  <ArrowRightLeft className="h-4 w-4 text-gray-400" /> Import from Tally
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-[var(--sand)] bg-white text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)] transition-colors">
+                  <ArrowRightLeft className="h-4 w-4 text-[var(--ink-3)]" /> Import from Tally
                 </Link>
                 <Link to={`/company/${companyId}/bank-import`}
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                  <Wallet className="h-4 w-4 text-gray-400" /> Import bank statement
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-[var(--sand)] bg-white text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)] transition-colors">
+                  <Wallet className="h-4 w-4 text-[var(--ink-3)]" /> Import bank statement
                 </Link>
               </div>
             </div>

@@ -5,7 +5,6 @@ import { toast } from 'sonner';
 import { Truck, FileCheck2, Ban } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { EwayBillGenerator } from '@/components/gst/EwayBillGenerator';
@@ -80,7 +79,7 @@ function EWayBillPageUnlocked() {
   const notRequired = rows.filter((r) => !r.ewayBillRequired);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const gstin = (company.gst_details?.gstin || '').trim();
@@ -115,23 +114,23 @@ function EWayBillPageUnlocked() {
 
   return (
     <div>
-      <PageHeader title="e-Way Bill" description="Generate e-Way Bills live via the portal and track the movement register">
-        {tab === 'register' ? (
-          <div className="flex flex-col items-end gap-2">
+      {tab === 'register' && (
+        <div className="flex items-center justify-end gap-2 mb-4">
+          <div className="hidden">
             <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-            <ExportButtons title="e-Way Bill Register" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
           </div>
-        ) : null}
-      </PageHeader>
+          <ExportButtons title="e-Way Bill Register" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
+        </div>
+      )}
 
       {/* Tabs */}
-      <div className="mb-4 flex w-fit gap-1 rounded-lg bg-gray-100 p-1">
+      <div className="mb-4 flex w-fit gap-1 rounded-lg bg-[var(--cream)] p-1">
         <button type="button" onClick={() => setTab('generate')}
-          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'generate' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}>
+          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'generate' ? 'bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'}`}>
           <FileCheck2 className="h-4 w-4" /> Generate (Live)
         </button>
         <button type="button" onClick={() => setTab('register')}
-          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'register' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}>
+          className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'register' ? 'bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'}`}>
           <Truck className="h-4 w-4" /> Register
         </button>
       </div>
@@ -146,19 +145,19 @@ function EWayBillPageUnlocked() {
         <div className="space-y-5">
           {/* Live-generated e-Way Bills */}
           <div>
-            <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400">
+            <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--ink-3)]">
               <FileCheck2 className="h-4 w-4" /> Generated e-Way Bills ({generated.length})
             </h3>
             {generated.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-gray-200 bg-white p-6 text-center text-sm text-gray-400">
-                No e-Way Bills generated yet. Use the <button type="button" onClick={() => setTab('generate')} className="font-semibold text-blue-600 hover:underline">Generate</button> tab to create one.
+              <div className="rounded-xl border border-dashed border-[var(--sand)] bg-white p-6 text-center text-sm text-[var(--ink-3)]">
+                No e-Way Bills generated yet. Use the <button type="button" onClick={() => setTab('generate')} className="font-semibold text-[var(--navy)] hover:underline">Generate</button> tab to create one.
               </div>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+              <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[820px] text-sm">
-                    <thead className="bg-gray-50">
-                      <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wider text-gray-500">
+                    <thead className="bg-[var(--cream-2)]">
+                      <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
                         <th className="px-3 py-2.5 text-left font-semibold">EWB No.</th>
                         <th className="px-3 py-2.5 text-left font-semibold">Generated</th>
                         <th className="px-3 py-2.5 text-left font-semibold">Valid upto</th>
@@ -172,16 +171,16 @@ function EWayBillPageUnlocked() {
                     </thead>
                     <tbody>
                       {generated.map((b) => (
-                        <tr key={b.ewbNo} className="border-b border-gray-100 hover:bg-gray-50">
-                          <td className="px-3 py-2 font-mono text-[13px] font-semibold text-gray-900">{b.ewbNo}</td>
-                          <td className="px-3 py-2 whitespace-nowrap text-xs text-gray-500">{b.ewbDate || '—'}</td>
-                          <td className="px-3 py-2 whitespace-nowrap text-xs text-gray-500">{b.validUpto || '—'}</td>
+                        <tr key={b.ewbNo} className="border-b border-[var(--cream)] hover:bg-[var(--cream-2)]">
+                          <td className="px-3 py-2 font-mono text-[13px] font-semibold text-[var(--ink)]">{b.ewbNo}</td>
+                          <td className="px-3 py-2 whitespace-nowrap text-xs text-[var(--ink-3)]">{b.ewbDate || '—'}</td>
+                          <td className="px-3 py-2 whitespace-nowrap text-xs text-[var(--ink-3)]">{b.validUpto || '—'}</td>
                           <td className="px-3 py-2">{b.docNo}</td>
                           <td className="px-3 py-2 max-w-[200px] truncate" title={`${b.toTrdName} · ${b.toGstin}`}>{b.toTrdName || b.toGstin}</td>
                           <td className="px-3 py-2 text-right font-mono tabular-nums">{formatIndianCurrency(b.totInvValue)}</td>
                           <td className="px-3 py-2 font-mono text-xs">{b.vehicleNo || '—'}</td>
                           <td className="px-3 py-2 text-center">
-                            <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${b.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-500'}`}>
+                            <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${b.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-[var(--sand)] text-[var(--ink-3)]'}`}>
                               {b.status === 'active' ? 'Active' : 'Cancelled'}
                             </span>
                           </td>
@@ -190,7 +189,7 @@ function EWayBillPageUnlocked() {
                               <button type="button" onClick={() => cancelBill(b)} className="inline-flex items-center gap-1 rounded border border-red-200 bg-white px-2 py-0.5 text-[11px] font-medium text-red-500 hover:bg-red-50">
                                 <Ban className="h-3 w-3" /> Cancel
                               </button>
-                            ) : <span className="text-[11px] text-gray-300">—</span>}
+                            ) : <span className="text-[11px] text-[var(--sand-2)]">—</span>}
                           </td>
                         </tr>
                       ))}
@@ -203,60 +202,60 @@ function EWayBillPageUnlocked() {
 
           {/* Books-derived movement register */}
           <div>
-            <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400">
+            <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--ink-3)]">
               <Truck className="h-4 w-4" /> Movement register (from books)
             </h3>
             {rows.length > 0 && (
               <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Total Consignments</p>
-                  <p className="text-lg font-bold text-blue-700">{rows.length}</p>
+                <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream)] px-4 py-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Total Consignments</p>
+                  <p className="text-lg font-bold text-[var(--navy-2)]">{rows.length}</p>
                 </div>
                 <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">e-Way Bill Required</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">e-Way Bill Required</p>
                   <p className="text-lg font-bold text-red-700">{required.length}</p>
-                  <p className="mt-1 text-xs text-gray-500">{formatIndianCurrency(required.reduce((s, r) => s + r.invoiceValue, 0))} total</p>
+                  <p className="mt-1 text-xs text-[var(--ink-3)]">{formatIndianCurrency(required.reduce((s, r) => s + r.invoiceValue, 0))} total</p>
                 </div>
                 <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Below Threshold</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Below Threshold</p>
                   <p className="text-lg font-bold text-green-700">{notRequired.length}</p>
-                  <p className="mt-1 text-xs text-gray-500">{formatIndianCurrency(notRequired.reduce((s, r) => s + r.invoiceValue, 0))} total</p>
+                  <p className="mt-1 text-xs text-[var(--ink-3)]">{formatIndianCurrency(notRequired.reduce((s, r) => s + r.invoiceValue, 0))} total</p>
                 </div>
               </div>
             )}
 
             {loading ? (
-              <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+              <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
             ) : rows.length === 0 ? (
-              <div className="rounded-xl border border-gray-200 bg-white p-12 text-center">
-                <p className="text-sm text-gray-400">No sales consignments found. Create SLS voucher journal entries to populate the movement register.</p>
+              <div className="rounded-xl border border-[var(--sand)] bg-white p-12 text-center">
+                <p className="text-sm text-[var(--ink-3)]">No sales consignments found. Create SLS voucher journal entries to populate the movement register.</p>
               </div>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+              <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead className="sticky top-0">
-                      <tr className="border-b border-gray-200 bg-gray-50">
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">S.No</th>
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Date</th>
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Invoice No.</th>
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Party Name</th>
-                        <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Invoice Value (₹)</th>
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Description</th>
-                        <th className="px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-gray-500">e-Way Bill</th>
+                      <tr className="border-b border-[var(--sand)] bg-[var(--cream-2)]">
+                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">S.No</th>
+                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Date</th>
+                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Invoice No.</th>
+                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Party Name</th>
+                        <th className="px-3 py-2.5 text-right text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Invoice Value (₹)</th>
+                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Description</th>
+                        <th className="px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">e-Way Bill</th>
                       </tr>
                     </thead>
                     <tbody>
                       {rows.map((r, i) => (
-                        <tr key={`${r.date}-${r.voucherNumber}-${i}`} className={`border-b border-gray-100 ${r.ewayBillRequired ? 'bg-red-50/30' : ''}`}>
-                          <td className="px-3 py-2 text-xs text-gray-400">{i + 1}</td>
+                        <tr key={`${r.date}-${r.voucherNumber}-${i}`} className={`border-b border-[var(--cream)] ${r.ewayBillRequired ? 'bg-red-50/30' : ''}`}>
+                          <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{i + 1}</td>
                           <td className="px-3 py-1.5 whitespace-nowrap">{r.date}</td>
                           <td className="px-3 py-2">{r.voucherNumber}</td>
-                          <td className="px-3 py-2 font-medium text-gray-900">{r.partyName || '—'}</td>
+                          <td className="px-3 py-2 font-medium text-[var(--ink)]">{r.partyName || '—'}</td>
                           <td className="px-3 py-2 text-right font-mono text-[13px] font-semibold tabular-nums">{formatIndianCurrency(r.invoiceValue)}</td>
-                          <td className="px-3 py-2 max-w-xs truncate text-gray-600">{r.goodsDescription || '—'}</td>
+                          <td className="px-3 py-2 max-w-xs truncate text-[var(--ink-2)]">{r.goodsDescription || '—'}</td>
                           <td className="px-3 py-2 text-center">
-                            <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${r.ewayBillRequired ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-500'}`}>
+                            <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${r.ewayBillRequired ? 'bg-red-100 text-red-700' : 'bg-[var(--cream)] text-[var(--ink-3)]'}`}>
                               {r.ewayBillRequired ? 'Required' : 'Not Required'}
                             </span>
                           </td>
@@ -265,7 +264,7 @@ function EWayBillPageUnlocked() {
                     </tbody>
                   </table>
                 </div>
-                <div className="border-t border-gray-200 bg-blue-50 px-4 py-3 text-xs text-blue-700">
+                <div className="border-t border-[var(--sand)] bg-[var(--cream)] px-4 py-3 text-xs text-[var(--navy-2)]">
                   <p className="font-medium">e-Way Bill Rules:</p>
                   <p>Required for movement of goods with consignment value exceeding ₹50,000. Generate on the Generate tab before dispatch.</p>
                 </div>

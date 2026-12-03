@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -80,7 +79,7 @@ export default function ReceiptsPaymentsPage() {
   }, [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -114,24 +113,24 @@ export default function ReceiptsPaymentsPage() {
 
   return (
     <div>
-      <PageHeader title="Receipts & Payments Account" description="Summary of cash receipts and payments">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Receipts & Payments" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Receipts & Payments" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {!loading && entries.length > 0 && (
-        <div className="mb-4 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2">
-          <p className="text-sm font-medium text-blue-700">Closing Cash & Bank Balance: {formatIndianCurrency(closingBalance)}</p>
+        <div className="mb-4 bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-2">
+          <p className="text-sm font-medium text-[var(--navy-2)]">Closing Cash & Bank Balance: {formatIndianCurrency(closingBalance)}</p>
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No entries found. Create journal entries to generate the Receipts & Payments Account.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No entries found. Create journal entries to generate the Receipts & Payments Account.</p>
         </div>
       ) : (
         <TAccountFormat

@@ -14,13 +14,13 @@ interface PageHeaderProps {
    table. */
 export function PageHeader({ title, description, children }: PageHeaderProps) {
   return (
-    <div className="flex items-start justify-between mb-4 gap-5">
+    <div className="flex items-center justify-between mb-5 gap-5 bg-[var(--navy)] rounded-xl px-6 py-3.5">
       <div className="min-w-0">
-        <h1 className="font-serif text-[27px] font-semibold tracking-[0.005em] text-[var(--ink)] leading-[1.15]">
+        <h1 className="font-sans text-[20px] font-bold tracking-wide text-white uppercase leading-[1.3]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1 max-w-[72ch] text-[11.5px] leading-relaxed text-[var(--ink-3)]">
+          <p className="mt-0.5 max-w-[72ch] text-[11px] leading-relaxed text-white/60">
             {description}
           </p>
         )}

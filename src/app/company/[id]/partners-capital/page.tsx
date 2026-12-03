@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -61,7 +60,7 @@ export default function PartnersCapitalPage() {
   const partnerChanges = useMemo(() => detectPartnerChanges(entries, fromDate, toDate), [entries, fromDate, toDate]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -108,23 +107,25 @@ export default function PartnersCapitalPage() {
 
   return (
     <div>
-      <PageHeader title="Partners' Capital Account" description="Capital accounts of all partners">
-        <div className="flex flex-col gap-2 items-end">
-          <div className="flex border border-gray-200 rounded-xl overflow-hidden">
-            {(['fluctuating', 'fixed'] as CapitalMethod[]).map(m => (
-              <button
-                key={m}
-                onClick={() => setMethod(m)}
-                className={`px-3 py-1.5 text-sm ${method === m ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'}`}
-              >
-                {m === 'fixed' ? 'Fixed Capital' : 'Fluctuating Capital'}
-              </button>
-            ))}
-          </div>
+      <div className="flex items-center gap-2 mb-4">
+        <div className="flex border border-[var(--sand)] rounded-xl overflow-hidden">
+          {(['fluctuating', 'fixed'] as CapitalMethod[]).map(m => (
+            <button
+              key={m}
+              onClick={() => setMethod(m)}
+              className={`px-3 py-1.5 text-sm ${method === m ? 'bg-[var(--navy)] text-white' : 'bg-white text-[var(--ink-2)] hover:bg-[var(--cream-2)]'}`}
+            >
+              {m === 'fixed' ? 'Fixed Capital' : 'Fluctuating Capital'}
+            </button>
+          ))}
+        </div>
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
+        </div>
+        <div className="ml-auto">
           <ExportButtons title="Partners Capital" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
+      </div>
 
       {partnerChanges.admissions.length > 0 && (
         <AlertBanner type="info" title="Partner Admission Detected" message={`New partner(s) admitted during this period: ${partnerChanges.admissions.join(', ')}. Ensure goodwill and revaluation entries are recorded.`} />
@@ -134,38 +135,38 @@ export default function PartnersCapitalPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : allPartnerAccounts.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No partner capital accounts found. Create journal entries with partner capital accounts first.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No partner capital accounts found. Create journal entries with partner capital accounts first.</p>
         </div>
       ) : (
         <div className="space-y-6">
           {/* Summary Table */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Partners&apos; Capital Account — {method === 'fixed' ? 'Fixed Method' : 'Fluctuating Method'}</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Partners&apos; Capital Account — {method === 'fixed' ? 'Fixed Method' : 'Fluctuating Method'}</h3>
+            <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
           </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="sticky top-0">
-                  <tr className="bg-gray-50 border-b border-gray-200">
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-16">S.No</th>
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Partner / Account</th>
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Account Group</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Debit (₹)</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Credit (₹)</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Balance (₹)</th>
+                  <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-16">S.No</th>
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Partner / Account</th>
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Account Group</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Debit (₹)</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Credit (₹)</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Balance (₹)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {summaryData.map((row, i) => (
-                    <tr key={i} className="border-b border-gray-100 hover:bg-blue-50/30 transition-colors">
-                      <td className="px-3 py-2 text-xs text-gray-400">{row.sno}</td>
-                      <td className="px-3 py-2 font-medium text-gray-900">{row.account_name}</td>
-                      <td className="px-3 py-2 text-gray-600">{row.account_group}</td>
+                    <tr key={i} className="border-b border-[var(--cream)] hover:bg-[var(--cream)]/30 transition-colors">
+                      <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{row.sno}</td>
+                      <td className="px-3 py-2 font-medium text-[var(--ink)]">{row.account_name}</td>
+                      <td className="px-3 py-2 text-[var(--ink-2)]">{row.account_group}</td>
                       <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{row.total_debit > 0 ? formatIndianCurrency(row.total_debit) : ''}</td>
                       <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{row.total_credit > 0 ? formatIndianCurrency(row.total_credit) : ''}</td>
                       <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums font-semibold">{row.balance_display}</td>
@@ -180,32 +181,32 @@ export default function PartnersCapitalPage() {
           {allPartnerAccounts.map(account => {
             const ledgerRows = computeLedger(entries, account.account_name);
             return (
-              <div key={account.account_name} className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-                <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-                  <h4 className="text-sm font-bold text-gray-900">{account.account_name}</h4>
-                  <p className="text-xs text-gray-400 mt-0.5">Balance: {formatIndianCurrency(account.balance)} {account.balance_type}</p>
+              <div key={account.account_name} className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+                <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+                  <h4 className="text-sm font-bold text-white">{account.account_name}</h4>
+                  <p className="text-xs text-white/60 mt-0.5">Balance: {formatIndianCurrency(account.balance)} {account.balance_type}</p>
                 </div>
                 {ledgerRows.length === 0 ? (
-                  <div className="text-center py-8"><p className="text-gray-400">No transactions found.</p></div>
+                  <div className="text-center py-8"><p className="text-[var(--ink-3)]">No transactions found.</p></div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="bg-gray-50 border-b border-gray-200">
-                          <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                          <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
-                          <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Voucher Type</th>
-                          <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Debit (₹)</th>
-                          <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Credit (₹)</th>
-                          <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Balance (₹)</th>
+                        <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                          <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Date</th>
+                          <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
+                          <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Voucher Type</th>
+                          <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Debit (₹)</th>
+                          <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Credit (₹)</th>
+                          <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Balance (₹)</th>
                         </tr>
                       </thead>
                       <tbody>
                         {ledgerRows.map((r, i) => (
-                          <tr key={i} className="border-b border-gray-100">
-                            <td className="px-3 py-2 text-gray-600">{r.date}</td>
+                          <tr key={i} className="border-b border-[var(--cream)]">
+                            <td className="px-3 py-2 text-[var(--ink-2)]">{r.date}</td>
                             <td className="px-3 py-2">{r.particulars}</td>
-                            <td className="px-3 py-2 text-xs text-gray-400">{r.voucher_type}</td>
+                            <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{r.voucher_type}</td>
                             <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{r.debit > 0 ? formatIndianCurrency(r.debit) : ''}</td>
                             <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{r.credit > 0 ? formatIndianCurrency(r.credit) : ''}</td>
                             <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums font-semibold">{formatIndianCurrency(r.running_balance)} {r.balance_type}</td>

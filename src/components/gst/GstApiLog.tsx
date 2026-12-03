@@ -30,18 +30,18 @@ function Entry({ e }: { e: GstApiLogEntry }) {
   const [open, setOpen] = useState(false);
   const bad = !e.ok || e.apiStatusCd === '0' || !!e.error || !!e.apiErrorCd;
   return (
-    <div className={`rounded-lg border ${bad ? 'border-red-200 bg-red-50/40' : 'border-gray-200 bg-white'} p-2`}>
+    <div className={`rounded-lg border ${bad ? 'border-red-200 bg-red-50/40' : 'border-[var(--sand)] bg-white'} p-2`}>
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 text-left">
-        <span className="text-[10px] font-mono text-gray-400">{fmtTime(e.ts)}</span>
-        <span className="font-mono text-xs font-semibold text-gray-800">{e.action}</span>
+        <span className="text-[10px] font-mono text-[var(--ink-3)]">{fmtTime(e.ts)}</span>
+        <span className="font-mono text-xs font-semibold text-[var(--ink)]">{e.action}</span>
         <StatusBadge e={e} />
-        <span className="ml-auto text-[10px] text-gray-400">{open ? '▲' : '▼'}</span>
+        <span className="ml-auto text-[10px] text-[var(--ink-3)]">{open ? '▲' : '▼'}</span>
       </button>
       {(e.apiMessage || e.error) && (
         <p className="mt-1 text-[11px] text-red-700">{e.apiErrorCd ? `${e.apiErrorCd} — ` : ''}{e.apiMessage || e.error}</p>
       )}
       {open && (
-        <pre className="mt-2 max-h-64 overflow-auto rounded bg-gray-900 p-2 text-[10px] leading-relaxed text-gray-100">
+        <pre className="mt-2 max-h-64 overflow-auto rounded bg-[var(--navy-2)] p-2 text-[10px] leading-relaxed text-[var(--cream)]">
 {JSON.stringify({ params: e.params, response: e.response }, null, 2)}
         </pre>
       )}
@@ -66,14 +66,14 @@ export function GstApiLog() {
   return (
     <div className="fixed bottom-4 right-4 z-[80] print:hidden">
       {open ? (
-        <div className="flex max-h-[70vh] w-[min(92vw,460px)] flex-col rounded-xl border border-gray-300 bg-white shadow-2xl">
-          <div className="flex items-center gap-2 border-b border-gray-200 px-3 py-2">
-            <span className="text-xs font-bold text-gray-900">GST API Log</span>
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-500">{entries.length} calls · {errors} error{errors === 1 ? '' : 's'}</span>
+        <div className="flex max-h-[70vh] w-[min(92vw,460px)] flex-col rounded-xl border border-[var(--sand-2)] bg-white shadow-2xl">
+          <div className="flex items-center gap-2 border-b border-[var(--sand)] px-3 py-2">
+            <span className="text-xs font-bold text-[var(--ink)]">GST API Log</span>
+            <span className="rounded-full bg-[var(--cream)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-3)]">{entries.length} calls · {errors} error{errors === 1 ? '' : 's'}</span>
             <div className="ml-auto flex items-center gap-1">
-              <button type="button" onClick={copyAll} className="rounded px-2 py-1 text-[11px] font-semibold text-gray-500 hover:bg-gray-100" title="Copy the whole log as JSON">Copy</button>
-              <button type="button" onClick={clearGstApiLog} className="rounded px-2 py-1 text-[11px] font-semibold text-gray-500 hover:bg-gray-100">Clear</button>
-              <button type="button" onClick={() => setOpen(false)} className="rounded px-2 py-1 text-[11px] font-semibold text-gray-500 hover:bg-gray-100">✕</button>
+              <button type="button" onClick={copyAll} className="rounded px-2 py-1 text-[11px] font-semibold text-[var(--ink-3)] hover:bg-[var(--cream)]" title="Copy the whole log as JSON">Copy</button>
+              <button type="button" onClick={clearGstApiLog} className="rounded px-2 py-1 text-[11px] font-semibold text-[var(--ink-3)] hover:bg-[var(--cream)]">Clear</button>
+              <button type="button" onClick={() => setOpen(false)} className="rounded px-2 py-1 text-[11px] font-semibold text-[var(--ink-3)] hover:bg-[var(--cream)]">✕</button>
             </div>
           </div>
           <div className="flex flex-col gap-1.5 overflow-auto p-2">
@@ -84,7 +84,7 @@ export function GstApiLog() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-white shadow-lg transition-colors ${errors ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-800 hover:bg-gray-900'}`}
+          className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold text-white shadow-lg transition-colors ${errors ? 'bg-red-600 hover:bg-red-700' : 'bg-[var(--navy-2)] hover:bg-[var(--navy-2)]'}`}
           title="Open the raw GST API log — see exactly what the API returned"
         >
           <span aria-hidden>🐞</span> API Log

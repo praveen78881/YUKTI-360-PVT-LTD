@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { AddBankAccountDialog } from '@/components/banking/AddBankAccountDialog';
 import { getBankDetails, maskAccountNumber } from '@/components/banking/bankDetails';
 import { computeAllBalances } from '@/lib/accounting/computeEngine';
@@ -80,16 +79,16 @@ export default function BankAccountsPage() {
   const ledgerRows = useMemo(() => (selected ? computeLedger(entries, selected) : []), [entries, selected]);
 
   if (loading || entriesLoading || !company || !companyId) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Bank Accounts" description="Bank & cash ledgers with balances and transactions">
-        <button type="button" onClick={() => setAdding(true)} className="btn-pill-primary">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <button type="button" onClick={() => setAdding(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors">
           <Plus className="h-4 w-4" /> Add Bank Account
         </button>
-      </PageHeader>
+      </div>
 
       {/* KPIs */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

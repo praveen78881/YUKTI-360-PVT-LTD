@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useCallback, useRef } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { AccountComboBox } from '@/components/entries/AccountComboBox';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
@@ -26,14 +25,14 @@ type Stage = 'upload' | 'review' | 'transferring';
 
 const MODE_COLORS: Record<PaymentMode, string> = {
   UPI: 'bg-purple-100 text-purple-700',
-  NEFT: 'bg-blue-100 text-blue-700',
+  NEFT: 'bg-[var(--cream)] text-[var(--navy-2)]',
   IMPS: 'bg-cyan-100 text-cyan-700',
   RTGS: 'bg-indigo-100 text-indigo-700',
   ATM: 'bg-orange-100 text-orange-700',
   POS: 'bg-pink-100 text-pink-700',
   CHQ: 'bg-yellow-100 text-yellow-700',
   CASH: 'bg-green-100 text-green-700',
-  OTHER: 'bg-gray-100 text-gray-600',
+  OTHER: 'bg-[var(--cream)] text-[var(--ink-2)]',
 };
 
 // ── How to Import Modal ───────────────────────────────────────────────────────
@@ -49,14 +48,14 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white rounded-t-2xl z-10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--cream)] sticky top-0 bg-white rounded-t-2xl z-10">
           <div className="flex items-center gap-2">
-            <Info className="h-4 w-4 text-blue-600" />
-            <span className="text-sm font-bold text-gray-900">How to Import Your Bank Statement</span>
+            <Info className="h-4 w-4 text-[var(--navy)]" />
+            <span className="text-sm font-bold text-[var(--ink)]">How to Import Your Bank Statement</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -65,13 +64,13 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
         {/* Body */}
         <div className="px-6 py-5 space-y-5">
           {/* Direct upload note */}
-          <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
-            <p className="text-sm font-semibold text-blue-900 mb-1">📂 Direct Upload — Works for most banks</p>
-            <p className="text-sm text-blue-800 leading-relaxed">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-sm font-semibold text-[var(--navy-2)] mb-1">📂 Direct Upload — Works for most banks</p>
+            <p className="text-sm text-[var(--navy-2)] leading-relaxed">
               Our software recognises <strong>every type of Excel / CSV bank statement</strong> automatically.
               Simply download your statement from net banking and upload it directly — no changes needed!
             </p>
-            <p className="text-sm text-blue-700 mt-2 leading-relaxed">
+            <p className="text-sm text-[var(--navy-2)] mt-2 leading-relaxed">
               Even if the file has extra bank details at the top or footnotes at the bottom —
               <strong> that&apos;s fine, we auto-detect and skip them.</strong>
             </p>
@@ -79,7 +78,7 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
 
           {/* Cleanup steps */}
           <div>
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
+            <p className="text-xs font-bold text-[var(--ink-3)] uppercase tracking-wider mb-3">
               If your file is not being accepted, clean it up:
             </p>
             <ol className="space-y-2.5">
@@ -90,23 +89,23 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
                 { n: 4, text: <>Save and upload — only the transaction rows should remain below the header row.</> },
               ].map(({ n, text }) => (
                 <li key={n} className="flex gap-3">
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
-                  <span className="text-sm text-gray-700">{text}</span>
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-[var(--navy)] text-white text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
+                  <span className="text-sm text-[var(--ink-2)]">{text}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           {/* Sample downloads */}
-          <div className="border-t border-gray-100 pt-4">
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+          <div className="border-t border-[var(--cream)] pt-4">
+            <p className="text-xs font-bold text-[var(--ink-3)] uppercase tracking-wider mb-2">
               Still not working? Use one of our sample templates:
             </p>
             <div className="flex flex-wrap gap-2">
               <a
                 href="/sample-bank-statement-1.csv"
                 download="Yukti360-Sample-Bank-Statement.csv"
-                className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-blue-300 text-blue-700 rounded-lg hover:bg-blue-50 font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-[var(--sand-2)] text-[var(--navy-2)] rounded-lg hover:bg-[var(--cream)] font-medium transition-colors shadow-sm"
               >
                 <Download className="h-3.5 w-3.5" />
                 Sample Format 1 (.csv)
@@ -120,7 +119,7 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
                 Sample Format 2 (.xls)
               </a>
             </div>
-            <p className="text-[11px] text-gray-400 mt-1.5">
+            <p className="text-[11px] text-[var(--ink-3)] mt-1.5">
               Fill in your transactions following the same column structure, then upload.
             </p>
           </div>
@@ -150,12 +149,12 @@ function UploadZone({ onFile }: { onFile: (file: File) => void }) {
       onDrop={handleDrop}
       onClick={() => inputRef.current?.click()}
       className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors ${
-        dragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-blue-400 hover:bg-gray-50'
+        dragging ? 'border-[var(--navy)] bg-[var(--cream)]' : 'border-[var(--sand-2)] hover:border-[var(--navy)] hover:bg-[var(--cream-2)]'
       }`}
     >
-      <Upload className="h-10 w-10 mx-auto text-gray-400 mb-3" />
-      <p className="text-sm font-medium text-gray-700">Drop bank statement file here, or click to browse</p>
-      <p className="text-xs text-gray-400 mt-1">.csv, .xlsx, .xls</p>
+      <Upload className="h-10 w-10 mx-auto text-[var(--ink-3)] mb-3" />
+      <p className="text-sm font-medium text-[var(--ink-2)]">Drop bank statement file here, or click to browse</p>
+      <p className="text-xs text-[var(--ink-3)] mt-1">.csv, .xlsx, .xls</p>
       <input
         ref={inputRef}
         type="file"
@@ -182,18 +181,18 @@ function TransactionRow({
 }) {
   const isDebit = txn.debit > 0;
   return (
-    <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-100 last:border-0 hover:bg-gray-50 text-sm">
+    <div className="flex items-center gap-2 px-3 py-2 border-b border-[var(--cream)] last:border-0 hover:bg-[var(--cream-2)] text-sm">
       <button onClick={onToggle} className="shrink-0">
         {selected
-          ? <CheckSquare className="h-4 w-4 text-blue-600" />
-          : <Square className="h-4 w-4 text-gray-300" />
+          ? <CheckSquare className="h-4 w-4 text-[var(--navy)]" />
+          : <Square className="h-4 w-4 text-[var(--sand-2)]" />
         }
       </button>
-      <span className="w-24 shrink-0 text-gray-500 font-mono text-xs">{txn.date}</span>
+      <span className="w-24 shrink-0 text-[var(--ink-3)] font-mono text-xs">{txn.date}</span>
       <input
         value={txn.narration_clean}
         onChange={(e) => onNarrationChange(e.target.value)}
-        className="flex-1 min-w-0 text-xs border border-transparent hover:border-gray-200 focus:border-blue-400 rounded px-1.5 py-0.5 focus:outline-none truncate"
+        className="flex-1 min-w-0 text-xs border border-transparent hover:border-[var(--sand)] focus:border-[var(--navy)] rounded px-1.5 py-0.5 focus:outline-none truncate"
         title={txn.narration_raw}
       />
       <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${MODE_COLORS[txn.payment_mode]}`}>
@@ -234,10 +233,10 @@ function PayeeGroupCard({
   const someSelected = transactions.some((t) => selectedIds.has(t.id));
 
   return (
-    <div className="border border-gray-200 rounded-lg mb-2 overflow-hidden">
+    <div className="border border-[var(--sand)] rounded-lg mb-2 overflow-hidden">
       {/* Group header */}
       <div
-        className="flex items-center gap-2 px-3 py-2.5 bg-gray-50 cursor-pointer hover:bg-gray-100"
+        className="flex items-center gap-2 px-3 py-2.5 bg-[var(--cream-2)] cursor-pointer hover:bg-[var(--cream)]"
         onClick={() => setExpanded(!expanded)}
       >
         <button
@@ -249,15 +248,15 @@ function PayeeGroupCard({
           className="shrink-0"
         >
           {allSelected
-            ? <CheckSquare className="h-4 w-4 text-blue-600" />
+            ? <CheckSquare className="h-4 w-4 text-[var(--navy)]" />
             : someSelected
-              ? <CheckSquare className="h-4 w-4 text-blue-300" />
-              : <Square className="h-4 w-4 text-gray-300" />
+              ? <CheckSquare className="h-4 w-4 text-[var(--slate-blue)]" />
+              : <Square className="h-4 w-4 text-[var(--sand-2)]" />
           }
         </button>
-        {expanded ? <ChevronDown className="h-4 w-4 text-gray-400" /> : <ChevronRight className="h-4 w-4 text-gray-400" />}
-        <span className="font-medium text-sm text-gray-800 truncate flex-1">{payee}</span>
-        <span className="text-xs text-gray-500 bg-gray-200 rounded-full px-2 py-0.5 shrink-0">{count}</span>
+        {expanded ? <ChevronDown className="h-4 w-4 text-[var(--ink-3)]" /> : <ChevronRight className="h-4 w-4 text-[var(--ink-3)]" />}
+        <span className="font-medium text-sm text-[var(--ink)] truncate flex-1">{payee}</span>
+        <span className="text-xs text-[var(--ink-3)] bg-[var(--sand)] rounded-full px-2 py-0.5 shrink-0">{count}</span>
         {totalDebit > 0 && (
           <span className="text-xs font-mono text-red-600 shrink-0">-{formatIndianCurrency(totalDebit)}</span>
         )}
@@ -291,11 +290,11 @@ function ProgressOverlay({ done, total }: { done: number; total: number }) {
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center">
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl p-6 w-80 text-center">
-        <Loader2 className="h-8 w-8 text-blue-600 animate-spin mx-auto mb-3" />
-        <p className="text-sm font-medium text-gray-800">Creating journal entries...</p>
-        <p className="text-lg font-bold text-blue-700 mt-1">{done} / {total}</p>
-        <div className="w-full bg-gray-200 rounded-full h-2 mt-3">
-          <div className="bg-blue-600 h-2 rounded-full transition-all" style={{ width: `${pct}%` }} />
+        <Loader2 className="h-8 w-8 text-[var(--navy)] animate-spin mx-auto mb-3" />
+        <p className="text-sm font-medium text-[var(--ink)]">Creating journal entries...</p>
+        <p className="text-lg font-bold text-[var(--navy-2)] mt-1">{done} / {total}</p>
+        <div className="w-full bg-[var(--sand)] rounded-full h-2 mt-3">
+          <div className="bg-[var(--navy)] h-2 rounded-full transition-all" style={{ width: `${pct}%` }} />
         </div>
       </div>
     </div>
@@ -491,14 +490,11 @@ export default function BankImportPage() {
       {/* How to import modal */}
       {showHowTo && <HowToImportModal onClose={() => setShowHowTo(false)} />}
 
-      {/* Page header with "How to import?" button top-right */}
-      <div className="flex items-start justify-between mb-4">
-        <PageHeader title="Bank Statement Import" description="Import bank CSV/Excel, review by payee, and transfer to journal.">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider">PRO</span>
-        </PageHeader>
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--navy)] text-white text-[10px] font-bold uppercase tracking-wider">PRO</span>
         <button
           onClick={() => setShowHowTo(true)}
-          className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors mt-1"
+          className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)] hover:text-[var(--navy-2)] bg-[var(--cream)] hover:bg-[var(--cream)] border border-[var(--sand)] px-3 py-1.5 rounded-lg transition-colors"
         >
           <HelpCircle className="h-3.5 w-3.5" />
           How to import?
@@ -512,7 +508,7 @@ export default function BankImportPage() {
           <>
             {/* Bank account selector */}
             <div className="mb-4">
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-[var(--navy)] uppercase tracking-wider mb-1">
                 Bank Account
               </label>
               <AccountComboBox
@@ -536,8 +532,8 @@ export default function BankImportPage() {
 
             {importing ? (
               <div className="text-center py-10">
-                <Loader2 className="h-8 w-8 text-blue-600 animate-spin mx-auto mb-2" />
-                <p className="text-sm text-gray-600">Parsing file...</p>
+                <Loader2 className="h-8 w-8 text-[var(--navy)] animate-spin mx-auto mb-2" />
+                <p className="text-sm text-[var(--ink-2)]">Parsing file...</p>
               </div>
             ) : (
               <UploadZone onFile={handleFile} />
@@ -546,24 +542,24 @@ export default function BankImportPage() {
             {/* Existing batches */}
             {batches.length > 0 && (
               <div className="mt-6">
-                <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Previous Imports</h3>
+                <h3 className="text-xs font-bold text-[var(--ink-3)] uppercase tracking-wider mb-2">Previous Imports</h3>
                 {batches.map((b) => (
-                  <div key={b.id} className="flex items-center justify-between px-3 py-2 border border-gray-200 rounded-lg mb-1.5 text-sm">
+                  <div key={b.id} className="flex items-center justify-between px-3 py-2 border border-[var(--sand)] rounded-lg mb-1.5 text-sm">
                     <div>
-                      <span className="font-medium text-gray-800">{b.file_name}</span>
-                      <span className="text-gray-400 ml-2">{b.row_count} rows</span>
-                      <span className="text-gray-400 ml-2">{new Date(b.imported_at).toLocaleDateString('en-IN')}</span>
+                      <span className="font-medium text-[var(--ink)]">{b.file_name}</span>
+                      <span className="text-[var(--ink-3)] ml-2">{b.row_count} rows</span>
+                      <span className="text-[var(--ink-3)] ml-2">{new Date(b.imported_at).toLocaleDateString('en-IN')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => { loadTransactions(); setStage('review'); }}
-                        className="text-xs text-blue-600 hover:text-blue-800 font-medium"
+                        className="text-xs text-[var(--navy)] hover:text-[var(--navy-2)] font-medium"
                       >
                         Review
                       </button>
                       <button
                         onClick={() => handleDeleteBatch(b.id)}
-                        className="text-gray-400 hover:text-red-500"
+                        className="text-[var(--ink-3)] hover:text-red-500"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -587,7 +583,7 @@ export default function BankImportPage() {
               />
               <button
                 onClick={() => setStage('upload')}
-                className="ml-auto flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800 font-medium"
+                className="ml-auto flex items-center gap-1.5 text-sm text-[var(--navy)] hover:text-[var(--navy-2)] font-medium"
               >
                 <FileUp className="h-3.5 w-3.5" />
                 Import more
@@ -595,7 +591,7 @@ export default function BankImportPage() {
             </div>
 
             {/* Stats bar */}
-            <div className="flex items-center gap-4 text-xs bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 mb-4 flex-wrap">
+            <div className="flex items-center gap-4 text-xs bg-[var(--cream-2)] border border-[var(--sand)] rounded-lg px-4 py-2 mb-4 flex-wrap">
               <span><strong>{stats.pending}</strong> pending transactions</span>
               <span className="text-red-600">DR {formatIndianCurrency(stats.totalDr)}</span>
               <span className="text-green-600">CR {formatIndianCurrency(stats.totalCr)}</span>
@@ -611,7 +607,7 @@ export default function BankImportPage() {
                     {transferResult.created} journal entries created.
                     {transferResult.errors.length > 0 && ` ${transferResult.errors.length} failed.`}
                   </span>
-                  <button onClick={() => setTransferResult(null)} className="text-gray-400 hover:text-gray-600">
+                  <button onClick={() => setTransferResult(null)} className="text-[var(--ink-3)] hover:text-[var(--ink-2)]">
                     <X className="h-4 w-4" />
                   </button>
                 </div>
@@ -630,7 +626,7 @@ export default function BankImportPage() {
 
             {/* Payee groups */}
             {groups.length === 0 ? (
-              <div className="text-center py-10 text-gray-400">
+              <div className="text-center py-10 text-[var(--ink-3)]">
                 <p className="text-sm">No transactions to show.</p>
               </div>
             ) : (
@@ -654,9 +650,9 @@ export default function BankImportPage() {
 
             {/* Sticky bottom bulk action bar */}
             {selectedCount > 0 && (
-              <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg px-4 py-3 z-40">
+              <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--sand)] shadow-lg px-4 py-3 z-40">
                 <div className="max-w-5xl mx-auto flex items-center gap-3 flex-wrap">
-                  <span className="text-sm font-semibold text-blue-700">
+                  <span className="text-sm font-semibold text-[var(--navy-2)]">
                     {selectedCount} selected
                   </span>
                   <div className="flex-1 min-w-[200px] max-w-xs">
@@ -674,7 +670,7 @@ export default function BankImportPage() {
                   <select
                     value={voucherType}
                     onChange={(e) => setVoucherType(e.target.value as VoucherType | 'AUTO')}
-                    className="h-8 px-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="h-8 px-2 text-sm border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                   >
                     <option value="AUTO">Auto (PMT/RCT)</option>
                     <option value="PMT">Payment</option>
@@ -684,7 +680,7 @@ export default function BankImportPage() {
                   <button
                     onClick={handleTransfer}
                     disabled={!contraName.trim() || !contraMeta}
-                    className="h-8 px-4 text-sm font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                    className="h-8 px-4 text-sm font-semibold bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Transfer to Books

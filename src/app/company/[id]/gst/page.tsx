@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCompany } from '@/hooks/useCompany';
 import { GstConnectButton } from '@/components/gst/GstConnectButton';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { AlertBanner } from '@/components/layout/AlertBanner';
 import { getGSTMidYearDate } from '@/lib/utils/edgeCases';
 import { listInvoicesV2, listPurchaseInvoices } from '@/lib/accounting/gstInvoices';
@@ -50,8 +49,8 @@ const complianceModules = [
     label: 'ITC Register',
     desc: 'Input Tax Credit register from purchase entries',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-400',
-    iconBg: 'bg-gray-100 text-gray-600',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-2)]',
     badge: null,
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -64,8 +63,8 @@ const complianceModules = [
     label: 'ITC & Cash Ledger',
     desc: 'Electronic Cash, Credit (ITC) and Liability ledgers — live balances and statements from the portal',
     gradient: 'from-white to-blue-50/60',
-    borderHover: 'hover:border-blue-400',
-    iconBg: 'bg-blue-100 text-blue-600',
+    borderHover: 'hover:border-[var(--navy)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--navy)]',
     badge: 'Live',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -78,8 +77,8 @@ const complianceModules = [
     label: 'GSTR-1',
     desc: 'Outward supply statement — B2B, B2C, export summaries and JSON generation',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-400',
-    iconBg: 'bg-gray-100 text-gray-600',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-2)]',
     badge: 'Monthly',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -92,8 +91,8 @@ const complianceModules = [
     label: 'GSTR-1 Annual (Filed)',
     desc: 'Import a full financial year of filed GSTR-1 from the portal and export the whole year to Excel',
     gradient: 'from-white to-blue-50/60',
-    borderHover: 'hover:border-blue-400',
-    iconBg: 'bg-blue-100 text-blue-600',
+    borderHover: 'hover:border-[var(--navy)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--navy)]',
     badge: 'Live',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -106,8 +105,8 @@ const complianceModules = [
     label: 'GSTR-3B',
     desc: 'Summary return with tax liability, ITC claims, and JSON download for portal filing',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-400',
-    iconBg: 'bg-gray-100 text-gray-600',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-2)]',
     badge: 'Monthly',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -121,8 +120,8 @@ const complianceModules = [
     label: 'GSTR-2A',
     desc: 'Auto-populated inward supply statement from supplier filings for ITC reconciliation',
     gradient: 'from-white to-blue-50/60',
-    borderHover: 'hover:border-blue-400',
-    iconBg: 'bg-blue-100 text-blue-600',
+    borderHover: 'hover:border-[var(--navy)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--navy)]',
     badge: 'Live',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -135,8 +134,8 @@ const complianceModules = [
     label: 'GSTR-2B',
     desc: 'Static ITC statement generated monthly — definitive basis for claiming input tax credits',
     gradient: 'from-white to-blue-50/60',
-    borderHover: 'hover:border-blue-400',
-    iconBg: 'bg-blue-100 text-blue-600',
+    borderHover: 'hover:border-[var(--navy)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--navy)]',
     badge: 'Live',
     icon: (
       <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
@@ -152,8 +151,8 @@ const coreModules = [
     label: 'e-Invoicing',
     desc: 'Generate and manage IRNs directly with the IRP portal',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-300',
-    iconBg: 'bg-gray-100 text-gray-500',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-3)]',
     badge: 'Opens 31 Oct 2026',
     locked: true,
     icon: (
@@ -167,8 +166,8 @@ const coreModules = [
     label: 'e-Way Bill Register',
     desc: 'Goods movement register and automated generation for consignments above threshold',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-300',
-    iconBg: 'bg-gray-100 text-gray-500',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-3)]',
     badge: 'Opens 31 Oct 2026',
     locked: true,
     icon: (
@@ -182,8 +181,8 @@ const coreModules = [
     label: 'GST Annuals (GSTR-9)',
     desc: 'Load and review the annual return (GSTR-9) figures from the portal',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-300',
-    iconBg: 'bg-gray-100 text-gray-500',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-3)]',
     badge: 'Opens 31 Oct 2026',
     locked: true,
     icon: (
@@ -197,8 +196,8 @@ const coreModules = [
     label: 'GSTR-9C Reconciliation',
     desc: 'Annual reconciliation statement between GSTR-9 and the audited financial statements',
     gradient: 'from-white to-gray-50/60',
-    borderHover: 'hover:border-gray-300',
-    iconBg: 'bg-gray-100 text-gray-500',
+    borderHover: 'hover:border-[var(--sand-2)]',
+    iconBg: 'bg-[var(--cream)] text-[var(--ink-3)]',
     badge: 'Opens 31 Oct 2026',
     locked: true,
     icon: (
@@ -214,7 +213,7 @@ function TrendBadge({ trend, label }: { trend: 'up' | 'down' | 'neutral'; label:
   const styles = {
     up: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     down: 'bg-red-50 text-red-700 border-red-200',
-    neutral: 'bg-gray-100 text-gray-600 border-gray-200',
+    neutral: 'bg-[var(--cream)] text-[var(--ink-2)] border-[var(--sand)]',
   };
   const arrows = { up: '\u2191', down: '\u2193', neutral: '\u2022' };
   return (
@@ -254,7 +253,7 @@ function ModuleCard({
   // "Coming Soon" / locked modules render a non-navigating card so a click
   // doesn't dead-end on a 404 instead of a live <Link>.
   const isComingSoon = badge === 'Coming Soon' || !!locked;
-  const baseCls = `group relative block overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br ${gradient} p-5 transition-all duration-200`;
+  const baseCls = `group relative block overflow-hidden rounded-xl border border-[var(--sand)] bg-gradient-to-br ${gradient} p-5 transition-all duration-200`;
   const cls = isComingSoon
     ? `${baseCls} cursor-not-allowed opacity-60`
     : `${baseCls} ${borderHover} hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gray-200/60`;
@@ -270,17 +269,17 @@ function ModuleCard({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-gray-900">{label}</h3>
+            <h3 className="text-sm font-bold text-[var(--ink)]">{label}</h3>
             {badge && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase ${isComingSoon ? 'bg-gray-200 text-gray-500' : 'bg-blue-100 text-blue-700'}`}>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase ${isComingSoon ? 'bg-[var(--sand)] text-[var(--ink-3)]' : 'bg-[var(--cream)] text-[var(--navy-2)]'}`}>
                 {badge}
               </span>
             )}
             {statusChip}
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-gray-500">{desc}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-3)]">{desc}</p>
         </div>
-        <svg className="h-4 w-4 shrink-0 text-gray-300 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-gray-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+        <svg className="h-4 w-4 shrink-0 text-[var(--sand-2)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--ink-3)]" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
         </svg>
       </div>
@@ -353,7 +352,7 @@ export default function GSTPage() {
   if (loading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -364,7 +363,6 @@ export default function GSTPage() {
   if (company.gst_status === 'unregistered' && !hasGstin) {
     return (
       <div>
-        <PageHeader title="GST" description="Goods and Services Tax" />
         <AlertBanner
           type="info"
           title="GST Not Applicable"
@@ -381,32 +379,31 @@ export default function GSTPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="GST Command Center" description="Compliance dashboard, returns, and filing management" />
 
       {/* ── GSTIN Profile Banner ── */}
-      <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-r from-slate-50 via-white to-blue-50/40">
+      <div className="relative overflow-hidden rounded-xl border border-[var(--sand)] bg-gradient-to-r from-slate-50 via-white to-blue-50/40">
         {/* Decorative background elements */}
-        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blue-100/30" />
+        <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[var(--cream)]/30" />
         <div className="pointer-events-none absolute -left-8 bottom-0 h-24 w-24 rounded-full bg-slate-100/40" />
 
         <div className="relative flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 shadow-lg shadow-blue-200/50">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--navy)] shadow-lg shadow-blue-200/50">
               <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
               </svg>
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">GSTIN</p>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-3)]">GSTIN</p>
                 <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${isComposition ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
                   {isComposition ? 'Composition' : 'Regular'}
                 </span>
               </div>
               {gstin ? (
-                <p className="mt-0.5 font-mono text-lg font-bold tracking-wide text-gray-900">{gstin}</p>
+                <p className="mt-0.5 font-mono text-lg font-bold tracking-wide text-[var(--ink)]">{gstin}</p>
               ) : (
-                <p className="mt-0.5 text-sm font-medium text-gray-400">Not configured</p>
+                <p className="mt-0.5 text-sm font-medium text-[var(--ink-3)]">Not configured</p>
               )}
             </div>
           </div>
@@ -416,20 +413,20 @@ export default function GSTPage() {
             <GstConnectButton />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:justify-end">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">State</p>
-                <p className="mt-0.5 font-semibold text-gray-700">{state}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">State</p>
+                <p className="mt-0.5 font-semibold text-[var(--ink-2)]">{state}</p>
               </div>
-              <div className="h-8 w-px bg-gray-200" />
+              <div className="h-8 w-px bg-[var(--sand)]" />
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Scheme</p>
-                <p className="mt-0.5 font-semibold text-gray-700">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">Scheme</p>
+                <p className="mt-0.5 font-semibold text-[var(--ink-2)]">
                   {isComposition ? `Composition (${company.gst_details?.compositionRate || 1}%)` : 'Regular'}
                 </p>
               </div>
-              <div className="h-8 w-px bg-gray-200" />
+              <div className="h-8 w-px bg-[var(--sand)]" />
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Entity</p>
-                <p className="mt-0.5 max-w-[16rem] truncate font-semibold text-gray-700" title={company.name}>{company.name}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">Entity</p>
+                <p className="mt-0.5 max-w-[16rem] truncate font-semibold text-[var(--ink-2)]" title={company.name}>{company.name}</p>
               </div>
             </div>
           </div>
@@ -456,7 +453,7 @@ export default function GSTPage() {
       <div>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="eyebrow">Current Period Summary</h2>
-          <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-semibold text-gray-500">{fy.label}</span>
+          <span className="rounded-full bg-[var(--cream)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--ink-3)]">{fy.label}</span>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {kpiCards.map((kpi) => (

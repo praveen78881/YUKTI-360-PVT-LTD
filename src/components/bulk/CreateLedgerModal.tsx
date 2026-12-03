@@ -38,9 +38,9 @@ export function CreateLedgerModal({ onConfirm, onClose }: Props) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="ca-modal-panel bg-white rounded-xl shadow-2xl w-full max-w-sm">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-          <h2 className="font-semibold text-gray-900">Create New Ledger</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--sand)]">
+          <h2 className="font-semibold text-[var(--ink)]">Create New Ledger</h2>
+          <button onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -54,7 +54,7 @@ export function CreateLedgerModal({ onConfirm, onClose }: Props) {
           )}
 
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-medium text-[var(--ink-2)] mb-1">
               Ledger Name *
             </label>
             <input
@@ -62,18 +62,18 @@ export function CreateLedgerModal({ onConfirm, onClose }: Props) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Ramesh Traders, Office Rent"
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full border border-[var(--sand-2)] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--navy)] focus:border-transparent"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-medium text-[var(--ink-2)] mb-1">
               Under (Group) *
             </label>
             <select
               value={groupLabel}
               onChange={(e) => handleGroupChange(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+              className="w-full border border-[var(--sand-2)] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--navy)] focus:border-transparent bg-white"
             >
               <option value="">Select group...</option>
               {uniqueGroups.map((g) => (
@@ -85,13 +85,13 @@ export function CreateLedgerModal({ onConfirm, onClose }: Props) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-medium text-[var(--ink-2)] mb-1">
               Account Type *
             </label>
             <select
               value={accountType}
               onChange={(e) => setAccountType(e.target.value)}
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+              className="w-full border border-[var(--sand-2)] rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--navy)] focus:border-transparent bg-white"
             >
               <option value="">Select type...</option>
               <option value="asset">Asset</option>
@@ -106,13 +106,13 @@ export function CreateLedgerModal({ onConfirm, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+              className="flex-1 px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] rounded-md transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+              className="flex-1 px-4 py-2 text-sm bg-[var(--navy)] text-white rounded-md hover:bg-[var(--navy-2)] transition-colors font-medium"
             >
               Create Ledger
             </button>

@@ -16,20 +16,20 @@ interface Props {
 }
 
 const inputCls =
-  'h-9 w-full rounded-lg border border-gray-300 px-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-400';
+  'h-9 w-full rounded-lg border border-[var(--sand-2)] px-3 text-sm focus:outline-none focus:border-[var(--navy)] focus:ring-1 focus:ring-[var(--navy)] disabled:bg-[var(--cream)] disabled:text-[var(--ink-3)]';
 
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-semibold text-gray-500">{label}</span>
+      <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">{label}</span>
       {children}
-      {hint && <span className="mt-0.5 block text-[10px] text-gray-400">{hint}</span>}
+      {hint && <span className="mt-0.5 block text-[10px] text-[var(--ink-3)]">{hint}</span>}
     </label>
   );
 }
 
 function SubHead({ children }: { children: React.ReactNode }) {
-  return <p className="col-span-full mt-1 text-[11px] font-bold uppercase tracking-widest text-gray-500">{children}</p>;
+  return <p className="col-span-full mt-1 text-[11px] font-bold uppercase tracking-widest text-[var(--ink-3)]">{children}</p>;
 }
 
 export function StockItemModal({ companyId, item, onClose, onSaved }: Props) {
@@ -54,9 +54,9 @@ export function StockItemModal({ companyId, item, onClose, onSaved }: Props) {
         className="ca-modal-panel flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3">
-          <span className="text-sm font-semibold text-gray-800">{item ? 'Alter Stock Item' : 'Stock Item Creation'}</span>
-          <button onClick={onClose} className="rounded-md p-1 text-gray-500 hover:bg-gray-200 hover:text-gray-700" aria-label="Close">
+        <div className="flex items-center justify-between border-b border-[var(--sand)] px-5 py-3">
+          <span className="text-sm font-semibold text-[var(--ink)]">{item ? 'Alter Stock Item' : 'Stock Item Creation'}</span>
+          <button onClick={onClose} className="rounded-md p-1 text-[var(--ink-3)] hover:bg-[var(--sand)] hover:text-[var(--ink-2)]" aria-label="Close">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
@@ -77,8 +77,8 @@ export function StockItemModal({ companyId, item, onClose, onSaved }: Props) {
           </div>
 
           {/* Statutory Details */}
-          <div className="mt-5 rounded-xl border border-gray-200 p-4">
-            <p className="mb-3 text-sm font-bold text-gray-800">Statutory Details</p>
+          <div className="mt-5 rounded-xl border border-[var(--sand)] p-4">
+            <p className="mb-3 text-sm font-bold text-[var(--ink)]">Statutory Details</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="GST applicability">
                 <select value={form.gstApplicability} onChange={(e) => set('gstApplicability', e.target.value as GstApplicability)} className={inputCls}>
@@ -123,12 +123,12 @@ export function StockItemModal({ companyId, item, onClose, onSaved }: Props) {
 
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-gray-200 px-5 py-3">
-          <button onClick={onClose} className="h-9 rounded-lg border border-gray-300 px-4 text-sm font-semibold text-gray-600 hover:bg-gray-50">Cancel</button>
+        <div className="flex items-center justify-end gap-2 border-t border-[var(--sand)] px-5 py-3">
+          <button onClick={onClose} className="h-9 rounded-lg border border-[var(--sand-2)] px-4 text-sm font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">Cancel</button>
           <button
             onClick={handleSave}
             disabled={!canSave}
-            className="h-9 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-9 rounded-lg bg-[var(--navy)] px-5 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {item ? 'Save' : 'Accept'}
           </button>

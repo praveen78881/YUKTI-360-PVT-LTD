@@ -71,24 +71,27 @@ export function PartySection(props: PartySectionProps) {
             />
           </Field>
           {numberSlot}
+          {!isReturn && (
+            <div className="flex items-center gap-0 border-b border-[var(--cream)]" style={{ borderBottom: '1px solid var(--cream)' }}>
+              <span className="flex w-[160px] shrink-0 items-center self-stretch bg-[var(--cream-2)] px-3 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)]" style={{ borderRight: '1px solid var(--cream)' }}>
+                Status
+              </span>
+              <div className="flex flex-1 items-center gap-3 px-2 py-1.5">
+                <Seg
+                  ariaLabel="Customer GST registration"
+                  value={registered ? 'reg' : 'unreg'}
+                  options={STATUS_OPTIONS}
+                  disabled={gstinLocked}
+                  onChange={(v) => {
+                    if (v === 'reg') { if (!registered) setRegistered(true); }
+                    else if (registered) { setRegistered(false); handleGstinChange(''); }
+                  }}
+                />
+                <span className="yk-hint">{registered ? 'B2B — GSTIN required' : 'B2C — sold to a consumer / unregistered buyer'}</span>
+              </div>
+            </div>
+          )}
         </div>
-
-        {!isReturn && (
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="yk-lbl !mb-0">Status</span>
-            <Seg
-              ariaLabel="Customer GST registration"
-              value={registered ? 'reg' : 'unreg'}
-              options={STATUS_OPTIONS}
-              disabled={gstinLocked}
-              onChange={(v) => {
-                if (v === 'reg') { if (!registered) setRegistered(true); }
-                else if (registered) { setRegistered(false); handleGstinChange(''); }
-              }}
-            />
-            <span className="yk-hint">{registered ? 'B2B — GSTIN required' : 'B2C — sold to a consumer / unregistered buyer'}</span>
-          </div>
-        )}
 
         <div className="yk-grid-gst">
           {(registered || isReturn) && (
@@ -156,23 +159,26 @@ export function PartySection(props: PartySectionProps) {
           />
         </Field>
         {numberSlot}
+        {!isReturn && (
+          <div className="flex items-center gap-0 border-b border-[var(--cream)]" style={{ borderBottom: '1px solid var(--cream)' }}>
+            <span className="flex w-[160px] shrink-0 items-center self-stretch bg-[var(--cream-2)] px-3 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)]" style={{ borderRight: '1px solid var(--cream)' }}>
+              Status
+            </span>
+            <div className="flex flex-1 items-center gap-3 px-2 py-1.5">
+              <Seg
+                ariaLabel="Vendor GST registration"
+                value={registered ? 'reg' : 'unreg'}
+                options={STATUS_OPTIONS}
+                onChange={(v) => {
+                  if (v === 'reg') { if (!registered) updateField('bucket', 'B2B'); }
+                  else if (registered) { updateField('bucket', 'URD'); updateField('vendorGstin', ''); }
+                }}
+              />
+              <span className="yk-hint">{registered ? 'B2B — GSTIN required' : 'No GSTIN — GST does not apply to this bill'}</span>
+            </div>
+          </div>
+        )}
       </div>
-
-      {!isReturn && (
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="yk-lbl !mb-0">Status</span>
-          <Seg
-            ariaLabel="Vendor GST registration"
-            value={registered ? 'reg' : 'unreg'}
-            options={STATUS_OPTIONS}
-            onChange={(v) => {
-              if (v === 'reg') { if (!registered) updateField('bucket', 'B2B'); }
-              else if (registered) { updateField('bucket', 'URD'); updateField('vendorGstin', ''); }
-            }}
-          />
-          <span className="yk-hint">{registered ? 'B2B — GSTIN required' : 'No GSTIN — GST does not apply to this bill'}</span>
-        </div>
-      )}
 
       {(registered || isReturn || showPos) && (
         <div className="yk-grid-gst">

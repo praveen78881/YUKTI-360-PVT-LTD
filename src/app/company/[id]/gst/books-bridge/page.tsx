@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import { BookOpenCheck, AlertTriangle } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -43,7 +42,7 @@ export default function GstBooksBridgePage() {
   }, [companyId, fromDate, toDate, entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -84,23 +83,20 @@ export default function GstBooksBridgePage() {
 
   return (
     <div className="p-4 max-w-6xl space-y-4">
-      <PageHeader
-        title="GST — Books Bridge"
-        description="Parallel wire: GST derived directly from journal entries, reconciled with the invoice register (which stays untouched)"
-      >
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons
-            title="GST Books Bridge"
-            companyName={company.name}
-            entityType={entityLabel}
-            dateRange={`${fromDate} to ${toDate}`}
-            columns={columns}
-            data={exportData}
-            pdfOrientation="landscape"
-          />
         </div>
-      </PageHeader>
+        <ExportButtons
+          title="GST Books Bridge"
+          companyName={company.name}
+          entityType={entityLabel}
+          dateRange={`${fromDate} to ${toDate}`}
+          columns={columns}
+          data={exportData}
+          pdfOrientation="landscape"
+        />
+      </div>
 
       {hasGap && result && (
         <div className="flex items-start gap-2.5 text-sm bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
@@ -117,30 +113,30 @@ export default function GstBooksBridgePage() {
       {/* Two wires, side by side */}
       {result && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <BookOpenCheck className="h-3.5 w-3.5 text-blue-600" /> Books (journal wire)
+          <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider flex items-center gap-1.5">
+              <BookOpenCheck className="h-3.5 w-3.5 text-[var(--navy)]" /> Books (journal wire)
             </p>
             <div className="mt-2 space-y-1 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Outward taxable</span><span className="font-mono">{formatIndianCurrency(result.booksOutward.taxableValue)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Output tax</span><span className="font-mono">{formatIndianCurrency(booksOutTax)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">ITC (input tax)</span><span className="font-mono">{formatIndianCurrency(booksItc)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Outward taxable</span><span className="font-mono">{formatIndianCurrency(result.booksOutward.taxableValue)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Output tax</span><span className="font-mono">{formatIndianCurrency(booksOutTax)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">ITC (input tax)</span><span className="font-mono">{formatIndianCurrency(booksItc)}</span></div>
             </div>
           </div>
-          <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Invoice register (existing wire)</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Invoice register (existing wire)</p>
             <div className="mt-2 space-y-1 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Outward taxable</span><span className="font-mono">{formatIndianCurrency(regOut.taxableValue)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Output tax</span><span className="font-mono">{formatIndianCurrency(regOutTax)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">ITC (eligible)</span><span className="font-mono">{formatIndianCurrency(regItc)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Outward taxable</span><span className="font-mono">{formatIndianCurrency(regOut.taxableValue)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Output tax</span><span className="font-mono">{formatIndianCurrency(regOutTax)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">ITC (eligible)</span><span className="font-mono">{formatIndianCurrency(regItc)}</span></div>
             </div>
           </div>
           <div className={`border rounded-xl px-4 py-3 ${result.gap.outwardTax !== 0 || result.gap.itc !== 0 ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`}>
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Difference (books − register)</p>
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Difference (books − register)</p>
             <div className="mt-2 space-y-1 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Outward taxable</span><span className={`font-mono ${result.gap.outwardTaxable !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.outwardTaxable)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Output tax</span><span className={`font-mono ${result.gap.outwardTax !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.outwardTax)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">ITC</span><span className={`font-mono ${result.gap.itc !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.itc)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Outward taxable</span><span className={`font-mono ${result.gap.outwardTaxable !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.outwardTaxable)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">Output tax</span><span className={`font-mono ${result.gap.outwardTax !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.outwardTax)}</span></div>
+              <div className="flex justify-between"><span className="text-[var(--ink-3)]">ITC</span><span className={`font-mono ${result.gap.itc !== 0 ? 'text-red-700 font-semibold' : 'text-green-700'}`}>{formatIndianCurrency(result.gap.itc)}</span></div>
             </div>
           </div>
         </div>
@@ -148,41 +144,41 @@ export default function GstBooksBridgePage() {
 
       {/* Entry-level detail */}
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : !result || result.rows.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No GST-bearing journal entries in this period. Entries with Output/Input GST lines (or SLS/PUR vouchers) appear here automatically.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No GST-bearing journal entries in this period. Entries with Output/Input GST lines (or SLS/PUR vouchers) appear here automatically.</p>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">GST Entries in the Books</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">GST Entries in the Books</h3>
+            <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0">
-                <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Entry</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Vch</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Party</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Kind</th>
-                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Taxable</th>
-                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Tax</th>
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">In Register?</th>
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Date</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Entry</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Vch</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Party</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Kind</th>
+                  <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Taxable</th>
+                  <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Tax</th>
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">In Register?</th>
                 </tr>
               </thead>
               <tbody>
                 {result.rows.map((r) => (
-                  <tr key={`${r.entryId}-${r.kind}`} className={`border-b border-gray-100 ${!r.bridged ? 'bg-amber-50/40' : ''}`}>
+                  <tr key={`${r.entryId}-${r.kind}`} className={`border-b border-[var(--cream)] ${!r.bridged ? 'bg-amber-50/40' : ''}`}>
                     <td className="px-3 py-1.5 whitespace-nowrap">{r.date}</td>
                     <td className="px-3 py-2 font-mono text-xs">{r.entryCode}</td>
                     <td className="px-3 py-2 text-xs">{r.voucherType}</td>
-                    <td className="px-3 py-2 font-medium text-gray-900">{r.partyName || '—'}</td>
+                    <td className="px-3 py-2 font-medium text-[var(--ink)]">{r.partyName || '—'}</td>
                     <td className="px-3 py-2">
-                      <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${r.kind === 'outward' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'}`}>
+                      <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${r.kind === 'outward' ? 'bg-[var(--cream)] text-[var(--navy-2)]' : 'bg-purple-100 text-purple-700'}`}>
                         {r.kind === 'outward' ? 'Outward' : 'Inward'}
                       </span>
                     </td>

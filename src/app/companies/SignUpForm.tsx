@@ -126,7 +126,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
     onSuccess(registrationData);
   };
 
-  const fieldClass = "w-full h-11 px-3.5 pl-10 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 focus:outline-none focus:ring-[3px] focus:ring-blue-600/15 focus:border-blue-600 focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm";
+  const fieldClass = "w-full h-11 px-3.5 pl-10 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 focus:outline-none focus:ring-[3px] focus:ring-[var(--navy)]/15 focus:border-[var(--navy)] focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm";
   const labelClass = "block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5";
 
   const HERO_FEATURES = [
@@ -138,7 +138,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 sm:p-6 md:p-8 relative overflow-hidden">
       {/* Visual background decorations */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-400/10 rounded-full blur-[120px]" />
+      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[var(--slate-blue)]/10 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-indigo-400/10 rounded-full blur-[120px]" />
 
       <div className="w-full max-w-5xl grid lg:grid-cols-[0.85fr_1.15fr] gap-5 items-stretch relative z-10 animate-in fade-in zoom-in-95 duration-500">
@@ -178,7 +178,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
         {/* Registration form */}
         <form onSubmit={handleSubmit} className="page-card p-8 sm:p-10 space-y-8">
           <div className="space-y-6">
-            <h3 className="text-xs font-bold text-blue-600 uppercase tracking-widest border-b border-gray-100 pb-2">
+            <h3 className="text-xs font-bold text-[var(--navy)] uppercase tracking-widest border-b border-[var(--cream)] pb-2">
               01. Basic Contact Details
             </h3>
 
@@ -253,7 +253,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
           </div>
 
           <div className="space-y-6">
-            <h3 className="text-xs font-bold text-blue-600 uppercase tracking-widest border-b border-gray-100 pb-2">
+            <h3 className="text-xs font-bold text-[var(--navy)] uppercase tracking-widest border-b border-[var(--cream)] pb-2">
               02. Professional Profile
             </h3>
 
@@ -336,8 +336,8 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
           </div>
 
           <div id="field-expertise" className="space-y-6">
-            <div className="border-b border-gray-100 pb-2 flex items-center justify-between">
-              <h3 className="text-xs font-bold text-blue-600 uppercase tracking-widest">
+            <div className="border-b border-[var(--cream)] pb-2 flex items-center justify-between">
+              <h3 className="text-xs font-bold text-[var(--navy)] uppercase tracking-widest">
                 03. Areas of Expertise
               </h3>
               <span className="text-[10px] text-slate-400 font-bold uppercase">Select all that apply</span>
@@ -356,7 +356,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
                     }}
                     className={`h-9 px-4 text-xs font-semibold rounded-full border transition-all duration-300 flex items-center gap-2 cursor-pointer
                       ${active
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10'
+                        ? 'bg-[var(--navy)] text-white border-[var(--navy)] shadow-md shadow-blue-500/10'
                         : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-100/50'}`}
                   >
                     <Award className="h-3.5 w-3.5 shrink-0" />
@@ -373,7 +373,7 @@ export default function SignUpForm({ onSuccess }: SignUpFormProps) {
           </div>
 
           {/* Footer Submit Button */}
-          <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[var(--cream)] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
               <Lock className="h-3.5 w-3.5" /> Secured offline storage
             </div>

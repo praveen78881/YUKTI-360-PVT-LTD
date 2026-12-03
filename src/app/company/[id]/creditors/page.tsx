@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ScheduleIIIAgeingCard } from '@/components/formats/ScheduleIIIAgeingCard';
 import { useAgeingBasis, useInvoiceDueDates } from '@/components/bills/ageingBasis';
 import { localISODate } from '@/components/bills/shared/format';
@@ -65,35 +64,34 @@ export default function CreditorsPage() {
   if (loading || entriesLoading || !company || !companyId) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Creditors" description="Trade payables — per-party outstanding and ageing" />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total Payable</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-gray-900">
-            <span className="text-sm text-gray-400">&#8377;</span>{inr(totalOutstanding)}
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Total Payable</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--ink)]">
+            <span className="text-sm text-[var(--ink-3)]">&#8377;</span>{inr(totalOutstanding)}
           </p>
-          <p className="mt-0.5 text-[11px] text-gray-500">{partyCount} part{partyCount !== 1 ? 'ies' : 'y'}</p>
+          <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{partyCount} part{partyCount !== 1 ? 'ies' : 'y'}</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Over 6 Months</p>
-          <p className={`mt-1 font-mono text-2xl font-bold tabular-nums ${over6m > 0 ? 'text-amber-600' : 'text-gray-900'}`}>
-            <span className="text-sm text-gray-400">&#8377;</span>{inr(over6m)}
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Over 6 Months</p>
+          <p className={`mt-1 font-mono text-2xl font-bold tabular-nums ${over6m > 0 ? 'text-amber-600' : 'text-[var(--ink)]'}`}>
+            <span className="text-sm text-[var(--ink-3)]">&#8377;</span>{inr(over6m)}
           </p>
-          <p className="mt-0.5 text-[11px] text-gray-500">{basis === 'due' ? 'Over 6 months past due' : 'Long outstanding'}</p>
+          <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{basis === 'due' ? 'Over 6 months past due' : 'Long outstanding'}</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-4">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Suppliers</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-gray-900">{partyCount}</p>
-          <p className="mt-0.5 text-[11px] text-gray-500">With outstanding balance</p>
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Suppliers</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--ink)]">{partyCount}</p>
+          <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">With outstanding balance</p>
         </div>
       </div>
 
@@ -114,16 +112,16 @@ export default function CreditorsPage() {
       {selectedRow && (
         <>
           <div className="fixed inset-0 z-40 bg-black/20" onClick={() => setSelectedParty(null)} />
-          <div className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-gray-200 bg-white shadow-2xl">
+          <div className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-[var(--sand)] bg-white shadow-2xl">
             {/* Drawer header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--cream)] px-5 py-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Creditor Details</p>
-                <p className="mt-0.5 text-sm font-bold text-gray-900 max-w-[280px] truncate">{selectedRow.accountName}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Creditor Details</p>
+                <p className="mt-0.5 text-sm font-bold text-[var(--ink)] max-w-[280px] truncate">{selectedRow.accountName}</p>
               </div>
               <button
                 onClick={() => setSelectedParty(null)}
-                className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+                className="rounded-lg p-1.5 text-[var(--ink-3)] transition-colors hover:bg-[var(--cream)] hover:text-[var(--ink-2)]"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -134,17 +132,17 @@ export default function CreditorsPage() {
             {/* Drawer body */}
             <div className="flex-1 overflow-y-auto p-5 space-y-5">
               {/* Outstanding summary */}
-              <div className="rounded-lg border border-gray-100 bg-gray-50/50 p-4 space-y-3">
+              <div className="rounded-lg border border-[var(--cream)] bg-[var(--cream-2)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-gray-700">Total Payable</span>
-                  <span className="font-mono text-sm font-bold text-gray-900">{inr(selectedRow.ageing.total)}</span>
+                  <span className="text-[11px] font-bold text-[var(--ink-2)]">Total Payable</span>
+                  <span className="font-mono text-sm font-bold text-[var(--ink)]">{inr(selectedRow.ageing.total)}</span>
                 </div>
               </div>
 
               {/* Ageing breakdown */}
               {selectedRow.scheduleIIIAgeing && (
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Ageing Breakdown</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)] mb-2">Ageing Breakdown</p>
                   <div className="space-y-1.5">
                     {[
                       { label: 'Not Yet Due', value: selectedRow.scheduleIIIAgeing.notYetDue ?? 0 },
@@ -155,8 +153,8 @@ export default function CreditorsPage() {
                       { label: '> 3 Years', value: selectedRow.scheduleIIIAgeing.moreThan3Years },
                     ].filter((b) => b.value > 0).map((b) => (
                       <div key={b.label} className="flex items-center justify-between">
-                        <span className="text-[11px] text-gray-500">{b.label}</span>
-                        <span className="font-mono text-[11px] font-semibold text-gray-700">{inr(b.value)}</span>
+                        <span className="text-[11px] text-[var(--ink-3)]">{b.label}</span>
+                        <span className="font-mono text-[11px] font-semibold text-[var(--ink-2)]">{inr(b.value)}</span>
                       </div>
                     ))}
                   </div>
@@ -165,22 +163,22 @@ export default function CreditorsPage() {
 
               {/* Transactions */}
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)] mb-2">
                   Transactions ({selectedInvoices.length})
                 </p>
                 {selectedInvoices.length === 0 ? (
-                  <p className="text-[11px] text-gray-400 italic">No transactions found</p>
+                  <p className="text-[11px] text-[var(--ink-3)] italic">No transactions found</p>
                 ) : (
                   <div className="space-y-1">
                     {selectedInvoices.map((inv, i) => {
                       const due = inv.amount > 0 ? dueDates.get(inv.voucherNo) : undefined;
                       return (
-                        <div key={i} className="flex items-center justify-between rounded-lg border border-gray-100 px-3 py-2">
+                        <div key={i} className="flex items-center justify-between rounded-lg border border-[var(--cream)] px-3 py-2">
                           <div>
-                            <p className="font-mono text-[11px] font-semibold text-gray-800">{inv.voucherNo}</p>
-                            <p className="text-[10px] text-gray-400">{inv.date} &middot; {inv.type}{due && <> &middot; Due {due}</>}</p>
+                            <p className="font-mono text-[11px] font-semibold text-[var(--ink)]">{inv.voucherNo}</p>
+                            <p className="text-[10px] text-[var(--ink-3)]">{inv.date} &middot; {inv.type}{due && <> &middot; Due {due}</>}</p>
                           </div>
-                          <span className={`font-mono text-[11px] font-bold ${inv.amount > 0 ? 'text-gray-900' : 'text-emerald-600'}`}>
+                          <span className={`font-mono text-[11px] font-bold ${inv.amount > 0 ? 'text-[var(--ink)]' : 'text-emerald-600'}`}>
                             {inv.amount > 0 ? '' : '-'}{inr(Math.abs(inv.amount))}
                           </span>
                         </div>

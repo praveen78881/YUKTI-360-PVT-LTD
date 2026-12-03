@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { toast } from 'sonner';
 import { Upload, FileText, Scale, Building2, TrendingUp, BookOpen, RefreshCw } from 'lucide-react';
 import {
@@ -106,23 +105,23 @@ export default function TallyViewerPage() {
   if (loading || !company || !companyId) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Tally" description="Import a Tally JSON export and view its Balance Sheet, P&L, Trial Balance and Ledgers">
+      <div className="flex items-center justify-end gap-2 mb-4">
         {ds && (
           <button
             onClick={reImport}
-            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-bold border border-gray-200 bg-white rounded-lg hover:bg-gray-50 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 h-9 px-3.5 text-xs font-bold border border-[var(--sand)] bg-white rounded-lg hover:bg-[var(--cream-2)] transition-colors shadow-sm"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-gray-500" /> Re-import
+            <RefreshCw className="h-3.5 w-3.5 text-[var(--ink-3)]" /> Re-import
           </button>
         )}
-      </PageHeader>
+      </div>
 
       <input
         ref={fileRef}
@@ -135,12 +134,12 @@ export default function TallyViewerPage() {
 
       {/* ── Empty state / import ── */}
       {!ds ? (
-        <div className="rounded-2xl border-2 border-dashed border-gray-200 bg-white p-12 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50">
-            <FileText className="h-7 w-7 text-blue-600" />
+        <div className="rounded-2xl border-2 border-dashed border-[var(--sand)] bg-white p-12 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--cream)]">
+            <FileText className="h-7 w-7 text-[var(--navy)]" />
           </div>
-          <h2 className="text-base font-bold text-gray-900">Import a Tally JSON file</h2>
-          <p className="mx-auto mt-1.5 max-w-lg text-xs leading-relaxed text-gray-500">
+          <h2 className="text-base font-bold text-[var(--ink)]">Import a Tally JSON file</h2>
+          <p className="mx-auto mt-1.5 max-w-lg text-xs leading-relaxed text-[var(--ink-3)]">
             Accepts Tally <span className="font-semibold">JSON</span> exports only (in Tally: Export → <span className="font-semibold">File Format → JSON</span>).
             For full reports select <span className="font-semibold">both</span> the
             <span className="font-semibold"> List of Accounts</span> (masters) and the <span className="font-semibold">Day Book</span> (all dates) together.
@@ -151,7 +150,7 @@ export default function TallyViewerPage() {
           <button
             onClick={reImport}
             disabled={importing}
-            className="mx-auto mt-5 inline-flex items-center gap-2 h-11 px-6 text-sm font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-60 transition-colors shadow-sm"
+            className="mx-auto mt-5 inline-flex items-center gap-2 h-11 px-6 text-sm font-bold bg-[var(--navy)] text-white rounded-xl hover:bg-[var(--navy-2)] disabled:opacity-60 transition-colors shadow-sm"
           >
             {importing ? <><div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Importing…</> : <><Upload className="h-4 w-4" /> Import Tally JSON</>}
           </button>
@@ -159,12 +158,12 @@ export default function TallyViewerPage() {
       ) : (
         <>
           {/* ── Import summary ── */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50"><FileText className="h-4 w-4 text-blue-600" /></div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--cream)]"><FileText className="h-4 w-4 text-[var(--navy)]" /></div>
               <div>
-                <p className="text-sm font-bold text-gray-800">{ds.fileName}</p>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-sm font-bold text-[var(--ink)]">{ds.fileName}</p>
+                <p className="text-[11px] text-[var(--ink-3)]">
                   {ds.ledgers.length} ledgers · {ds.vouchers.length} vouchers · {ds.minDate || '—'} to {ds.maxDate || '—'}
                 </p>
               </div>
@@ -173,19 +172,19 @@ export default function TallyViewerPage() {
           </div>
 
           {/* ── Period + report selector ── */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 space-y-4">
+          <div className="rounded-xl border border-[var(--sand)] bg-white p-4 space-y-4">
             <div className="flex flex-wrap items-end gap-4">
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">From</label>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)] mb-1">From</label>
                 <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)}
-                  className="h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+                  className="h-9 px-3 text-sm border border-[var(--sand)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/20 focus:border-[var(--navy)]" />
               </div>
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">To</label>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)] mb-1">To</label>
                 <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)}
-                  className="h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500" />
+                  className="h-9 px-3 text-sm border border-[var(--sand)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/20 focus:border-[var(--navy)]" />
               </div>
-              <p className="text-[11px] text-gray-400 pb-2">Balance Sheet &amp; Trial Balance are shown <b>as at To</b>; P&amp;L &amp; Ledger use the full range.</p>
+              <p className="text-[11px] text-[var(--ink-3)] pb-2">Balance Sheet &amp; Trial Balance are shown <b>as at To</b>; P&amp;L &amp; Ledger use the full range.</p>
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -196,7 +195,7 @@ export default function TallyViewerPage() {
                     key={r.key}
                     onClick={() => setReport(r.key)}
                     className={`inline-flex items-center gap-2 h-9 px-4 rounded-lg text-xs font-bold border transition-colors ${
-                      active ? 'bg-blue-600 border-blue-600 text-white shadow-sm' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+                      active ? 'bg-[var(--navy)] border-[var(--navy)] text-white shadow-sm' : 'bg-white border-[var(--sand)] text-[var(--ink-2)] hover:bg-[var(--cream-2)]'
                     }`}
                   >
                     <r.icon className="h-3.5 w-3.5" /> {r.label}
@@ -211,28 +210,28 @@ export default function TallyViewerPage() {
             <ReportCard title={`Trial Balance — as at ${toDate || ds.maxDate}`}>
               <table className="w-full min-w-[520px] text-xs">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50/80">
-                    <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Ledger</th>
-                    <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Debit (₹)</th>
-                    <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Credit (₹)</th>
+                  <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+                    <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Ledger</th>
+                    <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Debit (₹)</th>
+                    <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Credit (₹)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {trialBalance.rows.length === 0 ? (
-                    <tr><td colSpan={3} className="px-4 py-10 text-center text-gray-400">No balances in this period.</td></tr>
+                    <tr><td colSpan={3} className="px-4 py-10 text-center text-[var(--ink-3)]">No balances in this period.</td></tr>
                   ) : trialBalance.rows.map((r) => (
-                    <tr key={r.name} className="border-t border-gray-50 hover:bg-gray-50/60">
-                      <td className="px-4 py-2 text-[11px] font-medium text-gray-800">{r.name}</td>
-                      <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{r.debit ? inr(r.debit) : '-'}</td>
-                      <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{r.credit ? inr(r.credit) : '-'}</td>
+                    <tr key={r.name} className="border-t border-[var(--cream-2)] hover:bg-[var(--cream-2)]/60">
+                      <td className="px-4 py-2 text-[11px] font-medium text-[var(--ink)]">{r.name}</td>
+                      <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{r.debit ? inr(r.debit) : '-'}</td>
+                      <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{r.credit ? inr(r.credit) : '-'}</td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-gray-300 bg-gray-50 font-bold">
-                    <td className="px-4 py-2.5 text-[11px] text-gray-800">Total</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-900">{inr(trialBalance.totalDebit)}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-900">{inr(trialBalance.totalCredit)}</td>
+                  <tr className="border-t-2 border-[var(--sand-2)] bg-[var(--cream-2)] font-bold">
+                    <td className="px-4 py-2.5 text-[11px] text-[var(--ink)]">Total</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">{inr(trialBalance.totalDebit)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">{inr(trialBalance.totalCredit)}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -244,13 +243,13 @@ export default function TallyViewerPage() {
 
           {report === 'profit-loss' && profitLoss && (
             <ReportCard title={`Profit & Loss — ${fromDate || ds.minDate} to ${toDate || ds.maxDate}`}>
-              <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-gray-100">
+              <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-[var(--cream)]">
                 <TwoColList heading="Expenses" lines={profitLoss.expenses} total={profitLoss.totalExpense}
                   tail={profitLoss.netProfit >= 0 ? { label: 'Net Profit', value: profitLoss.netProfit } : undefined} />
                 <TwoColList heading="Income" lines={profitLoss.income} total={profitLoss.totalIncome}
                   tail={profitLoss.netProfit < 0 ? { label: 'Net Loss', value: -profitLoss.netProfit } : undefined} />
               </div>
-              <p className={`px-4 py-2.5 border-t border-gray-100 text-xs font-bold ${profitLoss.netProfit >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
+              <p className={`px-4 py-2.5 border-t border-[var(--cream)] text-xs font-bold ${profitLoss.netProfit >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                 {profitLoss.netProfit >= 0 ? `Net Profit: ₹${inr(profitLoss.netProfit)}` : `Net Loss: ₹${inr(-profitLoss.netProfit)}`}
               </p>
             </ReportCard>
@@ -258,11 +257,11 @@ export default function TallyViewerPage() {
 
           {report === 'balance-sheet' && balanceSheet && (
             <ReportCard title={`Balance Sheet — as at ${toDate || ds.maxDate}`}>
-              <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-gray-100">
+              <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-[var(--cream)]">
                 <TwoColList heading="Liabilities" lines={balanceSheet.liabilities} total={balanceSheet.totalLiabilities} />
                 <TwoColList heading="Assets" lines={balanceSheet.assets} total={balanceSheet.totalAssets} />
               </div>
-              <p className={`px-4 py-2.5 border-t border-gray-100 text-[11px] font-semibold ${balanceSheet.balanced ? 'text-emerald-600' : 'text-amber-600'}`}>
+              <p className={`px-4 py-2.5 border-t border-[var(--cream)] text-[11px] font-semibold ${balanceSheet.balanced ? 'text-emerald-600' : 'text-amber-600'}`}>
                 {balanceSheet.balanced ? '✓ Balance Sheet tallies.' : `⚠ Assets and Liabilities differ by ₹${inr(Math.abs(balanceSheet.totalAssets - balanceSheet.totalLiabilities))} (check group classification / completeness of the export).`}
               </p>
             </ReportCard>
@@ -270,53 +269,53 @@ export default function TallyViewerPage() {
 
           {report === 'ledgers' && (
             <ReportCard title="Ledger">
-              <div className="px-4 py-3 border-b border-gray-100">
+              <div className="px-4 py-3 border-b border-[var(--cream)]">
                 <select
                   value={selectedLedger}
                   onChange={(e) => setSelectedLedger(e.target.value)}
-                  className="h-9 w-full max-w-sm px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="h-9 w-full max-w-sm px-3 text-sm border border-[var(--sand)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/20 focus:border-[var(--navy)]"
                 >
                   <option value="">Select a ledger…</option>
                   {ledgerNames.map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </div>
               {!ledgerReport ? (
-                <p className="px-4 py-10 text-center text-xs text-gray-400">Choose a ledger to view its statement.</p>
+                <p className="px-4 py-10 text-center text-xs text-[var(--ink-3)]">Choose a ledger to view its statement.</p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-xs">
                     <thead>
-                      <tr className="border-b border-gray-100 bg-gray-50/80">
-                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Date</th>
-                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Voucher</th>
-                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Particulars</th>
-                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Debit</th>
-                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Credit</th>
-                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Balance</th>
+                      <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Date</th>
+                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Voucher</th>
+                        <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Particulars</th>
+                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Debit</th>
+                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Credit</th>
+                        <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Balance</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="border-t border-gray-50 bg-gray-50/40">
-                        <td className="px-4 py-2 text-[11px] text-gray-500" colSpan={5}>Opening Balance</td>
-                        <td className="px-4 py-2 text-right font-mono text-[11px] font-semibold text-gray-700">
+                      <tr className="border-t border-[var(--cream-2)] bg-[var(--cream-2)]/40">
+                        <td className="px-4 py-2 text-[11px] text-[var(--ink-3)]" colSpan={5}>Opening Balance</td>
+                        <td className="px-4 py-2 text-right font-mono text-[11px] font-semibold text-[var(--ink-2)]">
                           {inr(Math.abs(ledgerReport.opening))} {ledgerReport.opening >= 0 ? 'Dr' : 'Cr'}
                         </td>
                       </tr>
                       {ledgerReport.transactions.map((t, i) => (
-                        <tr key={i} className="border-t border-gray-50 hover:bg-gray-50/60">
-                          <td className="px-4 py-2 font-mono text-[11px] text-gray-600">{t.date}</td>
-                          <td className="px-4 py-2 text-[11px] text-gray-600">{t.type}{t.number ? ` #${t.number}` : ''}</td>
-                          <td className="px-4 py-2 text-[11px] text-gray-500 max-w-[220px] truncate">{t.narration || '-'}</td>
-                          <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{t.debit ? inr(t.debit) : '-'}</td>
-                          <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{t.credit ? inr(t.credit) : '-'}</td>
-                          <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{inr(Math.abs(t.running))} {t.running >= 0 ? 'Dr' : 'Cr'}</td>
+                        <tr key={i} className="border-t border-[var(--cream-2)] hover:bg-[var(--cream-2)]/60">
+                          <td className="px-4 py-2 font-mono text-[11px] text-[var(--ink-2)]">{t.date}</td>
+                          <td className="px-4 py-2 text-[11px] text-[var(--ink-2)]">{t.type}{t.number ? ` #${t.number}` : ''}</td>
+                          <td className="px-4 py-2 text-[11px] text-[var(--ink-3)] max-w-[220px] truncate">{t.narration || '-'}</td>
+                          <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{t.debit ? inr(t.debit) : '-'}</td>
+                          <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{t.credit ? inr(t.credit) : '-'}</td>
+                          <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{inr(Math.abs(t.running))} {t.running >= 0 ? 'Dr' : 'Cr'}</td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr className="border-t-2 border-gray-300 bg-gray-50 font-bold">
-                        <td className="px-4 py-2.5 text-[11px] text-gray-800" colSpan={5}>Closing Balance</td>
-                        <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-900">
+                      <tr className="border-t-2 border-[var(--sand-2)] bg-[var(--cream-2)] font-bold">
+                        <td className="px-4 py-2.5 text-[11px] text-[var(--ink)]" colSpan={5}>Closing Balance</td>
+                        <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">
                           {inr(Math.abs(ledgerReport.closing))} {ledgerReport.closing >= 0 ? 'Dr' : 'Cr'}
                         </td>
                       </tr>
@@ -334,9 +333,9 @@ export default function TallyViewerPage() {
 
 function ReportCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white overflow-hidden">
-      <div className="border-b border-gray-100 px-4 py-2.5">
-        <h3 className="text-sm font-bold text-gray-800">{title}</h3>
+    <div className="rounded-xl border border-[var(--sand)] bg-white overflow-hidden">
+      <div className="border-b border-[var(--cream)] px-4 py-2.5">
+        <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
       </div>
       <div className="overflow-x-auto">{children}</div>
     </div>
@@ -349,34 +348,34 @@ function TwoColList({
   const grand = total + (tail ? tail.value : 0);
   return (
     <div>
-      <div className="px-4 py-2 bg-gray-50/60 border-b border-gray-100">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">{heading}</span>
+      <div className="px-4 py-2 bg-[var(--cream-2)]/60 border-b border-[var(--cream)]">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">{heading}</span>
       </div>
       <table className="w-full text-xs">
         <tbody>
           {lines.length === 0 && !tail ? (
-            <tr><td className="px-4 py-6 text-center text-gray-400">—</td></tr>
+            <tr><td className="px-4 py-6 text-center text-[var(--ink-3)]">—</td></tr>
           ) : (
             <>
               {lines.map((l) => (
-                <tr key={l.name} className="border-b border-gray-50">
-                  <td className="px-4 py-2 text-[11px] text-gray-700">{l.name}</td>
-                  <td className="px-4 py-2 text-right font-mono text-[11px] text-gray-700">{inr(l.amount)}</td>
+                <tr key={l.name} className="border-b border-[var(--cream-2)]">
+                  <td className="px-4 py-2 text-[11px] text-[var(--ink-2)]">{l.name}</td>
+                  <td className="px-4 py-2 text-right font-mono text-[11px] text-[var(--ink-2)]">{inr(l.amount)}</td>
                 </tr>
               ))}
               {tail && (
-                <tr className="border-b border-gray-50">
-                  <td className="px-4 py-2 text-[11px] font-semibold text-gray-800">{tail.label}</td>
-                  <td className="px-4 py-2 text-right font-mono text-[11px] font-semibold text-gray-800">{inr(tail.value)}</td>
+                <tr className="border-b border-[var(--cream-2)]">
+                  <td className="px-4 py-2 text-[11px] font-semibold text-[var(--ink)]">{tail.label}</td>
+                  <td className="px-4 py-2 text-right font-mono text-[11px] font-semibold text-[var(--ink)]">{inr(tail.value)}</td>
                 </tr>
               )}
             </>
           )}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-gray-300 bg-gray-50 font-bold">
-            <td className="px-4 py-2.5 text-[11px] text-gray-800">Total</td>
-            <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-900">{inr(grand)}</td>
+          <tr className="border-t-2 border-[var(--sand-2)] bg-[var(--cream-2)] font-bold">
+            <td className="px-4 py-2.5 text-[11px] text-[var(--ink)]">Total</td>
+            <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">{inr(grand)}</td>
           </tr>
         </tfoot>
       </table>

@@ -198,11 +198,11 @@ export default function AuthPage() {
         <div className="w-full max-w-5xl">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-gray-900">Choose your workspace</h2>
-              <p className="text-sm text-gray-500 mt-0.5">Select the profile that fits you — it tailors the menu to what you need.</p>
+              <h2 className="text-xl font-extrabold tracking-tight text-[var(--ink)]">Choose your workspace</h2>
+              <p className="text-sm text-[var(--ink-3)] mt-0.5">Select the profile that fits you — it tailors the menu to what you need.</p>
             </div>
             <button onClick={() => setStep('sign')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-blue-600 transition-colors shrink-0">
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-3)] hover:text-[var(--navy)] transition-colors shrink-0">
               <ArrowLeft className="h-3.5 w-3.5" /> Back to sign in
             </button>
           </div>
@@ -221,12 +221,12 @@ export default function AuthPage() {
   }
 
   // ── Step 1: sign in / sign up (split card) ─────────────────────────────────
-  const inp = "w-full h-11 pl-11 pr-4 text-sm bg-gray-100 border border-transparent rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 placeholder:text-gray-400 transition-colors";
+  const inp = "w-full h-11 pl-11 pr-4 text-sm bg-[var(--cream)] border border-transparent rounded-xl focus:outline-none focus:bg-white focus:border-[var(--navy)] focus:ring-2 focus:ring-[var(--navy)]/20 placeholder:text-[var(--ink-3)] transition-colors";
   const pc = checkPassword(password);
 
   return (
     <div className="min-h-screen app-surface flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl grid md:grid-cols-2 rounded-3xl bg-white overflow-hidden border border-gray-100 shadow-[0_28px_60px_-22px_rgba(8,40,48,0.28)]">
+      <div className="w-full max-w-4xl grid md:grid-cols-2 rounded-3xl bg-white overflow-hidden border border-[var(--cream)] shadow-[0_28px_60px_-22px_rgba(8,40,48,0.28)]">
 
         {/* ── Left: WELCOME panel (same deep-teal hero as the in-app dashboard) ── */}
         <div className="hero relative hidden md:flex flex-col justify-center px-10 py-16 text-white overflow-hidden !rounded-none">
@@ -259,29 +259,29 @@ export default function AuthPage() {
 
         {/* ── Right: form ── */}
         <div className="px-8 py-12 sm:px-10 sm:py-14">
-          <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">
             {mode === 'login' ? 'Sign in' : 'Create account'}
           </h1>
 
           <form onSubmit={handleSignSubmit} className="mt-6 space-y-3.5">
             {mode === 'signup' && (
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-3)]" />
                 <input className={inp} value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" required />
               </div>
             )}
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-3)]" />
               <input className={inp} type="email" autoComplete="email" value={email}
                 onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
             </div>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-3)]" />
               <input className={`${inp} pr-16`} type={showPwd ? 'text' : 'password'} value={password}
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
               <button type="button" onClick={() => setShowPwd((s) => !s)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700">
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 text-[11px] font-bold text-[var(--navy)] hover:text-[var(--navy-2)]">
                 {showPwd ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />} {showPwd ? 'HIDE' : 'SHOW'}
               </button>
             </div>
@@ -295,7 +295,7 @@ export default function AuthPage() {
             )}
             {mode === 'signup' && (
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-3)]" />
                 <input className={inp} type={showPwd ? 'text' : 'password'} value={confirm} autoComplete="new-password"
                   onChange={(e) => setConfirm(e.target.value)} placeholder="Confirm password" required />
               </div>
@@ -303,13 +303,13 @@ export default function AuthPage() {
 
             {mode === 'login' && (
               <div className="flex items-center justify-between text-xs">
-                <label className="inline-flex items-center gap-2 text-gray-600 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 text-[var(--ink-2)] cursor-pointer select-none">
                   <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                    className="h-3.5 w-3.5 rounded border-[var(--sand-2)] text-[var(--navy)] focus:ring-[var(--navy)]" />
                   Remember me
                 </label>
                 <button type="button" onClick={handleForgot}
-                  className="font-bold text-blue-600 hover:text-blue-700">Forgot Password?</button>
+                  className="font-bold text-[var(--navy)] hover:text-[var(--navy-2)]">Forgot Password?</button>
               </div>
             )}
 
@@ -322,22 +322,22 @@ export default function AuthPage() {
 
           {/* Or divider */}
           <div className="flex items-center gap-3 my-4">
-            <span className="h-px flex-1 bg-gray-200" />
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-gray-400">Or</span>
-            <span className="h-px flex-1 bg-gray-200" />
+            <span className="h-px flex-1 bg-[var(--sand)]" />
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-3)]">Or</span>
+            <span className="h-px flex-1 bg-[var(--sand)]" />
           </div>
 
           {/* Google */}
           <button type="button" onClick={signInWithGoogle} disabled={busy}
-            className="w-full h-11 inline-flex items-center justify-center gap-2.5 rounded-full border border-gray-200 bg-white text-sm font-bold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-60">
+            className="w-full h-11 inline-flex items-center justify-center gap-2.5 rounded-full border border-[var(--sand)] bg-white text-sm font-bold text-[var(--ink-2)] hover:bg-[var(--cream-2)] transition-colors disabled:opacity-60">
             <GoogleIcon /> Continue with Google
           </button>
 
           {/* toggle */}
-          <p className="text-center text-xs text-gray-500 mt-5">
+          <p className="text-center text-xs text-[var(--ink-3)] mt-5">
             {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
             <button type="button" onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}
-              className="font-bold text-blue-600 hover:text-blue-700">
+              className="font-bold text-[var(--navy)] hover:text-[var(--navy-2)]">
               {mode === 'login' ? 'Sign Up' : 'Sign In'}
             </button>
           </p>
@@ -350,7 +350,7 @@ export default function AuthPage() {
 /** One password requirement, ticked green when met. */
 function PwdRule({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
-    <li className={`flex items-center gap-1.5 text-[11px] font-medium ${ok ? 'text-green-600' : 'text-gray-400'}`}>
+    <li className={`flex items-center gap-1.5 text-[11px] font-medium ${ok ? 'text-green-600' : 'text-[var(--ink-3)]'}`}>
       {ok ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
       {children}
     </li>
@@ -368,19 +368,19 @@ function ProfileCard({
 }) {
   return (
     <div className="stat-card !p-0 flex flex-col h-[460px] overflow-hidden">
-      <div className="flex items-center gap-3 p-5 border-b border-gray-100">
+      <div className="flex items-center gap-3 p-5 border-b border-[var(--cream)]">
         <span className="icon-badge"><span className="text-white">{icon}</span></span>
         <div className="min-w-0">
-          <h3 className="text-lg font-extrabold tracking-tight text-gray-900 leading-tight">{title}</h3>
-          <p className="text-xs text-gray-500 truncate">{subtitle}</p>
+          <h3 className="text-lg font-extrabold tracking-tight text-[var(--ink)] leading-tight">{title}</h3>
+          <p className="text-xs text-[var(--ink-3)] truncate">{subtitle}</p>
         </div>
       </div>
       <div className="flex-1 min-h-0 overflow-y-auto p-5">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2.5">What you get</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)] mb-2.5">What you get</p>
         <ul className="space-y-2.5">
           {features.map((f) => (
-            <li key={f} className="flex items-start gap-2.5 text-sm text-gray-700">
-              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+            <li key={f} className="flex items-start gap-2.5 text-sm text-[var(--ink-2)]">
+              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--navy)]">
                 <Check className="h-3 w-3" />
               </span>
               <span className="leading-snug">{f}</span>
@@ -388,7 +388,7 @@ function ProfileCard({
           ))}
         </ul>
       </div>
-      <div className="p-4 border-t border-gray-100">
+      <div className="p-4 border-t border-[var(--cream)]">
         <button onClick={onSelect} className="btn-pill-primary w-full">
           Select
           <ArrowRight className="h-4 w-4" />

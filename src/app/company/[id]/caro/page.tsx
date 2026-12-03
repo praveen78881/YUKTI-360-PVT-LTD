@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
 import type { EntityType } from '@/types/company';
@@ -50,7 +49,7 @@ export default function CAROPage() {
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -75,10 +74,7 @@ export default function CAROPage() {
 
   return (
     <div>
-      <PageHeader
-        title="CARO (Companies Auditor's Report Order)"
-        description="Checklist for matters to be included in the auditor's report — CARO 2020"
-      >
+      <div className="flex items-center justify-end gap-2 mb-4">
         <ExportButtons
           title="CARO Checklist"
           companyName={company.name}
@@ -87,34 +83,34 @@ export default function CAROPage() {
           columns={columns}
           data={exportData}
         />
-      </PageHeader>
+      </div>
 
       <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
-          <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Applicable clauses</p>
-          <p className="text-lg font-bold text-blue-700">{applicable}</p>
+        <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+          <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Applicable clauses</p>
+          <p className="text-lg font-bold text-[var(--navy-2)]">{applicable}</p>
         </div>
         <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3">
-          <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Complied</p>
+          <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Complied</p>
           <p className="text-lg font-bold text-green-700">{complied} / {applicable}</p>
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-16">Clause</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Description</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-20">Applicable</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-24">Complied</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Remarks</th>
+            <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-16">Clause</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Description</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-20">Applicable</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-24">Complied</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Remarks</th>
             </tr>
           </thead>
           <tbody>
             {items.map((item) => (
-              <tr key={item.id} className="border-b border-gray-100">
-                <td className="px-3 py-2 font-mono text-gray-600">{item.clause}</td>
+              <tr key={item.id} className="border-b border-[var(--cream)]">
+                <td className="px-3 py-2 font-mono text-[var(--ink-2)]">{item.clause}</td>
                 <td className="px-3 py-2">{item.description}</td>
                 <td className="px-3 py-2">
                   <input
@@ -128,7 +124,7 @@ export default function CAROPage() {
                   <select
                     value={item.complied}
                     onChange={(e) => updateItem(item.id, { complied: e.target.value as CAROItem['complied'] })}
-                    className="border border-gray-200 rounded px-2 py-1 text-sm"
+                    className="border border-[var(--sand)] rounded px-2 py-1 text-sm"
                   >
                     <option value="na">N/A</option>
                     <option value="yes">Yes</option>
@@ -141,7 +137,7 @@ export default function CAROPage() {
                     value={item.remarks}
                     onChange={(e) => updateItem(item.id, { remarks: e.target.value })}
                     placeholder="Remarks"
-                    className="w-full border border-gray-200 rounded px-2 py-1 text-sm"
+                    className="w-full border border-[var(--sand)] rounded px-2 py-1 text-sm"
                   />
                 </td>
               </tr>

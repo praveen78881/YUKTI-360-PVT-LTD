@@ -31,14 +31,14 @@ export function GstPeriodPicker({ value, onChange }: { value: string; onChange: 
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4">
+    <div className="flex flex-col gap-3 rounded-xl border border-[var(--sand)] bg-white p-4">
       {/* Financial year */}
       <div className="flex items-center gap-3">
-        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Financial Year</span>
+        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Financial Year</span>
         <select
           value={fyStart}
           onChange={(e) => selectFy(Number(e.target.value))}
-          className="rounded-lg border border-gray-200 bg-gray-50/60 px-3 py-1.5 text-sm font-semibold text-gray-800 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          className="rounded-lg border border-[var(--sand)] bg-[var(--cream-2)]/60 px-3 py-1.5 text-sm font-semibold text-[var(--ink)] focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]"
         >
           {fys.map((fy) => (
             <option key={fy.startYear} value={fy.startYear}>FY {fy.label}</option>
@@ -48,7 +48,7 @@ export function GstPeriodPicker({ value, onChange }: { value: string; onChange: 
 
       {/* Quarter */}
       <div className="flex items-center gap-3">
-        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Quarter</span>
+        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Quarter</span>
         <div className="flex flex-wrap gap-1.5">
           {([1, 2, 3, 4] as const).map((q) => (
             <button
@@ -56,7 +56,7 @@ export function GstPeriodPicker({ value, onChange }: { value: string; onChange: 
               type="button"
               onClick={() => selectQuarter(q)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                q === quarter ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                q === quarter ? 'bg-[var(--navy)] text-white' : 'bg-[var(--cream)] text-[var(--ink-2)] hover:bg-[var(--sand)]'
               }`}
             >
               {quarterLabel(q)}
@@ -67,7 +67,7 @@ export function GstPeriodPicker({ value, onChange }: { value: string; onChange: 
 
       {/* Month */}
       <div className="flex items-center gap-3">
-        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Month</span>
+        <span className="w-24 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Month</span>
         <div className="flex flex-wrap gap-1.5">
           {months.map((m) => {
             const p = toPeriod(m.year, m.month);
@@ -78,7 +78,7 @@ export function GstPeriodPicker({ value, onChange }: { value: string; onChange: 
                 type="button"
                 onClick={() => onChange(p)}
                 className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  selected ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  selected ? 'bg-emerald-600 text-white' : 'bg-[var(--cream)] text-[var(--ink-2)] hover:bg-[var(--sand)]'
                 }`}
               >
                 {monthShort(m.month)} {m.year}

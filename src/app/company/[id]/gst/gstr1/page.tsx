@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { toast } from 'sonner';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { getOrCreateFiling, saveFiling } from '@/lib/gstr1/gstr1Db';
 import { autoFillFromInvoices } from '@/lib/gstr1/autoFillFromInvoices';
@@ -79,14 +78,14 @@ const INV_TYPE_OPTS = [
 
 function Th({ ch, right }: { ch?: string; right?: boolean }) {
   return (
-    <th className={`px-3 py-2 text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap bg-gray-50 ${right?'text-right':'text-left'}`}>
+    <th className={`px-3 py-2 text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap bg-[var(--cream-2)] ${right?'text-right':'text-left'}`}>
       {ch}
     </th>
   );
 }
 function Td({ children, mono, right, dim }: { children: React.ReactNode; mono?: boolean; right?: boolean; dim?: boolean }) {
   return (
-    <td className={`px-3 py-1.5 text-sm border-b border-gray-100 ${mono?'font-mono text-[12px] tabular-nums':''} ${right?'text-right':''} ${dim?'text-gray-400':''}`}>
+    <td className={`px-3 py-1.5 text-sm border-b border-[var(--cream)] ${mono?'font-mono text-[12px] tabular-nums':''} ${right?'text-right':''} ${dim?'text-[var(--ink-3)]':''}`}>
       {children}
     </td>
   );
@@ -94,23 +93,23 @@ function Td({ children, mono, right, dim }: { children: React.ReactNode; mono?: 
 function F({ label, children, className='' }: { label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <label className="block text-[11px] text-gray-500 mb-0.5">{label}</label>
+      <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">{label}</label>
       {children}
     </div>
   );
 }
 function Inp({ value, onChange, placeholder, className='', disabled=false }: { value: string|number; onChange:(v:string)=>void; placeholder?:string; className?:string; disabled?:boolean }) {
-  return <input disabled={disabled} className={`border border-gray-300 rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-blue-400 ${disabled?'bg-gray-100 text-gray-400 cursor-not-allowed':''} ${className}`} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} />;
+  return <input disabled={disabled} className={`border border-[var(--sand-2)] rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-[var(--navy)] ${disabled?'bg-[var(--cream)] text-[var(--ink-3)] cursor-not-allowed':''} ${className}`} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} />;
 }
 function Sel({ value, onChange, options }: { value:string; onChange:(v:string)=>void; options:{value:string;label:string}[] }) {
-  return <select className="border border-gray-300 rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-blue-400" value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>;
+  return <select className="border border-[var(--sand-2)] rounded px-2 py-1 text-sm w-full focus:outline-none focus:border-[var(--navy)]" value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select>;
 }
 // Small RCM switch used in table rows (compact — no text; state is the colour).
 function RCMPill({ val, onClick, disabled }: { val:'Y'|'N'; onClick?:()=>void; disabled?:boolean }) {
   return (
     <button type="button" role="switch" aria-checked={val==='Y'} onClick={onClick} disabled={disabled}
       title={val==='Y'?'RCM: ON — click to turn off':'RCM: OFF — click to turn on'}
-      className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors align-middle ${val==='Y'?'bg-orange-500':'bg-gray-300'} ${disabled?'opacity-60 cursor-default':'cursor-pointer hover:opacity-90'}`}>
+      className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors align-middle ${val==='Y'?'bg-orange-500':'bg-[var(--sand)]'} ${disabled?'opacity-60 cursor-default':'cursor-pointer hover:opacity-90'}`}>
       <span className={`inline-block w-3 h-3 rounded-full bg-white shadow transform transition-transform mt-0.5 ${val==='Y'?'translate-x-3.5':'translate-x-0.5'}`} />
     </button>
   );
@@ -121,10 +120,10 @@ function RCMToggle({ val, onChange, label }: { val:'Y'|'N'; onChange:(v:'Y'|'N')
     <button type="button" role="switch" aria-checked={val==='Y'} onClick={()=>onChange(val==='Y'?'N':'Y')}
       title={val==='Y'?'Reverse Charge (RCM): ON — click to turn off':'Reverse Charge (RCM): OFF — click to turn on'}
       className="inline-flex items-center gap-1.5 focus:outline-none">
-      <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors ${val==='Y'?'bg-orange-500':'bg-gray-300'}`}>
+      <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors ${val==='Y'?'bg-orange-500':'bg-[var(--sand)]'}`}>
         <span className={`inline-block w-3 h-3 rounded-full bg-white shadow transform transition-transform mt-0.5 ${val==='Y'?'translate-x-3.5':'translate-x-0.5'}`} />
       </span>
-      <span className={`text-[11px] font-semibold ${val==='Y'?'text-orange-700':'text-gray-400'}`}>{label??'RCM'}</span>
+      <span className={`text-[11px] font-semibold ${val==='Y'?'text-orange-700':'text-[var(--ink-3)]'}`}>{label??'RCM'}</span>
     </button>
   );
 }
@@ -132,12 +131,12 @@ function RCMToggle({ val, onChange, label }: { val:'Y'|'N'; onChange:(v:'Y'|'N')
 function AmendDivider({ section, tableNum }: { section:string; tableNum:string }) {
   return (
     <div className="mt-6 mb-3 flex items-center gap-3">
-      <div className="flex-1 h-px bg-gray-200" />
+      <div className="flex-1 h-px bg-[var(--sand)]" />
       <div className="flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1">
         <AmendBadge />
         <span className="text-xs font-semibold text-indigo-700">Amendments — {section} · Table {tableNum}</span>
       </div>
-      <div className="flex-1 h-px bg-gray-200" />
+      <div className="flex-1 h-px bg-[var(--sand)]" />
     </div>
   );
 }
@@ -164,9 +163,9 @@ function SummaryStrip({ taxable, igst, cgst, sgst }: { taxable:number; igst:numb
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
       {cards.map(c => (
-        <div key={c.label} className="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2">
-          <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">{c.label}</p>
-          <p className="text-sm font-bold font-mono text-gray-800 mt-0.5">{formatIndianCurrency(c.val)}</p>
+        <div key={c.label} className="bg-[var(--cream-2)] border border-[var(--sand)] rounded-lg px-3 py-2">
+          <p className="text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">{c.label}</p>
+          <p className="text-sm font-bold font-mono text-[var(--ink)] mt-0.5">{formatIndianCurrency(c.val)}</p>
         </div>
       ))}
     </div>
@@ -177,10 +176,10 @@ function SummaryStrip({ taxable, igst, cgst, sgst }: { taxable:number; igst:numb
 
 function AddPanel({ onClose, children, isAmend }: { onClose:()=>void; children:React.ReactNode; isAmend?:boolean }) {
   return (
-    <div className={`mt-3 border border-dashed rounded-xl p-4 ${isAmend?'border-indigo-200 bg-indigo-50/40':'border-blue-200 bg-blue-50/40'}`}>
+    <div className={`mt-3 border border-dashed rounded-xl p-4 ${isAmend?'border-indigo-200 bg-indigo-50/40':'border-[var(--sand)] bg-[var(--cream)]/40'}`}>
       <div className="flex items-center justify-between mb-3">
-        <span className={`text-xs font-semibold ${isAmend?'text-indigo-700':'text-blue-700'}`}>{isAmend?'Amendment Entry':'New Entry'}</span>
-        <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 leading-none font-bold text-base">×</button>
+        <span className={`text-xs font-semibold ${isAmend?'text-indigo-700':'text-[var(--navy-2)]'}`}>{isAmend?'Amendment Entry':'New Entry'}</span>
+        <button type="button" onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)] leading-none font-bold text-base">×</button>
       </div>
       {children}
     </div>
@@ -191,7 +190,7 @@ function EditPanel({ onClose, children }: { onClose:()=>void; children:React.Rea
     <div className="border border-dashed border-green-300 rounded-xl bg-green-50/40 p-4">
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-semibold text-green-700">Edit Entry</span>
-        <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 leading-none font-bold text-base">×</button>
+        <button type="button" onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)] leading-none font-bold text-base">×</button>
       </div>
       {children}
     </div>
@@ -200,8 +199,8 @@ function EditPanel({ onClose, children }: { onClose:()=>void; children:React.Rea
 function AddBtns({ onSave, onClear, saveLabel='Add' }: { onSave:()=>void; onClear:()=>void; saveLabel?:string }) {
   return (
     <div className="flex gap-2 mt-3">
-      <button type="button" onClick={onSave} className="px-4 py-1.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700">{saveLabel}</button>
-      <button type="button" onClick={onClear} className="px-4 py-1.5 bg-white text-gray-600 text-sm font-medium rounded-lg border border-gray-200 hover:bg-gray-50">Clear</button>
+      <button type="button" onClick={onSave} className="px-4 py-1.5 bg-[var(--navy)] text-white text-sm font-semibold rounded-lg hover:bg-[var(--navy-2)]">{saveLabel}</button>
+      <button type="button" onClick={onClear} className="px-4 py-1.5 bg-white text-[var(--ink-2)] text-sm font-medium rounded-lg border border-[var(--sand)] hover:bg-[var(--cream-2)]">Clear</button>
     </div>
   );
 }
@@ -209,17 +208,17 @@ function SaveCancelBtns({ onSave, onCancel }: { onSave:()=>void; onCancel:()=>vo
   return (
     <div className="flex gap-2 mt-3">
       <button type="button" onClick={onSave} className="px-4 py-1.5 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700">Save</button>
-      <button type="button" onClick={onCancel} className="px-4 py-1.5 bg-white text-gray-600 text-sm font-medium rounded-lg border border-gray-200 hover:bg-gray-50">Cancel</button>
+      <button type="button" onClick={onCancel} className="px-4 py-1.5 bg-white text-[var(--ink-2)] text-sm font-medium rounded-lg border border-[var(--sand)] hover:bg-[var(--cream-2)]">Cancel</button>
     </div>
   );
 }
 
 // ── Section table heading: title left, "+ Add" pinned top-right ─────────────────
 function SectionHeader({ title, addLabel, onAdd, hideAdd, tone='blue' }: { title?:string; addLabel:string; onAdd:()=>void; hideAdd?:boolean; tone?:'blue'|'indigo' }) {
-  const btn = tone==='indigo' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-blue-600 hover:bg-blue-700';
+  const btn = tone==='indigo' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-[var(--navy)] hover:bg-[var(--navy-2)]';
   return (
     <div className="flex items-center justify-between gap-3 mb-2">
-      {title ? <h4 className="text-sm font-semibold text-gray-700">{title}</h4> : <span />}
+      {title ? <h4 className="text-sm font-semibold text-[var(--ink-2)]">{title}</h4> : <span />}
       {!hideAdd && (
         <button type="button" onClick={onAdd}
           className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white shadow-sm ${btn}`}>
@@ -255,12 +254,12 @@ function RowContextMenu({ menu, onClose }: { menu:RowMenuState; onClose:()=>void
   const vw = typeof window!=='undefined' ? window.innerWidth : 9999;
   const vh = typeof window!=='undefined' ? window.innerHeight : 9999;
   return (
-    <div className="fixed z-[60] min-w-[172px] overflow-hidden rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-xl"
+    <div className="fixed z-[60] min-w-[172px] overflow-hidden rounded-lg border border-[var(--sand)] bg-white py-1 text-sm shadow-xl"
       style={{ top: Math.min(menu.y, vh - 96), left: Math.min(menu.x, vw - 184) }}
       onClick={(e)=>e.stopPropagation()} onContextMenu={(e)=>e.preventDefault()}>
       {menu.onEdit && (
         <button type="button" onClick={()=>{ menu.onEdit!(); onClose(); }}
-          className="flex w-full items-center gap-2 px-3 py-2 text-left text-gray-700 hover:bg-blue-50">
+          className="flex w-full items-center gap-2 px-3 py-2 text-left text-[var(--ink-2)] hover:bg-[var(--cream)]">
           <span className="text-[13px] w-4 text-center">✎</span> Edit transaction
         </button>
       )}
@@ -291,21 +290,21 @@ function DatePicker({ value, onChange, period }: { value:string; onChange:(v:str
   const nextCal = () => { if(calMonth===11){setCalYear(y=>y+1);setCalMonth(0);}else setCalMonth(m=>m+1); };
   return (
     <div className="relative">
-      <div className={`flex items-center border rounded px-2 py-1 focus-within:border-blue-400 ${!isInPeriod?'border-amber-400 bg-amber-50/40':'border-gray-300'}`}>
+      <div className={`flex items-center border rounded px-2 py-1 focus-within:border-[var(--navy)] ${!isInPeriod?'border-amber-400 bg-amber-50/40':'border-[var(--sand-2)]'}`}>
         <input className="flex-1 outline-none bg-transparent text-sm min-w-0" value={value} onChange={e=>onChange(e.target.value)}
           placeholder="DD-MM-YYYY" onKeyDown={e=>{if(e.key==='Enter'){setOpen(false);(e.target as HTMLInputElement).blur();}}} />
-        <button type="button" onMouseDown={e=>{e.preventDefault();setOpen(o=>!o);}} className="text-gray-400 hover:text-blue-500 px-0.5 shrink-0 text-sm">📅</button>
+        <button type="button" onMouseDown={e=>{e.preventDefault();setOpen(o=>!o);}} className="text-[var(--ink-3)] hover:text-[var(--navy)] px-0.5 shrink-0 text-sm">📅</button>
       </div>
       {!isInPeriod && <p className="text-[10px] text-amber-600 mt-0.5">⚠ Outside filing period</p>}
       {open && (
-        <div className="absolute top-full left-0 z-50 bg-white border border-gray-200 rounded-xl shadow-xl p-3 w-60 mt-1" onMouseDown={e=>e.preventDefault()}>
+        <div className="absolute top-full left-0 z-50 bg-white border border-[var(--sand)] rounded-xl shadow-xl p-3 w-60 mt-1" onMouseDown={e=>e.preventDefault()}>
           <div className="flex items-center justify-between mb-2">
-            <button type="button" onClick={prevCal} className="w-7 h-7 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded font-bold">‹</button>
-            <span className="text-xs font-bold text-gray-800">{MONTH_NAMES[calMonth]} {calYear}</span>
-            <button type="button" onClick={nextCal} className="w-7 h-7 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded font-bold">›</button>
+            <button type="button" onClick={prevCal} className="w-7 h-7 flex items-center justify-center text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--cream)] rounded font-bold">‹</button>
+            <span className="text-xs font-bold text-[var(--ink)]">{MONTH_NAMES[calMonth]} {calYear}</span>
+            <button type="button" onClick={nextCal} className="w-7 h-7 flex items-center justify-center text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--cream)] rounded font-bold">›</button>
           </div>
           <div className="grid grid-cols-7 gap-0.5 mb-1">
-            {['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=><div key={d} className="text-center text-[9px] font-semibold text-gray-400">{d}</div>)}
+            {['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=><div key={d} className="text-center text-[9px] font-semibold text-[var(--ink-3)]">{d}</div>)}
           </div>
           <div className="grid grid-cols-7 gap-0.5">
             {Array.from({length:firstDow}).map((_,i)=><div key={`e${i}`}/>)}
@@ -315,12 +314,12 @@ function DatePicker({ value, onChange, period }: { value:string; onChange:(v:str
               const isSel=value===ddmmyyyy;
               const inPeriodMo=!period||(String(calMonth+1).padStart(2,'0')===pMM&&String(calYear)===pYYYY);
               return <button key={day} type="button" onClick={()=>selectDay(day)}
-                className={`text-center text-xs py-1 rounded font-medium transition-colors ${isSel?'bg-blue-600 text-white':inPeriodMo?'hover:bg-blue-50 text-gray-700':'hover:bg-amber-50 text-amber-500'}`}>{day}</button>;
+                className={`text-center text-xs py-1 rounded font-medium transition-colors ${isSel?'bg-[var(--navy)] text-white':inPeriodMo?'hover:bg-[var(--cream)] text-[var(--ink-2)]':'hover:bg-amber-50 text-amber-500'}`}>{day}</button>;
             })}
           </div>
-          <div className="mt-2 pt-1.5 border-t border-gray-100 flex justify-between">
-            <button type="button" onClick={()=>{setCalMonth(today.getMonth());setCalYear(today.getFullYear());}} className="text-[10px] text-blue-500 hover:text-blue-700">Today</button>
-            <button type="button" onClick={()=>setOpen(false)} className="text-[10px] text-gray-400 hover:text-gray-600">Close</button>
+          <div className="mt-2 pt-1.5 border-t border-[var(--cream)] flex justify-between">
+            <button type="button" onClick={()=>{setCalMonth(today.getMonth());setCalYear(today.getFullYear());}} className="text-[10px] text-[var(--navy)] hover:text-[var(--navy-2)]">Today</button>
+            <button type="button" onClick={()=>setOpen(false)} className="text-[10px] text-[var(--ink-3)] hover:text-[var(--ink-2)]">Close</button>
           </div>
         </div>
       )}
@@ -343,23 +342,23 @@ function PeriodPickerModal({ period, onSelect, onClose }: { period:string; onSel
     <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center" onClick={onClose}>
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl p-5 w-72" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
-          <button type="button" onClick={()=>setFY(f=>f-1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-600 font-bold text-lg">‹</button>
+          <button type="button" onClick={()=>setFY(f=>f-1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--cream)] text-[var(--ink-2)] font-bold text-lg">‹</button>
           <div className="text-center">
-            <p className="text-sm font-bold text-gray-800">FY {fy}–{String(fy+1).slice(2)}</p>
-            <p className="text-[10px] text-gray-400">Apr {fy} – Mar {fy+1}</p>
+            <p className="text-sm font-bold text-[var(--ink)]">FY {fy}–{String(fy+1).slice(2)}</p>
+            <p className="text-[10px] text-[var(--ink-3)]">Apr {fy} – Mar {fy+1}</p>
           </div>
-          <button type="button" onClick={()=>setFY(f=>f+1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-600 font-bold text-lg">›</button>
+          <button type="button" onClick={()=>setFY(f=>f+1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--cream)] text-[var(--ink-2)] font-bold text-lg">›</button>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {fyMonths.map(({l,p,y})=>{
             const isActive=p===period; const fut=isFuture(p);
             return <button key={p} type="button" disabled={fut} onClick={()=>{if(!fut){onSelect(p);onClose();}}}
-              className={`py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive?'bg-blue-600 text-white shadow-sm':fut?'text-gray-300 cursor-not-allowed':'hover:bg-blue-50 text-gray-700 border border-gray-200 hover:border-blue-300'}`}>
+              className={`py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive?'bg-[var(--navy)] text-white shadow-sm':fut?'text-[var(--sand-2)] cursor-not-allowed':'hover:bg-[var(--cream)] text-[var(--ink-2)] border border-[var(--sand)] hover:border-[var(--sand-2)]'}`}>
               <div>{l}</div><div className="text-[9px] opacity-60">{y}</div>
             </button>;
           })}
         </div>
-        <button type="button" onClick={onClose} className="mt-4 w-full text-xs text-gray-400 hover:text-gray-600 py-1">Close</button>
+        <button type="button" onClick={onClose} className="mt-4 w-full text-xs text-[var(--ink-3)] hover:text-[var(--ink-2)] py-1">Close</button>
       </div>
     </div>
   );
@@ -476,7 +475,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
           <F label="Invoice Value (₹)"><Inp value={d.val||''} onChange={v=>setD({...d,val:parseFloat(v)||0})} className="text-right" /></F>
           <F label="Place of Supply">
             <Sel value={d.pos} onChange={v=>setD({...d,pos:v})} options={STATE_OPTS} />
-            <p className="text-[9px] text-gray-400 mt-0.5">Auto-set from GSTIN; edit if needed</p>
+            <p className="text-[9px] text-[var(--ink-3)] mt-0.5">Auto-set from GSTIN; edit if needed</p>
           </F>
           <F label="Invoice Type"><Sel value={d.inv_typ} onChange={v=>setD({...d,inv_typ:v as B2BInvoice['inv_typ']})} options={INV_TYPE_OPTS} /></F>
           <F label="Tax Rate (%)">
@@ -486,22 +485,22 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
             <Inp value={txval||''} onChange={v=>{ const tv=parseFloat(v)||0; const t=calcTax(tv,rt,inter,isDiff,diffPct); setD({...d,itms:[{num:1,itm_det:{...d.itms[0].itm_det,txval:tv,...t}}]}); }} className="text-right" />
           </F>
           {inter
-            ? <F label="IGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.iamt??''} onChange={v=>setD({...d,itms:itm(d,{iamt:parseFloat(v)||undefined})})} className="text-right bg-blue-50" /></F>
+            ? <F label="IGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.iamt??''} onChange={v=>setD({...d,itms:itm(d,{iamt:parseFloat(v)||undefined})})} className="text-right bg-[var(--cream)]" /></F>
             : <>
-                <F label="CGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.camt??''} onChange={v=>setD({...d,itms:itm(d,{camt:parseFloat(v)||undefined})})} className="text-right bg-blue-50" /></F>
-                <F label="SGST/UTGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.samt??''} onChange={v=>setD({...d,itms:itm(d,{samt:parseFloat(v)||undefined})})} className="text-right bg-blue-50" /></F>
+                <F label="CGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.camt??''} onChange={v=>setD({...d,itms:itm(d,{camt:parseFloat(v)||undefined})})} className="text-right bg-[var(--cream)]" /></F>
+                <F label="SGST/UTGST (₹) — auto-calculated"><Inp value={d.itms[0]?.itm_det.samt??''} onChange={v=>setD({...d,itms:itm(d,{samt:parseFloat(v)||undefined})})} className="text-right bg-[var(--cream)]" /></F>
               </>
           }
           <F label="Cess (₹)"><Inp value={d.itms[0]?.itm_det.csamt||''} onChange={v=>setD({...d,itms:itm(d,{csamt:parseFloat(v)||undefined})})} placeholder="0" className="text-right" /></F>
         </div>
         {/* Differential rate */}
-        <div className="mt-3 p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
+        <div className="mt-3 p-2.5 bg-[var(--cream-2)] border border-[var(--sand)] rounded-lg">
           <div className="flex items-center gap-2">
             <button type="button" onClick={()=>{ setIsDiff(v=>!v); const t=calcTax(txval,rt,inter,!isDiff,diffPct); setD({...d,itms:[{num:1,itm_det:{...d.itms[0].itm_det,...t}}]}); }}
-              className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors ${isDiff?'bg-indigo-500':'bg-gray-300'}`}>
+              className={`relative inline-flex h-4 w-7 shrink-0 rounded-full transition-colors ${isDiff?'bg-indigo-500':'bg-[var(--sand)]'}`}>
               <span className={`inline-block w-3 h-3 rounded-full bg-white shadow transform transition-transform mt-0.5 ${isDiff?'translate-x-3':'translate-x-0.5'}`} />
             </button>
-            <span className="text-[11px] text-gray-600 font-medium">Supply eligible for differential % of existing tax rate? (Govt. notified)</span>
+            <span className="text-[11px] text-[var(--ink-2)] font-medium">Supply eligible for differential % of existing tax rate? (Govt. notified)</span>
           </div>
           {isDiff&&(
             <div className="mt-2 flex items-center gap-3">
@@ -517,8 +516,8 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
           <RCMToggle val={d.rchrg} onChange={v=>setD({...d,rchrg:v})} />
         </div>
         <div className="flex gap-2 mt-3">
-          <button type="button" onClick={onSave} className="px-4 py-1.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700">{saveLabel}</button>
-          <button type="button" onClick={onClear} className="px-4 py-1.5 bg-white text-gray-600 text-sm font-medium rounded-lg border border-gray-200 hover:bg-gray-50">Clear</button>
+          <button type="button" onClick={onSave} className="px-4 py-1.5 bg-[var(--navy)] text-white text-sm font-semibold rounded-lg hover:bg-[var(--navy-2)]">{saveLabel}</button>
+          <button type="button" onClick={onClear} className="px-4 py-1.5 bg-white text-[var(--ink-2)] text-sm font-medium rounded-lg border border-[var(--sand)] hover:bg-[var(--cream-2)]">Clear</button>
         </div>
       </>
     );
@@ -557,7 +556,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
         onContextMenu={(e)=>rowMenu.open(e, isAuto
           ? { onEdit:()=>startEditAuto(row), onDelete:()=>{ if(window.confirm('Delete this auto-imported invoice from the GST register? Journal entries are not affected.')) onDeleteAuto(row.id); } }
           : { onEdit:()=>startEdit(row), onDelete:()=>del(row.id) })}
-        className={`border-b border-gray-100 ${isAuto?'bg-blue-50/30 hover:bg-blue-50/60':`hover:bg-gray-50 ${idx%2===1?'bg-gray-50/40':''}`}`}>
+        className={`border-b border-[var(--cream)] ${isAuto?'bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60':`hover:bg-[var(--cream-2)] ${idx%2===1?'bg-[var(--cream-2)]/40':''}`}`}>
         <Td dim><span className="text-[10px] tabular-nums">{idx+1}</span></Td>
         <Td mono>
           <div className="flex items-center gap-1">{isAuto&&<BooksBadge />}<span className="text-[11px]">{row.ctin||'—'}</span></div>
@@ -567,7 +566,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
         <Td dim>{row.idt}</Td>
         <Td right mono>{formatIndianCurrency(row.val)}</Td>
         <Td dim><span className="text-[10px]">{STATE_CODES[row.pos]?.split(' ')[0]||row.pos}</span></Td>
-        <Td dim><span className="text-[11px] bg-gray-100 px-1 rounded">{row.inv_typ}</span></Td>
+        <Td dim><span className="text-[11px] bg-[var(--cream)] px-1 rounded">{row.inv_typ}</span></Td>
         <Td dim>{row.itms[0]?.itm_det.rt}%</Td>
         <Td right mono>{formatIndianCurrency(row.itms[0]?.itm_det.txval??0)}</Td>
         <Td right mono>{row.itms[0]?.itm_det.iamt?formatIndianCurrency(row.itms[0].itm_det.iamt):'—'}</Td>
@@ -586,7 +585,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
       {view !== 'amend' && (<>
       <SummaryStrip taxable={totalTxval} igst={totalIgst} cgst={totalCgst} sgst={totalSgst} />
       <SectionHeader addLabel="Add B2B entry" onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-[var(--sand)] shadow-sm">
         <table className="w-full text-sm">
           <thead><tr>
             <Th ch="#" /><Th ch="GSTIN / State" /><Th ch="Invoice No." /><Th ch="Invoice Date" /><Th ch="Value" right /><Th ch="POS" /><Th ch="Type" /><Th ch="Rate" /><Th ch="Taxable" right /><Th ch="IGST" right /><Th ch="CGST" right /><Th ch="SGST" right /><Th ch="Cess" right /><Th ch="RCM" />
@@ -599,7 +598,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
                   <tr className="bg-green-50 border-b border-green-200">
                     <td colSpan={14} className="p-3">
                       <EditPanel onClose={()=>setEditAutoId(null)}>
-                        <p className="text-[10px] text-gray-400 mb-2">Editing GST-level fields only. Journal entries are not affected.</p>
+                        <p className="text-[10px] text-[var(--ink-3)] mb-2">Editing GST-level fields only. Journal entries are not affected.</p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                           <F label="GSTIN of Recipient"><Inp value={editAutoDraft.ctin} onChange={v=>setEditAutoDraft({...editAutoDraft,ctin:v.toUpperCase()})} placeholder="29AAAAA0000A1Z5" /></F>
                           <F label="Invoice No."><Inp value={editAutoDraft.inum} onChange={v=>setEditAutoDraft({...editAutoDraft,inum:v})} /></F>
@@ -625,7 +624,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
                 </td>
               </tr>
             ) : <B2BRow key={row.id} row={row} idx={autoRows.length+i} isAuto={false} />)}
-            {allRows.length===0&&<tr><td colSpan={14} className="px-4 py-8 text-center text-sm text-gray-400">No B2B entries for this period</td></tr>}
+            {allRows.length===0&&<tr><td colSpan={14} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No B2B entries for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -680,7 +679,7 @@ function B2BSection({ autoRows, filing, onChange, period, companyStateCode, onDe
         </div>
       )}
       {amendRows.length === 0 && !addingAmend && (
-        <p className="text-sm text-gray-400 italic mb-2">No amendments for this period.</p>
+        <p className="text-sm text-[var(--ink-3)] italic mb-2">No amendments for this period.</p>
       )}
 
       {!addingAmend
@@ -773,14 +772,14 @@ function B2CLSection({ autoRows, filing, onChange, period, companyStateCode, onD
       <SectionHeader addLabel="Add B2CL entry" onAdd={()=>setAdding(true)} hideAdd={adding} />
 
       {/* Main table */}
-      <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-[var(--sand)] shadow-sm">
         <table className="w-full text-sm">
           <thead><tr>
             <Th ch="#" /><Th ch="Invoice No." /><Th ch="Invoice Date" /><Th ch="Invoice Value" right /><Th ch="Place of Supply" /><Th ch="Rate%" /><Th ch="Taxable Value" right /><Th ch="IGST (Inter-state)" right /><Th ch="Cess" right /><Th />
           </tr></thead>
           <tbody>
             {autoRows.map((row,i)=>(
-              <tr key={row.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported invoice? Journal entries are not affected.')) onDeleteAuto(row.id); } })} className="bg-blue-50/30 hover:bg-blue-50/60 border-b border-gray-100">
+              <tr key={row.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported invoice? Journal entries are not affected.')) onDeleteAuto(row.id); } })} className="bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60 border-b border-[var(--cream)]">
                 <Td dim><span className="text-[10px]">{i+1}</span></Td>
                 <Td><div className="flex items-center gap-1.5"><BooksBadge /><span className="font-medium">{row.inum}</span></div></Td>
                 <Td dim>{row.idt}</Td>
@@ -790,7 +789,7 @@ function B2CLSection({ autoRows, filing, onChange, period, companyStateCode, onD
                 <Td right mono>{formatIndianCurrency(row.itms[0]?.itm_det.txval??0)}</Td>
                 <Td right mono>{formatIndianCurrency(row.itms[0]?.itm_det.iamt??0)}</Td>
                 <Td right mono dim>—</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {filing.b2cl.map((row,i) => editId===row.id ? (
@@ -820,7 +819,7 @@ function B2CLSection({ autoRows, filing, onChange, period, companyStateCode, onD
                 </td>
               </tr>
             ) : (
-              <tr key={row.id} title="Right-click for edit / delete" onContextMenu={(e)=>rowMenu.open(e,{ onEdit:()=>startEdit(row), onDelete:()=>del(row.id) })} className={`hover:bg-gray-50 border-b border-gray-100 ${i%2===1?'bg-gray-50/40':''}`}>
+              <tr key={row.id} title="Right-click for edit / delete" onContextMenu={(e)=>rowMenu.open(e,{ onEdit:()=>startEdit(row), onDelete:()=>del(row.id) })} className={`hover:bg-[var(--cream-2)] border-b border-[var(--cream)] ${i%2===1?'bg-[var(--cream-2)]/40':''}`}>
                 <Td dim><span className="text-[10px]">{autoRows.length+i+1}</span></Td>
                 <Td><span className="font-medium">{row.inum}</span></Td>
                 <Td dim>{row.idt}</Td>
@@ -833,10 +832,10 @@ function B2CLSection({ autoRows, filing, onChange, period, companyStateCode, onD
                 </Td>
                 <Td right mono>{formatIndianCurrency(row.itms[0]?.itm_det.iamt??0)}</Td>
                 <Td right mono dim>{row.itms[0]?.itm_det.csamt?formatIndianCurrency(row.itms[0].itm_det.csamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {all.length===0&&<tr><td colSpan={10} className="px-4 py-8 text-center text-sm text-gray-400">No B2CL invoices for this period</td></tr>}
+            {all.length===0&&<tr><td colSpan={10} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No B2CL invoices for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -907,7 +906,7 @@ function B2CLSection({ autoRows, filing, onChange, period, companyStateCode, onD
           </table>
         </div>
       )}
-      {amendRows.length===0&&!addingAmend&&<p className="text-sm text-gray-400 italic mb-2">No amendments for this period.</p>}
+      {amendRows.length===0&&!addingAmend&&<p className="text-sm text-[var(--ink-3)] italic mb-2">No amendments for this period.</p>}
 
       {!addingAmend
         ? <button type="button" onClick={()=>{setEditAmendId(null);setAddingAmend(true);}} className="text-sm text-indigo-600 hover:text-indigo-800 font-medium">+ Click here to add an amendment</button>
@@ -944,14 +943,14 @@ function B2CSSection({ autoRows, filing, onChange, view='regular', period='' }: 
     <div>
       <SummaryStrip taxable={totalTxval} igst={totalIgst} cgst={totalCgst} sgst={totalSgst} />
       <SectionHeader addLabel={isAmend?'Add B2CSA entry':'Add B2CS entry'} onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>
             {isAmend && <Th ch="Orig. Month" />}<Th ch="Type" /><Th ch="Place of Supply" /><Th ch="Rate%" /><Th ch="Taxable Value" right /><Th ch="IGST" right /><Th ch="CGST" right /><Th ch="SGST/UTGST" right /><Th ch="Cess" right /><Th />
           </tr></thead>
           <tbody>
             {autoList.map(r=>(
-              <tr key={r.id} className="bg-blue-50/30 hover:bg-blue-50/60">
+              <tr key={r.id} className="bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60">
                 <Td><div className="flex items-center gap-1.5"><BooksBadge />{r.sply_ty}</div></Td>
                 <Td dim>{STATE_CODES[r.pos]||r.pos}</Td><Td dim>{r.rt}%</Td>
                 <Td right mono>{formatIndianCurrency(r.txval)}</Td>
@@ -959,11 +958,11 @@ function B2CSSection({ autoRows, filing, onChange, view='regular', period='' }: 
                 <Td right mono>{r.camt?formatIndianCurrency(r.camt):'—'}</Td>
                 <Td right mono>{r.samt?formatIndianCurrency(r.samt):'—'}</Td>
                 <Td right mono dim>—</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {manualList.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-gray-50'}>
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-[var(--cream-2)]'}>
                 {isAmend && <Td dim>{r.omon||'—'}</Td>}
                 <Td>{r.sply_ty}{r.typ==='E'&&<span className="ml-1 text-[9px] font-semibold text-purple-600">E</span>}</Td>
                 <Td dim>{STATE_CODES[r.pos]||r.pos}</Td><Td dim>{r.rt}%</Td>
@@ -972,10 +971,10 @@ function B2CSSection({ autoRows, filing, onChange, view='regular', period='' }: 
                 <Td right mono>{r.camt?formatIndianCurrency(r.camt):'—'}</Td>
                 <Td right mono>{r.samt?formatIndianCurrency(r.samt):'—'}</Td>
                 <Td right mono dim>{r.csamt?formatIndianCurrency(r.csamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {all.length===0&&<tr><td colSpan={isAmend?10:9} className="px-4 py-8 text-center text-sm text-gray-400">No {isAmend?'B2CS amendments':'B2CS supplies'} for this period</td></tr>}
+            {all.length===0&&<tr><td colSpan={isAmend?10:9} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No {isAmend?'B2CS amendments':'B2CS supplies'} for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -988,7 +987,7 @@ function B2CSSection({ autoRows, filing, onChange, view='regular', period='' }: 
               <div className="flex gap-2 mt-0.5">
                 {(['INTRA','INTER'] as const).map(t=>(
                   <button key={t} type="button" onClick={()=>{ const isInter=t==='INTER'; const rt=d.rt; const tv=d.txval; const iamt=isInter?Math.round(tv*rt/100*100)/100:undefined; const camt=!isInter?Math.round(tv*rt/200*100)/100:undefined; const samt=camt; setD({...d,sply_ty:t,iamt,camt,samt}); }}
-                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}`}>
+                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-[var(--ink-2)] border-[var(--sand-2)] hover:bg-[var(--cream-2)]'}`}>
                     {t}<span className="opacity-70 text-[9px] block">{t==='INTER'?'→ IGST':'→ CGST+SGST'}</span>
                   </button>
                 ))}
@@ -1037,25 +1036,25 @@ function EXPSection({ autoRows, filing, onChange, onDeleteAuto, view='regular' }
   return (
     <div>
       <SectionHeader addLabel={isAmend?'Add EXPA entry':'Add export entry'} onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>
             {isAmend && <><Th ch="Orig. Inv No." /><Th ch="Orig. Date" /></>}<Th ch="Export Type" /><Th ch="Invoice No." /><Th ch="Invoice Date" /><Th ch="Invoice Value" right /><Th ch="Shipping Bill No." /><Th ch="Shipping Bill Date" /><Th ch="Port Code" /><Th ch="Rate%" /><Th ch="Taxable Value" right /><Th ch="IGST" right /><Th />
           </tr></thead>
           <tbody>
             {autoList.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported export invoice? Journal entries are not affected.')) onDeleteAuto(r.id); } })} className="bg-blue-50/30 hover:bg-blue-50/60">
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported export invoice? Journal entries are not affected.')) onDeleteAuto(r.id); } })} className="bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60">
                 <Td>{r.exp_typ}</Td><Td><div className="flex items-center gap-1"><BooksBadge />{r.inum}</div></Td><Td dim>{r.idt}</Td>
                 <Td right mono>{formatIndianCurrency(r.val)}</Td>
                 <Td dim>{r.sbnum||'—'}</Td><Td dim>{r.sbdt||'—'}</Td><Td dim>{r.sbpcode||'—'}</Td>
                 <Td dim>{r.itms[0]?.rt}%</Td>
                 <Td right mono>{formatIndianCurrency(r.itms[0]?.txval??0)}</Td>
                 <Td right mono>{r.itms[0]?.iamt?formatIndianCurrency(r.itms[0].iamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {manualList.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-gray-50'}>
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-[var(--cream-2)]'}>
                 {isAmend && <><Td dim>{r.origInvNum||'—'}</Td><Td dim>{r.origInvDt||'—'}</Td></>}
                 <Td>{r.exp_typ}</Td><Td>{r.inum}</Td><Td dim>{r.idt}</Td>
                 <Td right mono>{formatIndianCurrency(r.val)}</Td>
@@ -1063,10 +1062,10 @@ function EXPSection({ autoRows, filing, onChange, onDeleteAuto, view='regular' }
                 <Td dim>{r.itms[0]?.rt}%</Td>
                 <Td right mono>{formatIndianCurrency(r.itms[0]?.txval??0)}</Td>
                 <Td right mono>{r.itms[0]?.iamt?formatIndianCurrency(r.itms[0].iamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {allRows.length===0&&<tr><td colSpan={isAmend?13:11} className="px-4 py-8 text-center text-sm text-gray-400">No {isAmend?'export amendments':'exports'} for this period</td></tr>}
+            {allRows.length===0&&<tr><td colSpan={isAmend?13:11} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No {isAmend?'export amendments':'exports'} for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -1117,7 +1116,7 @@ function CDNRSection({ autoRows, filing, onChange, onDeleteAuto, view='regular' 
   const allRows = [...autoRows, ...list];
   const emptyMsg = isAmend ? 'No amendments to earlier registered notes' : 'No credit/debit notes to registered persons';
   const renderRow = (r: CDNRNote, auto: boolean) => (
-    <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e, auto?{ onDelete:()=>{ if(window.confirm('Delete this auto-imported credit/debit note? Journal entries are not affected.')) onDeleteAuto(r.id); } }:{ onDelete:()=>del(r.id) })} className={auto?'bg-blue-50/30 hover:bg-blue-50/60':'hover:bg-gray-50'}>
+    <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e, auto?{ onDelete:()=>{ if(window.confirm('Delete this auto-imported credit/debit note? Journal entries are not affected.')) onDeleteAuto(r.id); } }:{ onDelete:()=>del(r.id) })} className={auto?'bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60':'hover:bg-[var(--cream-2)]'}>
       <Td mono>{auto?<div className="flex items-center gap-1"><BooksBadge /><span className="text-[11px]">{r.ctin}</span></div>:r.ctin}</Td>
       {isAmend&&<Td dim mono>{r.nt[0]?.ont_num||'—'}</Td>}
       <Td>{r.nt[0]?.ntnum}</Td><Td dim>{r.nt[0]?.ntdt}</Td>
@@ -1128,13 +1127,13 @@ function CDNRSection({ autoRows, filing, onChange, onDeleteAuto, view='regular' 
       <Td right mono>{r.nt[0]?.itms[0]?.itm_det.iamt?formatIndianCurrency(r.nt[0].itms[0].itm_det.iamt):'—'}</Td>
       <Td right mono>{r.nt[0]?.itms[0]?.itm_det.camt?formatIndianCurrency(r.nt[0].itms[0].itm_det.camt):'—'}</Td>
       <Td right mono>{r.nt[0]?.itms[0]?.itm_det.samt?formatIndianCurrency(r.nt[0].itms[0].itm_det.samt):'—'}</Td>
-      <td className="px-2 border-b border-gray-100" />
+      <td className="px-2 border-b border-[var(--cream)]" />
     </tr>
   );
   return (
     <div>
       <SectionHeader addLabel={isAmend?'Add entry':'Add note'} onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>
             <Th ch="GSTIN of Recipient" />{isAmend&&<Th ch="Original Note No." />}<Th ch="Note No." /><Th ch="Note Date" /><Th ch="Note Type" /><Th ch="Note Value" right /><Th ch="Rate%" /><Th ch="Taxable" right /><Th ch="IGST" right /><Th ch="CGST" right /><Th ch="SGST" right /><Th />
@@ -1142,7 +1141,7 @@ function CDNRSection({ autoRows, filing, onChange, onDeleteAuto, view='regular' 
           <tbody>
             {autoRows.map(r=>renderRow(r,true))}
             {list.map(r=>renderRow(r,false))}
-            {allRows.length===0&&<tr><td colSpan={isAmend?12:11} className="px-4 py-8 text-center text-sm text-gray-400">{emptyMsg}</td></tr>}
+            {allRows.length===0&&<tr><td colSpan={isAmend?12:11} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">{emptyMsg}</td></tr>}
           </tbody>
         </table>
       </div>
@@ -1184,11 +1183,11 @@ function NILSection({ filing, onChange }: { filing:GSTR1Filing; onChange:(f:GSTR
   const upd = (t:string, f:'nil_amt'|'expt_amt'|'ngsup_amt', v:number) =>
     onChange({...filing,nil:rows.map(r=>r.sply_ty===t?{...r,[f]:v}:r)});
   return (
-    <div className="overflow-x-auto rounded-lg border border-gray-200">
+    <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
       <table className="w-full text-sm">
         <thead><tr><Th ch="Supply Type" /><Th ch="Nil Rated (₹)" right /><Th ch="Exempt (₹)" right /><Th ch="Non-GST (₹)" right /></tr></thead>
         <tbody>{rows.map(row=>(
-          <tr key={row.sply_ty} className="border-b border-gray-100">
+          <tr key={row.sply_ty} className="border-b border-[var(--cream)]">
             <Td>{NIL_LABELS[row.sply_ty]}</Td>
             <td className="px-2 py-1"><Inp value={row.nil_amt||''} onChange={v=>upd(row.sply_ty,'nil_amt',parseFloat(v)||0)} className="text-right" placeholder="0" /></td>
             <td className="px-2 py-1"><Inp value={row.expt_amt||''} onChange={v=>upd(row.sply_ty,'expt_amt',parseFloat(v)||0)} className="text-right" placeholder="0" /></td>
@@ -1226,7 +1225,7 @@ function ATTXPDSection({ section, filing, onChange }: { section:'at'|'txpd'; fil
   return (
     <div>
       {/* Info banner */}
-      <div className="mb-3 p-2.5 bg-blue-50 border border-blue-200 rounded-lg flex gap-2 text-[11px] text-blue-700">
+      <div className="mb-3 p-2.5 bg-[var(--cream)] border border-[var(--sand)] rounded-lg flex gap-2 text-[11px] text-[var(--navy-2)]">
         <span className="shrink-0">ℹ</span>
         <span>
           {isAT
@@ -1237,7 +1236,7 @@ function ATTXPDSection({ section, filing, onChange }: { section:'at'|'txpd'; fil
       </div>
       <SectionHeader addLabel={isAT?'Add advance':'Add adjustment'} onAdd={()=>setAdding(true)} hideAdd={adding} />
 
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>
             <Th ch="Place of Supply" /><Th ch="Supply Type" /><Th ch="Rate%" />
@@ -1246,7 +1245,7 @@ function ATTXPDSection({ section, filing, onChange }: { section:'at'|'txpd'; fil
           </tr></thead>
           <tbody>
             {rows.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className="hover:bg-gray-50 border-b border-gray-100">
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className="hover:bg-[var(--cream-2)] border-b border-[var(--cream)]">
                 <Td dim>{STATE_CODES[r.pos]?.split(' ').slice(0,2).join(' ')||r.pos}</Td>
                 <Td>
                   <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${r.sply_ty==='INTER'?'bg-purple-100 text-purple-700':'bg-green-100 text-green-700'}`}>
@@ -1258,10 +1257,10 @@ function ATTXPDSection({ section, filing, onChange }: { section:'at'|'txpd'; fil
                 <Td right mono>{r.itms[0]?.iamt?formatIndianCurrency(r.itms[0].iamt):'—'}</Td>
                 <Td right mono>{r.itms[0]?.camt?formatIndianCurrency(r.itms[0].camt):'—'}</Td>
                 <Td right mono>{r.itms[0]?.samt?formatIndianCurrency(r.itms[0].samt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {rows.length===0&&<tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-gray-400">No {isAT?'advance receipts':'advance adjustments'} for this period</td></tr>}
+            {rows.length===0&&<tr><td colSpan={8} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No {isAT?'advance receipts':'advance adjustments'} for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -1278,7 +1277,7 @@ function ATTXPDSection({ section, filing, onChange }: { section:'at'|'txpd'; fil
                 {(['INTRA','INTER'] as const).map(t=>(
                   <button key={t} type="button"
                     onClick={()=>setD(prev=>applyCalc(prev,prev.itms[0]?.ad_amt??0,prev.itms[0]?.rt??18,t))}
-                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}`}>
+                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-[var(--ink-2)] border-[var(--sand-2)] hover:bg-[var(--cream-2)]'}`}>
                     {t}<span className="opacity-70 text-[9px] block">{t==='INTER'?'→ IGST':'→ CGST+SGST'}</span>
                   </button>
                 ))}
@@ -1317,7 +1316,7 @@ function MonthPickerMMYYYY({ value, onChange, max }: { value:string; onChange:(v
   const fromInput = (s:string) => { const [y,m] = s.split('-'); return (m && y) ? `${m}${y}` : ''; };
   return <input type="month" value={toInput(value)} max={max ? `${max.slice(2)}-${max.slice(0,2)}` : undefined}
     onChange={e=>onChange(fromInput(e.target.value))}
-    className="w-full rounded-md border border-gray-300 px-2 py-1.5 text-sm focus:border-blue-500 focus:outline-none" />;
+    className="w-full rounded-md border border-[var(--sand-2)] px-2 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none" />;
 }
 
 // ── ATA / TXPDA Amendment Section (Table 11(II)) — clone of ATTXPDSection + omon ──
@@ -1349,7 +1348,7 @@ function ATTXPDAmendSection({ section, filing, onChange, period }: { section:'at
         <span><strong>Table 11(II) — Amended {isAT?'Advances Received':'Advances Adjusted'}:</strong> corrects an advance {isAT?'received':'adjusted'} reported in a PRIOR month (omon). Enter the original month + the corrected figures.</span>
       </div>
       <SectionHeader addLabel={isAT?'Add ATA entry':'Add TXPDA entry'} onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>
             <Th ch="Orig. Month" /><Th ch="Place of Supply" /><Th ch="Supply Type" /><Th ch="Rate%" />
@@ -1367,10 +1366,10 @@ function ATTXPDAmendSection({ section, filing, onChange, period }: { section:'at
                 <Td right mono>{r.itms[0]?.iamt?formatIndianCurrency(r.itms[0].iamt):'—'}</Td>
                 <Td right mono>{r.itms[0]?.camt?formatIndianCurrency(r.itms[0].camt):'—'}</Td>
                 <Td right mono>{r.itms[0]?.samt?formatIndianCurrency(r.itms[0].samt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {rows.length===0&&<tr><td colSpan={9} className="px-4 py-8 text-center text-sm text-gray-400">No amendments for this period</td></tr>}
+            {rows.length===0&&<tr><td colSpan={9} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No amendments for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -1384,7 +1383,7 @@ function ATTXPDAmendSection({ section, filing, onChange, period }: { section:'at
               <div className="flex gap-2 mt-0.5">
                 {(['INTRA','INTER'] as const).map(t=>(
                   <button key={t} type="button" onClick={()=>setD(prev=>applyCalc(prev,prev.itms[0]?.ad_amt??0,prev.itms[0]?.rt??18,t))}
-                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}`}>
+                    className={`flex-1 py-1.5 text-xs font-semibold rounded border transition-colors ${d.sply_ty===t?(t==='INTER'?'bg-purple-600 text-white border-purple-600':'bg-green-600 text-white border-green-600'):'bg-white text-[var(--ink-2)] border-[var(--sand-2)] hover:bg-[var(--cream-2)]'}`}>
                     {t}<span className="opacity-70 text-[9px] block">{t==='INTER'?'→ IGST':'→ CGST+SGST'}</span>
                   </button>
                 ))}
@@ -1420,12 +1419,12 @@ function HSNSection({ autoRows, filing, onChange }: { autoRows: HSNSummary[]; fi
   return (
     <div>
       <SectionHeader addLabel="Add HSN entry" onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr><Th ch="HSN/SAC Code" /><Th ch="Description" /><Th ch="UQC" /><Th ch="Rate%" /><Th ch="Qty" right /><Th ch="Total Value" right /><Th ch="Taxable Value" right /><Th ch="IGST" right /><Th ch="CGST" right /><Th ch="SGST/UTGST" right /><Th ch="Cess" right /><Th /></tr></thead>
           <tbody>
             {autoRows.map(r=>(
-              <tr key={r.id} className="bg-blue-50/30 hover:bg-blue-50/60">
+              <tr key={r.id} className="bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60">
                 <Td mono><div className="flex items-center gap-1"><BooksBadge />{r.hsn_sc}</div></Td><Td>{r.desc}</Td><Td dim>{r.uqc}</Td><Td dim>{r.rt!=null?`${r.rt}%`:'—'}</Td>
                 <Td right mono>{r.qty}</Td>
                 <Td right mono>{formatIndianCurrency(r.val)}</Td>
@@ -1434,11 +1433,11 @@ function HSNSection({ autoRows, filing, onChange }: { autoRows: HSNSummary[]; fi
                 <Td right mono>{formatIndianCurrency(r.camt)}</Td>
                 <Td right mono>{formatIndianCurrency(r.samt)}</Td>
                 <Td right mono dim>{formatIndianCurrency(r.csamt)}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {filing.hsn.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className="hover:bg-gray-50">
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className="hover:bg-[var(--cream-2)]">
                 <Td mono>{r.hsn_sc}</Td><Td>{r.desc}</Td><Td dim>{r.uqc}</Td><Td dim>{r.rt!=null?`${r.rt}%`:'—'}</Td>
                 <Td right mono>{r.qty}</Td>
                 <Td right mono>{formatIndianCurrency(r.val)}</Td>
@@ -1447,10 +1446,10 @@ function HSNSection({ autoRows, filing, onChange }: { autoRows: HSNSummary[]; fi
                 <Td right mono>{formatIndianCurrency(r.camt)}</Td>
                 <Td right mono>{formatIndianCurrency(r.samt)}</Td>
                 <Td right mono dim>{formatIndianCurrency(r.csamt)}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {allHsn.length===0&&<tr><td colSpan={12} className="px-4 py-8 text-center text-sm text-gray-400">No HSN/SAC entries</td></tr>}
+            {allHsn.length===0&&<tr><td colSpan={12} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No HSN/SAC entries</td></tr>}
           </tbody>
         </table>
       </div>
@@ -1530,23 +1529,23 @@ function DocSection({ filing, onChange, allInvoices }: { filing:GSTR1Filing; onC
   };
   return (
     <div>
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr><Th ch="Document Type" /><Th ch="Sr. No. From" /><Th ch="Sr. No. To" /><Th ch="Total Issued" right /><Th ch="Cancelled" right /><Th ch="Net Issued" right /></tr></thead>
           <tbody>{docs.map(doc=>(
-            <tr key={doc.doc_num} className="border-b border-gray-100">
+            <tr key={doc.doc_num} className="border-b border-[var(--cream)]">
               <Td>{DOC_TYPES[doc.doc_num-1]}</Td>
-              <td className="px-2 py-1 border-b border-gray-100"><Inp value={doc.docs[0]?.from??''} onChange={v=>upd(doc.doc_num,'from',v)} placeholder="001" /></td>
-              <td className="px-2 py-1 border-b border-gray-100"><Inp value={doc.docs[0]?.to??''} onChange={v=>upd(doc.doc_num,'to',v)} placeholder="100" /></td>
-              <td className="px-2 py-1 border-b border-gray-100"><Inp value={doc.docs[0]?.totnum??0} onChange={v=>upd(doc.doc_num,'totnum',parseInt(v)||0)} className="text-right" /></td>
-              <td className="px-2 py-1 border-b border-gray-100"><Inp value={doc.docs[0]?.cancel??0} onChange={v=>upd(doc.doc_num,'cancel',parseInt(v)||0)} className="text-right" /></td>
-              <td className="px-3 py-2 text-right font-mono text-sm border-b border-gray-100 font-semibold">{doc.docs[0]?.net_issue??0}</td>
+              <td className="px-2 py-1 border-b border-[var(--cream)]"><Inp value={doc.docs[0]?.from??''} onChange={v=>upd(doc.doc_num,'from',v)} placeholder="001" /></td>
+              <td className="px-2 py-1 border-b border-[var(--cream)]"><Inp value={doc.docs[0]?.to??''} onChange={v=>upd(doc.doc_num,'to',v)} placeholder="100" /></td>
+              <td className="px-2 py-1 border-b border-[var(--cream)]"><Inp value={doc.docs[0]?.totnum??0} onChange={v=>upd(doc.doc_num,'totnum',parseInt(v)||0)} className="text-right" /></td>
+              <td className="px-2 py-1 border-b border-[var(--cream)]"><Inp value={doc.docs[0]?.cancel??0} onChange={v=>upd(doc.doc_num,'cancel',parseInt(v)||0)} className="text-right" /></td>
+              <td className="px-3 py-2 text-right font-mono text-sm border-b border-[var(--cream)] font-semibold">{doc.docs[0]?.net_issue??0}</td>
             </tr>
           ))}</tbody>
         </table>
       </div>
       {periodInvs.length > 0 && (
-        <p className="mt-2 text-[11px] text-blue-600"><span className="inline-block w-2 h-2 bg-blue-200 rounded-full mr-1" />Serial numbers auto-populated from {periodInvs.length} invoice(s) in this period</p>
+        <p className="mt-2 text-[11px] text-[var(--navy)]"><span className="inline-block w-2 h-2 bg-[var(--cream)] rounded-full mr-1" />Serial numbers auto-populated from {periodInvs.length} invoice(s) in this period</p>
       )}
     </div>
   );
@@ -1560,19 +1559,19 @@ function ValidationModal({ errors, onClose }: { errors:ValidationError[]; onClos
       <div className="ca-modal-panel bg-white rounded-xl shadow-xl p-6 max-w-lg w-full mx-4" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-base font-bold">{errors.length===0?'✓ Validation Passed':`${errors.length} Validation Error${errors.length>1?'s':''}`}</h3>
-          <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600 text-xl">×</button>
+          <button type="button" onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)] text-xl">×</button>
         </div>
         {errors.length===0
           ? <p className="text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">All checks passed. Ready to download JSON.</p>
           : <div className="space-y-2 max-h-72 overflow-y-auto">{errors.map((e,i)=>(
               <div key={i} className="flex gap-2 text-sm bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                 <span className="font-semibold text-red-700 shrink-0">[{e.section}]</span>
-                {e.row&&<span className="text-gray-500 shrink-0">{e.row}:</span>}
+                {e.row&&<span className="text-[var(--ink-3)] shrink-0">{e.row}:</span>}
                 <span className="text-red-800">{e.message}</span>
               </div>
             ))}</div>
         }
-        <button type="button" onClick={onClose} className="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium py-2 rounded-lg">Close</button>
+        <button type="button" onClick={onClose} className="mt-4 w-full bg-[var(--cream)] hover:bg-[var(--sand)] text-[var(--ink-2)] text-sm font-medium py-2 rounded-lg">Close</button>
       </div>
     </div>
   );
@@ -1710,7 +1709,7 @@ function OverviewSection({ fullFiling, period, onNavigate }: {
   // find as complete tokens in source, so a template like `text-${color}` is never
   // generated (previously left the SGST card with no color).
   const topCards = [
-    { label:'Total Taxable Value', val:grand.txval, cls:'text-blue-600' },
+    { label:'Total Taxable Value', val:grand.txval, cls:'text-[var(--navy)]' },
     { label:'Total IGST',          val:grand.igst,  cls:'text-purple-600' },
     { label:'Total CGST',          val:grand.cgst,  cls:'text-green-600' },
     { label:'Total SGST/UTGST',    val:grand.sgst,  cls:'text-teal-600' },
@@ -1721,26 +1720,26 @@ function OverviewSection({ fullFiling, period, onNavigate }: {
   return (
     <div>
       {/* Period label */}
-      <p className="text-xs text-gray-500 mb-3">
-        Summary for <span className="font-semibold text-gray-700">{MONTH_NAMES[parseInt(period.slice(0,2),10)-1]} {period.slice(2)}</span>
-        {fullFiling.gstin && <> — GSTIN: <span className="font-mono font-semibold text-gray-700">{fullFiling.gstin}</span></>}
+      <p className="text-xs text-[var(--ink-3)] mb-3">
+        Summary for <span className="font-semibold text-[var(--ink-2)]">{MONTH_NAMES[parseInt(period.slice(0,2),10)-1]} {period.slice(2)}</span>
+        {fullFiling.gstin && <> — GSTIN: <span className="font-mono font-semibold text-[var(--ink-2)]">{fullFiling.gstin}</span></>}
       </p>
 
       {/* Top summary cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5">
         {topCards.map(c => (
-          <div key={c.label} className="bg-white border border-gray-200 rounded-xl px-3 py-2.5 shadow-sm">
-            <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider leading-tight">{c.label}</p>
+          <div key={c.label} className="bg-white border border-[var(--sand)] rounded-xl px-3 py-2.5 shadow-sm">
+            <p className="text-[10px] text-[var(--ink-3)] font-semibold uppercase tracking-wider leading-tight">{c.label}</p>
             <p className={`text-base font-bold font-mono mt-1 ${c.cls}`}>{formatIndianCurrency(r2(c.val))}</p>
           </div>
         ))}
       </div>
 
       {/* Section-wise table */}
-      <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-[var(--sand)] shadow-sm">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50">
+            <tr className="bg-[var(--cream-2)]">
               <Th ch="Section" />
               <Th ch="Table" />
               <Th ch="Records" right />
@@ -1760,27 +1759,27 @@ function OverviewSection({ fullFiling, period, onNavigate }: {
                 <tr key={row.id}
                   onClick={() => onNavigate(row.key)}
                   title={row.liab==='amend'?'Amendment — revises a prior period; not added to this period’s output tax':row.liab==='memo'?'Reconciliation only — not part of output tax':undefined}
-                  className={`border-b border-gray-100 cursor-pointer transition-colors ${row.liab==='amend'?'bg-indigo-50/30':row.liab==='memo'?'bg-gray-50/40':''} ${hasData?'hover:bg-blue-50':'hover:bg-gray-50 opacity-50'}`}>
+                  className={`border-b border-[var(--cream)] cursor-pointer transition-colors ${row.liab==='amend'?'bg-indigo-50/30':row.liab==='memo'?'bg-[var(--cream-2)]/40':''} ${hasData?'hover:bg-[var(--cream)]':'hover:bg-[var(--cream-2)] opacity-50'}`}>
                   <Td>
-                    <span className={`font-semibold text-xs ${hasData?'text-blue-700':'text-gray-400'}`}>
+                    <span className={`font-semibold text-xs ${hasData?'text-[var(--navy-2)]':'text-[var(--ink-3)]'}`}>
                       {row.label}
                     </span>
                   </Td>
                   <Td dim><span className="text-[11px]">{row.tableNum}</span></Td>
                   <Td right>
                     {hasData
-                      ? <span className="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold bg-blue-100 text-blue-700 rounded-full">{row.count}</span>
-                      : <span className="text-gray-300 text-[11px]">–</span>}
+                      ? <span className="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold bg-[var(--cream)] text-[var(--navy-2)] rounded-full">{row.count}</span>
+                      : <span className="text-[var(--sand-2)] text-[11px]">–</span>}
                   </Td>
                   {row.isNil
-                    ? <><Td right mono><span className="text-gray-500">{hasData?formatIndianCurrency(r2(row.txval)):'–'}</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td></>
+                    ? <><Td right mono><span className="text-[var(--ink-3)]">{hasData?formatIndianCurrency(r2(row.txval)):'–'}</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td><Td right dim><span className="text-[11px]">N/A</span></Td></>
                     : <>
-                        <Td right mono>{hasData||row.txval>0?formatIndianCurrency(r2(row.txval)):<span className="text-gray-300">–</span>}</Td>
-                        <Td right mono>{row.igst>0?formatIndianCurrency(r2(row.igst)):<span className="text-gray-300">–</span>}</Td>
-                        <Td right mono>{row.cgst>0?formatIndianCurrency(r2(row.cgst)):<span className="text-gray-300">–</span>}</Td>
-                        <Td right mono>{row.sgst>0?formatIndianCurrency(r2(row.sgst)):<span className="text-gray-300">–</span>}</Td>
-                        <Td right mono>{row.cess>0?formatIndianCurrency(r2(row.cess)):<span className="text-gray-300">–</span>}</Td>
-                        <Td right mono>{totalTax>0?<span className="font-semibold">{formatIndianCurrency(r2(totalTax))}</span>:<span className="text-gray-300">–</span>}</Td>
+                        <Td right mono>{hasData||row.txval>0?formatIndianCurrency(r2(row.txval)):<span className="text-[var(--sand-2)]">–</span>}</Td>
+                        <Td right mono>{row.igst>0?formatIndianCurrency(r2(row.igst)):<span className="text-[var(--sand-2)]">–</span>}</Td>
+                        <Td right mono>{row.cgst>0?formatIndianCurrency(r2(row.cgst)):<span className="text-[var(--sand-2)]">–</span>}</Td>
+                        <Td right mono>{row.sgst>0?formatIndianCurrency(r2(row.sgst)):<span className="text-[var(--sand-2)]">–</span>}</Td>
+                        <Td right mono>{row.cess>0?formatIndianCurrency(r2(row.cess)):<span className="text-[var(--sand-2)]">–</span>}</Td>
+                        <Td right mono>{totalTax>0?<span className="font-semibold">{formatIndianCurrency(r2(totalTax))}</span>:<span className="text-[var(--sand-2)]">–</span>}</Td>
                       </>
                   }
                 </tr>
@@ -1788,9 +1787,9 @@ function OverviewSection({ fullFiling, period, onNavigate }: {
             })}
           </tbody>
           <tfoot>
-            <tr className="bg-gray-50 border-t-2 border-gray-300 font-semibold">
-              <td className="px-3 py-2 text-xs font-bold text-gray-700 uppercase tracking-wide" colSpan={3}>Net Output Tax <span className="font-normal normal-case text-[10px] text-gray-400">(excl. HSN, Nil, Docs &amp; amendments)</span></td>
-              <td className="px-3 py-2 text-right font-mono text-sm font-bold text-gray-900">{formatIndianCurrency(r2(grand.txval))}</td>
+            <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)] font-semibold">
+              <td className="px-3 py-2 text-xs font-bold text-[var(--ink-2)] uppercase tracking-wide" colSpan={3}>Net Output Tax <span className="font-normal normal-case text-[10px] text-[var(--ink-3)]">(excl. HSN, Nil, Docs &amp; amendments)</span></td>
+              <td className="px-3 py-2 text-right font-mono text-sm font-bold text-[var(--ink)]">{formatIndianCurrency(r2(grand.txval))}</td>
               <td className="px-3 py-2 text-right font-mono text-sm font-bold text-purple-700">{formatIndianCurrency(r2(grand.igst))}</td>
               <td className="px-3 py-2 text-right font-mono text-sm font-bold text-green-700">{formatIndianCurrency(r2(grand.cgst))}</td>
               <td className="px-3 py-2 text-right font-mono text-sm font-bold text-teal-700">{formatIndianCurrency(r2(grand.sgst))}</td>
@@ -1801,7 +1800,7 @@ function OverviewSection({ fullFiling, period, onNavigate }: {
         </table>
       </div>
 
-      <p className="text-[11px] text-gray-400 mt-2">Click any row to jump to that section. HSN totals may overlap with B2B/B2CL/B2CS — do not double-count.</p>
+      <p className="text-[11px] text-[var(--ink-3)] mt-2">Click any row to jump to that section. HSN totals may overlap with B2B/B2CL/B2CS — do not double-count.</p>
     </div>
   );
 }
@@ -1816,9 +1815,9 @@ function SectionBlock({ id, title, tableNum, subtitle, children }: { id: string;
   return (
     <section id={id} className="scroll-mt-4">
       <div className="mb-2 flex flex-wrap items-baseline gap-2">
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-500">Table {tableNum}</span>
-        <span className="text-[11px] text-gray-400">{subtitle}</span>
+        <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
+        <span className="rounded bg-[var(--cream)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-3)]">Table {tableNum}</span>
+        <span className="text-[11px] text-[var(--ink-3)]">{subtitle}</span>
       </div>
       {children}
     </section>
@@ -1831,14 +1830,14 @@ function SectionBlock({ id, title, tableNum, subtitle, children }: { id: string;
 function OtpModal({ gstin, otp, setOtp, onVerify, onCancel }: { gstin: string; otp: string; setOtp: (v: string) => void; onVerify: () => void; onCancel: () => void }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 p-4" onClick={onCancel}>
-      <div className="ca-modal-panel w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-sm font-bold text-gray-900">GST portal OTP</h3>
-        <p className="mt-1 text-xs text-gray-500">An OTP was sent to the mobile/email registered against <span className="font-mono text-gray-700">{gstin}</span>. Enter it to open a ~6h session — reused for every fetch, no repeat OTP.</p>
+      <div className="ca-modal-panel w-full max-w-sm rounded-xl border border-[var(--sand)] bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <h3 className="text-sm font-bold text-[var(--ink)]">GST portal OTP</h3>
+        <p className="mt-1 text-xs text-[var(--ink-3)]">An OTP was sent to the mobile/email registered against <span className="font-mono text-[var(--ink-2)]">{gstin}</span>. Enter it to open a ~6h session — reused for every fetch, no repeat OTP.</p>
         <input autoFocus value={otp} onChange={(e) => setOtp(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') onVerify(); }} placeholder="Enter OTP" inputMode="numeric"
-          className="mt-3 w-full rounded-lg border border-gray-300 px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-blue-500 focus:outline-none" />
+          className="mt-3 w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-[var(--navy)] focus:outline-none" />
         <div className="mt-4 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100">Cancel</button>
-          <button type="button" onClick={onVerify} className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700">Verify</button>
+          <button type="button" onClick={onCancel} className="rounded-lg px-3 py-1.5 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)]">Cancel</button>
+          <button type="button" onClick={onVerify} className="rounded-lg bg-[var(--navy)] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)]">Verify</button>
         </div>
       </div>
     </div>
@@ -1872,8 +1871,8 @@ function FiledTable({ section, amend }: { section: FiledSection; amend?: boolean
     const nm = resolvePartyName(partyNames, gstin);
     return (
       <td className={`${td} max-w-[220px]`}>
-        <div className="font-mono text-[10px] text-gray-500">{gstin}</div>
-        {nm && <div className="truncate text-[11px] font-medium text-gray-800" title={nm}>{nm}</div>}
+        <div className="font-mono text-[10px] text-[var(--ink-3)]">{gstin}</div>
+        {nm && <div className="truncate text-[11px] font-medium text-[var(--ink)]" title={nm}>{nm}</div>}
       </td>
     );
   };
@@ -1881,23 +1880,23 @@ function FiledTable({ section, amend }: { section: FiledSection; amend?: boolean
   let body: React.ReactNode;
   if (section.kind === 'hsn') {
     head = <tr><th className={th}>HSN</th><th className={th}>Description</th><th className={th}>UQC</th><th className={thr}>Qty</th><th className={thr}>Rate</th><th className={thr}>Taxable</th><th className={thr}>IGST</th><th className={thr}>CGST</th><th className={thr}>SGST</th><th className={thr}>Cess</th></tr>;
-    body = rows.map((r, i) => <tr key={i} className="border-t border-gray-100"><td className={td}>{r.hsn || '—'}</td><td className={`${td} max-w-[160px] truncate`}>{r.desc || '—'}</td><td className={td}>{r.uqc || '—'}</td><td className={tdr}>{r.qty ?? '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td></tr>);
+    body = rows.map((r, i) => <tr key={i} className="border-t border-[var(--cream)]"><td className={td}>{r.hsn || '—'}</td><td className={`${td} max-w-[160px] truncate`}>{r.desc || '—'}</td><td className={td}>{r.uqc || '—'}</td><td className={tdr}>{r.qty ?? '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td></tr>);
   } else if (section.kind === 'nil') {
     head = <tr><th className={th}>Supply Type</th><th className={thr}>Nil-rated</th><th className={thr}>Exempt</th><th className={thr}>Non-GST</th></tr>;
-    body = rows.map((r, i) => <tr key={i} className="border-t border-gray-100"><td className={td}>{r.type || '—'}</td><td className={tdr}>{fmtNum(r.nilAmt)}</td><td className={tdr}>{fmtNum(r.exptAmt)}</td><td className={tdr}>{fmtNum(r.ngsupAmt)}</td></tr>);
+    body = rows.map((r, i) => <tr key={i} className="border-t border-[var(--cream)]"><td className={td}>{r.type || '—'}</td><td className={tdr}>{fmtNum(r.nilAmt)}</td><td className={tdr}>{fmtNum(r.exptAmt)}</td><td className={tdr}>{fmtNum(r.ngsupAmt)}</td></tr>);
   } else if (section.kind === 'doc') {
     head = <tr><th className={th}>Doc Category</th><th className={th}>From</th><th className={th}>To</th><th className={thr}>Total</th><th className={thr}>Cancelled</th><th className={thr}>Net Issued</th></tr>;
-    body = rows.map((r, i) => <tr key={i} className="border-t border-gray-100"><td className={td}>{r.type || '—'}</td><td className={td}>{r.from || '—'}</td><td className={td}>{r.to || '—'}</td><td className={tdr}>{r.totnum ?? '—'}</td><td className={tdr}>{r.cancel ?? '—'}</td><td className={tdr}>{r.net ?? '—'}</td></tr>);
+    body = rows.map((r, i) => <tr key={i} className="border-t border-[var(--cream)]"><td className={td}>{r.type || '—'}</td><td className={td}>{r.from || '—'}</td><td className={td}>{r.to || '—'}</td><td className={tdr}>{r.totnum ?? '—'}</td><td className={tdr}>{r.cancel ?? '—'}</td><td className={tdr}>{r.net ?? '—'}</td></tr>);
   } else if (section.kind === 'adv') {
     head = <tr>{amend && <th className={th}>Orig. Month</th>}<th className={th}>POS</th><th className={th}>Supply</th><th className={thr}>Rate</th><th className={thr}>Advance</th><th className={thr}>IGST</th><th className={thr}>CGST</th><th className={thr}>SGST</th><th className={thr}>Cess</th></tr>;
-    body = rows.map((r, i) => <tr key={i} className="border-t border-gray-100">{amend && <td className={`${td} text-amber-700`}>{r.odate || '—'}</td>}<td className={td}>{r.pos || '—'}</td><td className={td}>{r.type || '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td></tr>);
+    body = rows.map((r, i) => <tr key={i} className="border-t border-[var(--cream)]">{amend && <td className={`${td} text-amber-700`}>{r.odate || '—'}</td>}<td className={td}>{r.pos || '—'}</td><td className={td}>{r.type || '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td></tr>);
   } else {
     head = <tr>{amend && <th className={th}>Orig. Doc</th>}{amend && <th className={th}>Orig. Date</th>}<th className={th}>Party</th><th className={th}>Doc</th><th className={th}>Date</th><th className={th}>POS</th><th className={thr}>Rate</th><th className={thr}>Taxable</th><th className={thr}>IGST</th><th className={thr}>CGST</th><th className={thr}>SGST</th><th className={thr}>Cess</th><th className={thr}>Value</th></tr>;
-    body = rows.map((r, i) => <tr key={i} className="border-t border-gray-100">{amend && <td className={`${td} font-medium text-amber-700`}>{r.odoc || '—'}</td>}{amend && <td className={`${td} text-amber-700/80`}>{r.odate || '—'}</td>}{partyCell(r.party)}<td className={td}>{r.doc || '—'}</td><td className={td}>{r.date || '—'}</td><td className={td}>{r.pos || '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td><td className={tdr}>{fmtNum(r.value)}</td></tr>);
+    body = rows.map((r, i) => <tr key={i} className="border-t border-[var(--cream)]">{amend && <td className={`${td} font-medium text-amber-700`}>{r.odoc || '—'}</td>}{amend && <td className={`${td} text-amber-700/80`}>{r.odate || '—'}</td>}{partyCell(r.party)}<td className={td}>{r.doc || '—'}</td><td className={td}>{r.date || '—'}</td><td className={td}>{r.pos || '—'}</td><td className={tdr}>{r.rate ?? '—'}</td><td className={tdr}>{fmtNum(r.taxable)}</td><td className={tdr}>{fmtNum(r.igst)}</td><td className={tdr}>{fmtNum(r.cgst)}</td><td className={tdr}>{fmtNum(r.sgst)}</td><td className={tdr}>{fmtNum(r.cess)}</td><td className={tdr}>{fmtNum(r.value)}</td></tr>);
   }
   return (
-    <div className="overflow-x-auto rounded-md border border-gray-200 bg-white">
-      <table className="w-full text-[11px]"><thead className="bg-gray-50 text-gray-500">{head}</thead><tbody className="text-gray-700">{body}</tbody></table>
+    <div className="overflow-x-auto rounded-md border border-[var(--sand)] bg-white">
+      <table className="w-full text-[11px]"><thead className="bg-[var(--cream-2)] text-[var(--ink-3)]">{head}</thead><tbody className="text-[var(--ink-2)]">{body}</tbody></table>
     </div>
   );
 }
@@ -2210,12 +2209,12 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
-      <div className="ca-modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl border border-gray-200 bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="ca-modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--sand)] bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-gray-900">e-File GSTR-1 · {periodLabel(period)}{isNil ? ' · NIL' : ''}</h3>
-          <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600" aria-label="Close">✕</button>
+          <h3 className="text-base font-bold text-[var(--ink)]">e-File GSTR-1 · {periodLabel(period)}{isNil ? ' · NIL' : ''}</h3>
+          <button type="button" onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)]" aria-label="Close">✕</button>
         </div>
-        <p className="mt-0.5 text-[11px] font-medium text-gray-500">Nothing is filed until you enter the EVC OTP and confirm.</p>
+        <p className="mt-0.5 text-[11px] font-medium text-[var(--ink-3)]">Nothing is filed until you enter the EVC OTP and confirm.</p>
 
         {/* 6-step filing stepper */}
         <div className="mt-3 flex items-center">
@@ -2225,12 +2224,12 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
             return (
               <div key={label} className="flex flex-1 items-center last:flex-none">
                 <div className="flex flex-col items-center">
-                  <div className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${done ? 'bg-emerald-500 text-white' : active ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
+                  <div className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${done ? 'bg-emerald-500 text-white' : active ? 'bg-[var(--navy)] text-white' : 'bg-[var(--sand)] text-[var(--ink-3)]'}`}>
                     {done ? '✓' : i + 1}
                   </div>
-                  <span className={`mt-1 text-[9px] font-semibold ${active ? 'text-blue-700' : done ? 'text-emerald-600' : 'text-gray-400'}`}>{label}</span>
+                  <span className={`mt-1 text-[9px] font-semibold ${active ? 'text-[var(--navy-2)]' : done ? 'text-emerald-600' : 'text-[var(--ink-3)]'}`}>{label}</span>
                 </div>
-                {i < STEPS.length - 1 && <div className={`mx-1 h-0.5 flex-1 ${i < currentStep ? 'bg-emerald-400' : 'bg-gray-200'}`} />}
+                {i < STEPS.length - 1 && <div className={`mx-1 h-0.5 flex-1 ${i < currentStep ? 'bg-emerald-400' : 'bg-[var(--sand)]'}`} />}
               </div>
             );
           })}
@@ -2241,12 +2240,12 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
           const st = taxSession.sessionStatus();
           const cls = st.state === 'active' ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
             : st.state === 'expired' ? 'text-amber-700 bg-amber-50 border-amber-200'
-            : 'text-gray-500 bg-gray-50 border-gray-200';
+            : 'text-[var(--ink-3)] bg-[var(--cream-2)] border-[var(--sand)]';
           return (
             <div className={`mt-2 flex items-center justify-between rounded-lg border px-3 py-1.5 text-[11px] ${cls}`} data-tick={taxSession.tick}>
               <span className="font-semibold">🔑 Session: {st.label}</span>
               <button type="button" onClick={() => taxSession.logout()} disabled={taxSession.phase === 'busy'}
-                className="rounded border border-gray-300 bg-white px-2 py-0.5 font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50">
+                className="rounded border border-[var(--sand-2)] bg-white px-2 py-0.5 font-medium text-[var(--ink-2)] hover:bg-[var(--cream)] disabled:opacity-50">
                 Logout / Clear session
               </button>
             </div>
@@ -2281,7 +2280,7 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
             <div className="mt-2 text-[11px] font-semibold text-red-700">Full error_report</div>
             <pre className="mt-0.5 max-h-52 overflow-auto whitespace-pre-wrap rounded bg-white p-2 text-[10px] text-red-800">{JSON.stringify(errReport, null, 2)}</pre>
             <div className="mt-2 text-[11px] font-semibold text-red-700">Exact request body sent to GSTN (full)</div>
-            <pre className="mt-0.5 max-h-72 overflow-auto whitespace-pre-wrap rounded bg-white p-2 text-[10px] text-gray-800">{JSON.stringify(sentBody ?? body, null, 2)}</pre>
+            <pre className="mt-0.5 max-h-72 overflow-auto whitespace-pre-wrap rounded bg-white p-2 text-[10px] text-[var(--ink)]">{JSON.stringify(sentBody ?? body, null, 2)}</pre>
           </div>
         )}
 
@@ -2290,15 +2289,15 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
           <>
             {/* Turnover — single source of truth (same model fields as the page card) */}
             <div className="mt-3 grid grid-cols-2 gap-3">
-              <label className="text-xs text-gray-600">Gross turnover — prev FY (₹)
-                <input value={fullFiling.gt != null ? String(fullFiling.gt) : ''} onChange={(e) => onSaveTurnover(parseTurnover(e.target.value), fullFiling.cur_gt)} inputMode="numeric" className="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-sm" placeholder="enter actual" />
+              <label className="text-xs text-[var(--ink-2)]">Gross turnover — prev FY (₹)
+                <input value={fullFiling.gt != null ? String(fullFiling.gt) : ''} onChange={(e) => onSaveTurnover(parseTurnover(e.target.value), fullFiling.cur_gt)} inputMode="numeric" className="mt-1 w-full rounded border border-[var(--sand-2)] px-2 py-1 text-sm" placeholder="enter actual" />
               </label>
-              <label className="text-xs text-gray-600">Turnover Apr–now (₹)
-                <input value={fullFiling.cur_gt != null ? String(fullFiling.cur_gt) : ''} onChange={(e) => onSaveTurnover(fullFiling.gt, parseTurnover(e.target.value))} inputMode="numeric" className="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-sm" placeholder="enter actual" />
+              <label className="text-xs text-[var(--ink-2)]">Turnover Apr–now (₹)
+                <input value={fullFiling.cur_gt != null ? String(fullFiling.cur_gt) : ''} onChange={(e) => onSaveTurnover(fullFiling.gt, parseTurnover(e.target.value))} inputMode="numeric" className="mt-1 w-full rounded border border-[var(--sand-2)] px-2 py-1 text-sm" placeholder="enter actual" />
               </label>
             </div>
             <button type="button" onClick={doUpload} disabled={errors.length > 0 || busy}
-              className="mt-4 w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+              className="mt-4 w-full rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
               {busy ? 'Uploading…' : errors.length ? `Fix ${errors.length} schema error(s) first` : 'Upload to GSTN (Save draft)'}
             </button>
           </>
@@ -2306,48 +2305,48 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
 
         {/* ── STEP: Processing ── */}
         {phase === 'processing' && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-3 text-sm text-gray-600">
-            {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />}
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-[var(--sand)] bg-[var(--cream-2)] px-3 py-3 text-sm text-[var(--ink-2)]">
+            {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />}
             <span>{busy ? 'Processing at GSTN…' : 'Waiting for confirmation.'}</span>
           </div>
         )}
 
         {/* ── STEP: Save/Reset decision (reversible boundary) ── */}
         {phase === 'saved' && (
-          <div className="mt-4 rounded-lg border border-gray-200 p-3">
-            <p className="text-sm font-semibold text-gray-800">Draft saved at GSTN{isNil ? ' (NIL — nothing to upload)' : ' (accepted)'}.</p>
-            <p className="mt-0.5 text-[12px] text-gray-500">Still reversible here. “Keep &amp; continue” moves toward filing — the point of no return. “Reset” clears the draft at GSTN and returns to the start.</p>
+          <div className="mt-4 rounded-lg border border-[var(--sand)] p-3">
+            <p className="text-sm font-semibold text-[var(--ink)]">Draft saved at GSTN{isNil ? ' (NIL — nothing to upload)' : ' (accepted)'}.</p>
+            <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">Still reversible here. “Keep &amp; continue” moves toward filing — the point of no return. “Reset” clears the draft at GSTN and returns to the start.</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={enterOtp} disabled={busy} className="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">Keep draft &amp; continue →</button>
-              <button type="button" onClick={doReset} disabled={busy} className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50">Reset draft</button>
+              <button type="button" onClick={enterOtp} disabled={busy} className="flex-1 rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">Keep draft &amp; continue →</button>
+              <button type="button" onClick={doReset} disabled={busy} className="rounded-lg border border-[var(--sand-2)] px-4 py-2 text-sm font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-50">Reset draft</button>
             </div>
           </div>
         )}
 
         {/* ── STEP: OTP (Proceed + Summary silent, then EVC) ── */}
         {phase === 'otp' && (
-          <div className="mt-4 rounded-lg border border-gray-200 p-3">
+          <div className="mt-4 rounded-lg border border-[var(--sand)] p-3">
             {!ready ? (
-              <div className="flex items-center gap-2 text-sm text-gray-600">
-                {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />}
+              <div className="flex items-center gap-2 text-sm text-[var(--ink-2)]">
+                {busy && <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />}
                 <span>Proceeding &amp; fetching summary…</span>
               </div>
             ) : !evcRequested ? (
               <div>
-                <label className="block text-[12px] font-semibold text-gray-700">Authorized signatory PAN</label>
-                <p className="mb-1 text-[11px] text-gray-500">The <b>individual</b> PAN registered as authorized signatory for this GSTIN on the GST portal — not the company PAN.</p>
-                <input value={sigPan} onChange={(e) => saveSigPan(e.target.value)} placeholder="ABCDE1234F" maxLength={10} className="w-full rounded-lg border border-gray-300 px-3 py-2 text-center font-mono tracking-widest uppercase focus:border-blue-500 focus:outline-none" />
+                <label className="block text-[12px] font-semibold text-[var(--ink-2)]">Authorized signatory PAN</label>
+                <p className="mb-1 text-[11px] text-[var(--ink-3)]">The <b>individual</b> PAN registered as authorized signatory for this GSTIN on the GST portal — not the company PAN.</p>
+                <input value={sigPan} onChange={(e) => saveSigPan(e.target.value)} placeholder="ABCDE1234F" maxLength={10} className="w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-center font-mono tracking-widest uppercase focus:border-[var(--navy)] focus:outline-none" />
                 {sigPan.trim() && !sigPanValid && <p className="mt-1 text-[11px] text-red-600">Invalid PAN format (AAAAA9999A).</p>}
                 {sigPanValid && sigPanClean[3] !== 'P' && <p className="mt-1 text-[11px] text-amber-600">⚠ Authorized signatories are usually individuals (PAN 4th letter “P”). “{sigPanClean[3]}” suggests a non-individual — the portal will reject it if this PAN isn’t a registered signatory.</p>}
-                <button type="button" onClick={doRequestEvc} disabled={busy || !sigPanValid} className="mt-2 w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">{busy ? 'Requesting EVC…' : 'Request EVC OTP'}</button>
+                <button type="button" onClick={doRequestEvc} disabled={busy || !sigPanValid} className="mt-2 w-full rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">{busy ? 'Requesting EVC…' : 'Request EVC OTP'}</button>
               </div>
             ) : (
               <div>
-                <p className="mb-1.5 text-[12px] text-gray-600">OTP sent to the authorized signatory’s registered mobile / email.</p>
-                <input autoFocus value={evcOtp} onChange={(e) => setEvcOtp(e.target.value)} placeholder="Enter EVC OTP" inputMode="numeric" className="w-full rounded-lg border border-gray-300 px-3 py-2 text-center tracking-widest focus:border-blue-500 focus:outline-none" />
+                <p className="mb-1.5 text-[12px] text-[var(--ink-2)]">OTP sent to the authorized signatory’s registered mobile / email.</p>
+                <input autoFocus value={evcOtp} onChange={(e) => setEvcOtp(e.target.value)} placeholder="Enter EVC OTP" inputMode="numeric" className="w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-center tracking-widest focus:border-[var(--navy)] focus:outline-none" />
                 <div className="mt-2 flex items-center justify-between">
-                  <button type="button" onClick={doRequestEvc} disabled={busy} className="text-[11px] text-blue-500 hover:text-blue-700 disabled:opacity-50">Resend OTP</button>
-                  <button type="button" onClick={() => setPhase('verify')} disabled={!evcOtp.trim()} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">Review &amp; File →</button>
+                  <button type="button" onClick={doRequestEvc} disabled={busy} className="text-[11px] text-[var(--navy)] hover:text-[var(--navy-2)] disabled:opacity-50">Resend OTP</button>
+                  <button type="button" onClick={() => setPhase('verify')} disabled={!evcOtp.trim()} className="rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">Review &amp; File →</button>
                 </div>
               </div>
             )}
@@ -2356,19 +2355,19 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
 
         {/* ── STEP: Verify & File ── */}
         {phase === 'verify' && ready && (
-          <div className="mt-4 rounded-lg border border-gray-200 p-3">
-            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Verify &amp; File</div>
+          <div className="mt-4 rounded-lg border border-[var(--sand)] p-3">
+            <div className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-3)]">Verify &amp; File</div>
             <details open className="mt-2">
-              <summary className="cursor-pointer text-[11px] font-semibold text-gray-600">Section summary (sec_sum)</summary>
-              <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded bg-gray-50 p-2 text-[10px] text-gray-700">{JSON.stringify(ready.secSum ?? '(none returned)', null, 2)}</pre>
+              <summary className="cursor-pointer text-[11px] font-semibold text-[var(--ink-2)]">Section summary (sec_sum)</summary>
+              <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded bg-[var(--cream-2)] p-2 text-[10px] text-[var(--ink-2)]">{JSON.stringify(ready.secSum ?? '(none returned)', null, 2)}</pre>
             </details>
             <details className="mt-2">
-              <summary className="cursor-pointer text-[11px] font-semibold text-gray-600">Exact wire body (full, untruncated)</summary>
-              <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded bg-gray-50 p-2 text-[10px] text-gray-800">{JSON.stringify(previewFileBody, null, 2)}</pre>
+              <summary className="cursor-pointer text-[11px] font-semibold text-[var(--ink-2)]">Exact wire body (full, untruncated)</summary>
+              <pre className="mt-1 max-h-72 overflow-auto whitespace-pre-wrap rounded bg-[var(--cream-2)] p-2 text-[10px] text-[var(--ink)]">{JSON.stringify(previewFileBody, null, 2)}</pre>
             </details>
             <p className="mt-3 text-[12px] font-semibold text-red-600">Filing GSTR-1 for <span className="font-mono">{gstin}</span> · {periodLabel(period)} — this is legally binding and cannot be undone.</p>
             <button type="button" onClick={doFile} disabled={busy || !evcOtp.trim()} className="mt-3 w-full rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">{busy ? 'Filing…' : 'Confirm & File'}</button>
-            <button type="button" onClick={() => setPhase('otp')} disabled={busy} className="mt-1.5 text-[11px] text-gray-400 hover:text-gray-600">← Back to OTP</button>
+            <button type="button" onClick={() => setPhase('otp')} disabled={busy} className="mt-1.5 text-[11px] text-[var(--ink-3)] hover:text-[var(--ink-2)]">← Back to OTP</button>
           </div>
         )}
 
@@ -2379,9 +2378,9 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
             <p className="text-sm font-bold text-emerald-800">GSTR-1 filed successfully</p>
             <p className="mt-0.5 text-[11px] text-emerald-700">{periodLabel(period)} · <span className="font-mono">{gstin}</span></p>
             <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 py-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">ARN</span>
-              <span className="font-mono text-sm font-bold text-gray-800">{arn}</span>
-              <button type="button" onClick={() => navigator.clipboard?.writeText(String(arn))} className="rounded border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-500 hover:bg-gray-50">Copy</button>
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">ARN</span>
+              <span className="font-mono text-sm font-bold text-[var(--ink)]">{arn}</span>
+              <button type="button" onClick={() => navigator.clipboard?.writeText(String(arn))} className="rounded border border-[var(--sand)] px-1.5 py-0.5 text-[10px] text-[var(--ink-3)] hover:bg-[var(--cream-2)]">Copy</button>
             </div>
             <div className="mt-2"><button type="button" onClick={() => window.print()} className="text-[11px] text-emerald-700 underline hover:text-emerald-900">Print / download acknowledgement</button></div>
           </div>
@@ -2398,12 +2397,12 @@ function EFileModal({ fullFiling, gstin, period, companyId, taxSession, onClose,
 
         {/* Credit counter + collapsed technical log */}
         <div className="mt-3 flex items-center justify-end">
-          <span className="text-[11px] font-medium text-gray-400">API calls this session: <span className="font-mono font-semibold text-gray-600">{apiCalls}</span></span>
+          <span className="text-[11px] font-medium text-[var(--ink-3)]">API calls this session: <span className="font-mono font-semibold text-[var(--ink-2)]">{apiCalls}</span></span>
         </div>
         {log.length > 0 && (
           <details className="mt-1">
-            <summary className="cursor-pointer text-[11px] text-gray-400 hover:text-gray-600">Technical log ({log.length})</summary>
-            <pre className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap rounded bg-gray-900 p-2 text-[11px] text-gray-100">{log.join('\n')}</pre>
+            <summary className="cursor-pointer text-[11px] text-[var(--ink-3)] hover:text-[var(--ink-2)]">Technical log ({log.length})</summary>
+            <pre className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap rounded bg-[var(--navy-2)] p-2 text-[11px] text-[var(--cream)]">{log.join('\n')}</pre>
           </details>
         )}
       </div>
@@ -2438,28 +2437,28 @@ function SupecoSection({ autoRows, filing, onChange }: { autoRows:{ clttx:Supeco
     return (
     <div className="mb-4">
       <div className="mb-2 flex items-center justify-between">
-        <div><h4 className="text-sm font-bold text-gray-800">{title}</h4><p className="text-[11px] text-gray-500">{note}</p></div>
-        {adding!==kind && <button type="button" onClick={()=>{ setD(blk()); setAdding(kind); }} className="text-sm font-medium text-blue-600 hover:text-blue-800">+ Add operator</button>}
+        <div><h4 className="text-sm font-bold text-[var(--ink)]">{title}</h4><p className="text-[11px] text-[var(--ink-3)]">{note}</p></div>
+        {adding!==kind && <button type="button" onClick={()=>{ setD(blk()); setAdding(kind); }} className="text-sm font-medium text-[var(--navy)] hover:text-[var(--navy-2)]">+ Add operator</button>}
       </div>
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr><Th ch="E-com Operator GSTIN" /><Th ch="Net Supply Value" right /><Th ch="IGST" right /><Th ch="CGST" right /><Th ch="SGST/UTGST" right /><Th ch="Cess" right /><Th /></tr></thead>
           <tbody>
             {auto.map(r=>(
-              <tr key={r.id} className="bg-blue-50/30 border-b border-gray-100">
+              <tr key={r.id} className="bg-[var(--cream)]/30 border-b border-[var(--cream)]">
                 <Td mono><div className="flex items-center gap-1"><BooksBadge />{r.etin||'—'}</div></Td>
                 {valCell(r)}
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {manual.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(kind,r.id) })} className="hover:bg-gray-50 border-b border-gray-100">
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(kind,r.id) })} className="hover:bg-[var(--cream-2)] border-b border-[var(--cream)]">
                 <Td mono>{r.etin||'—'}</Td>
                 {valCell(r)}
-                <td className="px-2 border-b border-gray-100"><DelBtn onClick={()=>del(kind,r.id)} /></td>
+                <td className="px-2 border-b border-[var(--cream)]"><DelBtn onClick={()=>del(kind,r.id)} /></td>
               </tr>
             ))}
-            {auto.length===0 && manual.length===0 && <tr><td colSpan={7} className="px-4 py-6 text-center text-sm text-gray-400">No operators for this period</td></tr>}
+            {auto.length===0 && manual.length===0 && <tr><td colSpan={7} className="px-4 py-6 text-center text-sm text-[var(--ink-3)]">No operators for this period</td></tr>}
           </tbody>
         </table>
       </div>
@@ -2482,7 +2481,7 @@ function SupecoSection({ autoRows, filing, onChange }: { autoRows:{ clttx:Supeco
 
   return (
     <div>
-      <div className="mb-3 flex gap-2 rounded-lg border border-blue-200 bg-blue-50 p-2.5 text-[11px] text-blue-700">
+      <div className="mb-3 flex gap-2 rounded-lg border border-[var(--sand)] bg-[var(--cream)] p-2.5 text-[11px] text-[var(--navy-2)]">
         <span className="shrink-0">ℹ</span>
         <span><strong>Table 14/15 — Supplies through E-commerce Operators:</strong> report net supplies made through an ECO, grouped by the operator's GSTIN. Collected u/s 52 = the operator collects TCS; Paid u/s 9(5) = the operator is liable to pay the tax.</span>
       </div>
@@ -2752,77 +2751,72 @@ export default function GSTR1Page() {
   };
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
   if (!filing) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   return (
     <div className="flex flex-col min-h-0">
-      <PageHeader title="GSTR-1" description="Outward supply return">
-        <div className="flex items-center gap-2">
-          {/* Filed chip — quiet, only when the period is locked */}
-          {isFiledLocked && filing.filed && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-              <span aria-hidden>✓</span> Filed · ARN {filing.filed.arn} · {new Date(filing.filed.filedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
-            </span>
-          )}
-          {/* Period — single calendar icon */}
-          <button type="button" onClick={()=>setShowPeriodPicker(true)} title={`Period: ${periodLabel(period)}`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-700">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+      <div className="flex items-center justify-end gap-2 mb-4">
+        {isFiledLocked && filing.filed && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            <span aria-hidden>✓</span> Filed · ARN {filing.filed.arn} · {new Date(filing.filed.filedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+          </span>
+        )}
+        <button type="button" onClick={()=>setShowPeriodPicker(true)} title={`Period: ${periodLabel(period)}`}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--sand)] text-[var(--ink-3)] transition-colors hover:bg-[var(--cream-2)] hover:text-[var(--ink-2)]">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+          </svg>
+        </button>
+        {showPeriodPicker && <PeriodPickerModal period={period} onSelect={p=>{setPeriod(p);setShowPeriodPicker(false);}} onClose={()=>setShowPeriodPicker(false)} />}
+
+        <div className="relative">
+          <button type="button" onClick={()=>setShowMenu(v=>!v)} title="Actions"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--sand)] text-[var(--ink-3)] transition-colors hover:bg-[var(--cream-2)] hover:text-[var(--ink-2)]">
+            <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM10 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM10 17a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
             </svg>
           </button>
-          {showPeriodPicker && <PeriodPickerModal period={period} onSelect={p=>{setPeriod(p);setShowPeriodPicker(false);}} onClose={()=>setShowPeriodPicker(false)} />}
-
-          {/* Three-dot actions menu */}
-          <div className="relative">
-            <button type="button" onClick={()=>setShowMenu(v=>!v)} title="Actions"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-700">
-              <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M10 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM10 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM10 17a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
-              </svg>
-            </button>
-            {showMenu && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={()=>setShowMenu(false)} />
-                <div className="absolute right-0 z-50 mt-1 w-52 rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
-                  <button type="button" disabled={importing} onClick={()=>{ setShowMenu(false); handleImport(); }} className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">{importing ? 'Importing…' : 'Import (GSTR-1 + 1A)'}</button>
-                  <button type="button" disabled={yearXlsx} onClick={()=>{ setShowMenu(false); handleYearExcel(); }}
-                    title={`Download every filed document of FY ${fyLabelOfPeriod(period)} as Excel — one sheet per month`}
-                    className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50">
-                    {yearXlsx ? `Building Excel… ${yearXlsxMsg}` : `Download FY ${fyLabelOfPeriod(period)} as Excel`}
-                  </button>
-                  <div className="my-1 h-px bg-gray-100" />
-                  {isFiledLocked ? (
-                    <>
-                      <button type="button" onClick={()=>{ handleDownloadJson(); }} className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50">Download filed JSON</button>
-                      <div className="px-3 py-1.5 text-[11px] font-medium text-emerald-600">✓ Filed — this period is locked.</div>
-                    </>
-                  ) : (
-                    <>
-                      <button type="button" onClick={()=>{ runGate(); setShowMenu(false); }} className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50">Validate for filing</button>
-                      <button type="button" disabled={!gateOpen} onClick={()=>{ handleDownloadJson(); }} title={gateOpen ? 'Download the GSTN JSON' : 'Validate first (must PASS) to unlock'} className="block w-full px-3 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">Download JSON{!gateOpen && ' 🔒'}</button>
-                      <div className="my-1 h-px bg-gray-100" />
-                      <button type="button" disabled={!gateOpen} onClick={()=>{ setShowMenu(false); setEfileOpen(true); }} title={gateOpen ? 'Start e-Filing' : 'Validate first (must PASS) to unlock'} className="block w-full px-3 py-1.5 text-left text-sm font-semibold text-blue-700 hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">e-File GSTR-1{!gateOpen && ' 🔒'}</button>
-                    </>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+          {showMenu && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={()=>setShowMenu(false)} />
+              <div className="absolute right-0 z-50 mt-1 w-52 rounded-lg border border-[var(--sand)] bg-white py-1 shadow-lg">
+                <button type="button" disabled={importing} onClick={()=>{ setShowMenu(false); handleImport(); }} className="block w-full px-3 py-1.5 text-left text-sm text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-50">{importing ? 'Importing…' : 'Import (GSTR-1 + 1A)'}</button>
+                <button type="button" disabled={yearXlsx} onClick={()=>{ setShowMenu(false); handleYearExcel(); }}
+                  title={`Download every filed document of FY ${fyLabelOfPeriod(period)} as Excel — one sheet per month`}
+                  className="block w-full px-3 py-1.5 text-left text-sm text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-50">
+                  {yearXlsx ? `Building Excel… ${yearXlsxMsg}` : `Download FY ${fyLabelOfPeriod(period)} as Excel`}
+                </button>
+                <div className="my-1 h-px bg-[var(--cream)]" />
+                {isFiledLocked ? (
+                  <>
+                    <button type="button" onClick={()=>{ handleDownloadJson(); }} className="block w-full px-3 py-1.5 text-left text-sm text-[var(--ink-2)] hover:bg-[var(--cream-2)]">Download filed JSON</button>
+                    <div className="px-3 py-1.5 text-[11px] font-medium text-emerald-600">✓ Filed — this period is locked.</div>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" onClick={()=>{ runGate(); setShowMenu(false); }} className="block w-full px-3 py-1.5 text-left text-sm text-[var(--ink-2)] hover:bg-[var(--cream-2)]">Validate for filing</button>
+                    <button type="button" disabled={!gateOpen} onClick={()=>{ handleDownloadJson(); }} title={gateOpen ? 'Download the GSTN JSON' : 'Validate first (must PASS) to unlock'} className="block w-full px-3 py-1.5 text-left text-sm text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">Download JSON{!gateOpen && ' 🔒'}</button>
+                    <div className="my-1 h-px bg-[var(--cream)]" />
+                    <button type="button" disabled={!gateOpen} onClick={()=>{ setShowMenu(false); setEfileOpen(true); }} title={gateOpen ? 'Start e-Filing' : 'Validate first (must PASS) to unlock'} className="block w-full px-3 py-1.5 text-left text-sm font-semibold text-[var(--navy-2)] hover:bg-[var(--cream)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent">e-File GSTR-1{!gateOpen && ' 🔒'}</button>
+                  </>
+                )}
+              </div>
+            </>
+          )}
         </div>
-      </PageHeader>
+      </div>
 
       {importMsg && (
-        <div className="mb-3 flex items-start justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-800">
+        <div className="mb-3 flex items-start justify-between gap-3 rounded-lg border border-[var(--sand)] bg-[var(--cream)] px-4 py-2 text-sm text-[var(--navy-2)]">
           <span className="flex items-center gap-2">
-            {importing && <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />}
+            {importing && <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />}
             <span>{importMsg}</span>
           </span>
-          {!importing && <button type="button" onClick={()=>setImportMsg(null)} className="shrink-0 text-blue-400 hover:text-blue-600" aria-label="Dismiss">✕</button>}
+          {!importing && <button type="button" onClick={()=>setImportMsg(null)} className="shrink-0 text-[var(--slate-blue)] hover:text-[var(--navy)]" aria-label="Dismiss">✕</button>}
         </div>
       )}
 
@@ -2834,31 +2828,31 @@ export default function GSTR1Page() {
 
       {/* ── Filed-and-locked banner (quiet, standard card) ── */}
       {isFiledLocked && (
-        <div className="mb-3 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-600">
+        <div className="mb-3 rounded-lg border border-[var(--sand)] bg-[var(--cream-2)] px-4 py-2.5 text-sm text-[var(--ink-2)]">
           This period is filed and locked — read-only. Corrections are made through amendment sections in a future period’s return.
         </div>
       )}
 
       {/* ── Return-level details — turnover (required to file; single source of truth) ── */}
       {!isFiledLocked && (
-      <div id="return-details" className="mb-3 scroll-mt-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div id="return-details" className="mb-3 scroll-mt-4 rounded-xl border border-[var(--sand)] bg-white p-4 shadow-sm">
         <div className="mb-2 flex items-center justify-between">
-          <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">Return-level details</div>
-          <span className="text-[11px] text-gray-400">Required to file · flows into Download JSON &amp; e-File</span>
+          <div className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-3)]">Return-level details</div>
+          <span className="text-[11px] text-[var(--ink-3)]">Required to file · flows into Download JSON &amp; e-File</span>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="text-xs font-medium text-gray-600">Gross turnover — previous FY (₹)
+          <label className="text-xs font-medium text-[var(--ink-2)]">Gross turnover — previous FY (₹)
             <input ref={gtRef} value={filing.gt != null ? String(filing.gt) : ''} onChange={(e) => setTurnover('gt', e.target.value)} inputMode="numeric" placeholder="enter actual (no estimate)"
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
-            {filing.gt != null && <p className="mt-0.5 font-mono text-[11px] text-gray-400">{formatIndianCurrency(filing.gt)}</p>}
+              className="mt-1 w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-1 focus:ring-[var(--navy)]" />
+            {filing.gt != null && <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-3)]">{formatIndianCurrency(filing.gt)}</p>}
           </label>
-          <label className="text-xs font-medium text-gray-600">Turnover — April to date (₹)
+          <label className="text-xs font-medium text-[var(--ink-2)]">Turnover — April to date (₹)
             <input ref={curGtRef} value={filing.cur_gt != null ? String(filing.cur_gt) : ''} onChange={(e) => setTurnover('cur_gt', e.target.value)} inputMode="numeric" placeholder="enter actual (Apr–now)"
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" />
-            {filing.cur_gt != null && <p className="mt-0.5 font-mono text-[11px] text-gray-400">{formatIndianCurrency(filing.cur_gt)}</p>}
+              className="mt-1 w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-1 focus:ring-[var(--navy)]" />
+            {filing.cur_gt != null && <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-3)]">{formatIndianCurrency(filing.cur_gt)}</p>}
           </label>
         </div>
-        <p className="mt-2 text-[11px] text-gray-400">Editing turnover re-locks the return until you re-validate — the safety gate doing its job.</p>
+        <p className="mt-2 text-[11px] text-[var(--ink-3)]">Editing turnover re-locks the return until you re-validate — the safety gate doing its job.</p>
       </div>
       )}
 
@@ -2870,15 +2864,15 @@ export default function GSTR1Page() {
         </div>
       )}
       {showFindings && gate && gateFresh && (
-        <div className="mb-3 rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5">
+        <div className="mb-3 rounded-xl border border-[var(--sand)] bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-[var(--cream)] px-4 py-2.5">
             <div className="flex items-center gap-2">
               {gate.result.status === 'PASS' && <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">✓ PASS — ready to file</span>}
               {gate.result.status === 'WARNINGS' && <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-700">⚠ {gate.result.warnings} warning{gate.result.warnings !== 1 ? 's' : ''}</span>}
               {gate.result.status === 'BLOCKERS' && <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-bold text-red-700">✕ {gate.result.blockers} blocker{gate.result.blockers !== 1 ? 's' : ''}</span>}
-              <span className="text-[11px] text-gray-400">Client-side check · no GSTN call · no credits</span>
+              <span className="text-[11px] text-[var(--ink-3)]">Client-side check · no GSTN call · no credits</span>
             </div>
-            <button type="button" onClick={()=>setShowFindings(false)} className="text-gray-400 hover:text-gray-600" aria-label="Dismiss">✕</button>
+            <button type="button" onClick={()=>setShowFindings(false)} className="text-[var(--ink-3)] hover:text-[var(--ink-2)]" aria-label="Dismiss">✕</button>
           </div>
 
           {gate.result.status === 'PASS' && (
@@ -2900,9 +2894,9 @@ export default function GSTR1Page() {
                       </p>
                     </div>
                     {isTurnover ? (
-                      <button type="button" onClick={()=>goToReturnDetails(f.field)} className="shrink-0 rounded-md border border-gray-200 px-2 py-0.5 text-[11px] font-semibold text-blue-600 hover:bg-blue-50">Enter turnover →</button>
+                      <button type="button" onClick={()=>goToReturnDetails(f.field)} className="shrink-0 rounded-md border border-[var(--sand)] px-2 py-0.5 text-[11px] font-semibold text-[var(--navy)] hover:bg-[var(--cream)]">Enter turnover →</button>
                     ) : sectionKey ? (
-                      <button type="button" onClick={()=>goToSection(f.section)} className="shrink-0 rounded-md border border-gray-200 px-2 py-0.5 text-[11px] font-semibold text-blue-600 hover:bg-blue-50">Go to section →</button>
+                      <button type="button" onClick={()=>goToSection(f.section)} className="shrink-0 rounded-md border border-[var(--sand)] px-2 py-0.5 text-[11px] font-semibold text-[var(--navy)] hover:bg-[var(--cream)]">Go to section →</button>
                     ) : null}
                   </div>
                 );
@@ -2911,7 +2905,7 @@ export default function GSTR1Page() {
           )}
 
           {gate.result.status === 'WARNINGS' && (
-            <div className="flex items-center gap-2 border-t border-gray-100 bg-amber-50/40 px-4 py-2.5">
+            <div className="flex items-center gap-2 border-t border-[var(--cream)] bg-amber-50/40 px-4 py-2.5">
               <label className="flex items-center gap-2 text-sm text-amber-900">
                 <input type="checkbox" checked={ackWarnings} onChange={(e)=>setAckWarnings(e.target.checked)} className="h-4 w-4 rounded border-amber-300 text-amber-600 focus:ring-amber-500" />
                 I have reviewed the warnings and want to proceed.
@@ -2920,7 +2914,7 @@ export default function GSTR1Page() {
             </div>
           )}
           {gate.result.status === 'BLOCKERS' && (
-            <div className="border-t border-gray-100 bg-red-50/40 px-4 py-2.5 text-[12px] font-semibold text-red-700">Fix every blocker above, then re-validate. Download &amp; e-File cannot be unlocked while blockers remain.</div>
+            <div className="border-t border-[var(--cream)] bg-red-50/40 px-4 py-2.5 text-[12px] font-semibold text-red-700">Fix every blocker above, then re-validate. Download &amp; e-File cannot be unlocked while blockers remain.</div>
           )}
         </div>
       )}
@@ -2931,7 +2925,7 @@ export default function GSTR1Page() {
         fullFiling && <OverviewSection fullFiling={fullFiling} period={period} onNavigate={(key)=>setSearchParams({ section: key })} />
       ) : (
         <button type="button" onClick={()=>setSearchParams({})}
-          className="mb-4 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50">
+          className="mb-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">
           <span aria-hidden>←</span> Back to all sections
         </button>
       )}
@@ -3048,12 +3042,12 @@ function CDNURPanel({ autoRows, filing, onChange, onDeleteAuto, view='regular' }
   return (
     <div>
       <SectionHeader addLabel={isAmend?'Add CDNURA note':'Add note'} onAdd={()=>setAdding(true)} hideAdd={adding} />
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
+      <div className="overflow-x-auto rounded-lg border border-[var(--sand)]">
         <table className="w-full text-sm">
           <thead><tr>{isAmend && <><Th ch="Orig. Note No." /><Th ch="Orig. Date" /></>}<Th ch="UR Type" /><Th ch="Note No." /><Th ch="Note Date" /><Th ch="Note Type" /><Th ch="Place of Supply" /><Th ch="Note Value" right /><Th ch="Rate%" /><Th ch="Taxable" right /><Th ch="IGST" right /><Th /></tr></thead>
           <tbody>
             {autoList.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported credit/debit note? Journal entries are not affected.')) onDeleteAuto(r.id); } })} className="bg-blue-50/30 hover:bg-blue-50/60">
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>{ if(window.confirm('Delete this auto-imported credit/debit note? Journal entries are not affected.')) onDeleteAuto(r.id); } })} className="bg-[var(--cream)]/30 hover:bg-[var(--cream)]/60">
                 <Td dim>{r.typ}</Td><Td><div className="flex items-center gap-1"><BooksBadge />{r.ntnum}</div></Td><Td dim>{r.ntdt}</Td>
                 <Td><span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${r.ntty==='C'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}`}>{r.ntty==='C'?'Credit':'Debit'}</span></Td>
                 <Td dim>{r.typ==='B2CL'?(STATE_CODES[r.pos]||r.pos):'—'}</Td>
@@ -3061,11 +3055,11 @@ function CDNURPanel({ autoRows, filing, onChange, onDeleteAuto, view='regular' }
                 <Td dim>{r.itms[0]?.itm_det.rt}%</Td>
                 <Td right mono>{formatIndianCurrency(r.itms[0]?.itm_det.txval??0)}</Td>
                 <Td right mono>{r.itms[0]?.itm_det.iamt?formatIndianCurrency(r.itms[0].itm_det.iamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
             {manualList.map(r=>(
-              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-gray-50'}>
+              <tr key={r.id} title="Right-click for delete" onContextMenu={(e)=>rowMenu.open(e,{ onDelete:()=>del(r.id) })} className={isAmend?'border-b border-indigo-100 hover:bg-indigo-50/60':'hover:bg-[var(--cream-2)]'}>
                 {isAmend && <><Td dim>{r.ont_num||'—'}</Td><Td dim>{r.ont_dt||'—'}</Td></>}
                 <Td dim>{r.typ}</Td><Td>{r.ntnum}</Td><Td dim>{r.ntdt}</Td>
                 <Td><span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded ${r.ntty==='C'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}`}>{r.ntty==='C'?'Credit':'Debit'}</span></Td>
@@ -3074,10 +3068,10 @@ function CDNURPanel({ autoRows, filing, onChange, onDeleteAuto, view='regular' }
                 <Td dim>{r.itms[0]?.itm_det.rt}%</Td>
                 <Td right mono>{formatIndianCurrency(r.itms[0]?.itm_det.txval??0)}</Td>
                 <Td right mono>{r.itms[0]?.itm_det.iamt?formatIndianCurrency(r.itms[0].itm_det.iamt):'—'}</Td>
-                <td className="px-2 border-b border-gray-100" />
+                <td className="px-2 border-b border-[var(--cream)]" />
               </tr>
             ))}
-            {allRows.length===0&&<tr><td colSpan={isAmend?12:10} className="px-4 py-8 text-center text-sm text-gray-400">No {isAmend?'note amendments':'credit/debit notes to unregistered persons'}</td></tr>}
+            {allRows.length===0&&<tr><td colSpan={isAmend?12:10} className="px-4 py-8 text-center text-sm text-[var(--ink-3)]">No {isAmend?'note amendments':'credit/debit notes to unregistered persons'}</td></tr>}
           </tbody>
         </table>
       </div>

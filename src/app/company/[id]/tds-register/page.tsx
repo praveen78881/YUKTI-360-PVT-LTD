@@ -56,18 +56,18 @@ export default function TdsTcsRegisterPage() {
   if (loading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />
       </div>
     );
   }
 
   return (
     <div className="flex h-[calc(100vh-60px)] flex-col">
-      <div className="flex items-center justify-between border-b border-gray-100 bg-white px-4 py-1.5">
+      <div className="flex items-center justify-between border-b border-[var(--cream)] bg-white px-4 py-1.5">
         <div className="flex min-w-0 items-center gap-2">
-          <FileSpreadsheet className="h-4 w-4 shrink-0 text-blue-600" />
-          <span className="text-sm font-semibold text-gray-800">TDS &amp; TCS Register</span>
-          <span className="truncate text-xs text-gray-400">· {company.name}</span>
+          <FileSpreadsheet className="h-4 w-4 shrink-0 text-[var(--navy)]" />
+          <span className="text-sm font-semibold text-[var(--ink)]">TDS &amp; TCS Register</span>
+          <span className="truncate text-xs text-[var(--ink-3)]">· {company.name}</span>
         </div>
         <div className="flex items-center gap-2">
           {syncedInfo && (
@@ -78,18 +78,18 @@ export default function TdsTcsRegisterPage() {
           <button
             type="button"
             onClick={syncFromBooks}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[var(--navy-2)] transition-colors"
             title="Derive TDS/TCS rows from journal entries and load them into the register"
           >
             <BookOpenCheck className="h-3.5 w-3.5" /> Sync from Books
           </button>
-          <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+          <span className="rounded border border-[var(--sand)] bg-[var(--cream)] px-2 py-0.5 text-[11px] font-semibold text-[var(--navy-2)]">
             FY {fyLabel}
           </span>
         </div>
       </div>
 
-      <div className="relative flex-1 overflow-hidden bg-gray-50">
+      <div className="relative flex-1 overflow-hidden bg-[var(--cream-2)]">
         <iframe
           ref={iframeRef}
           src="/tax-utilities/tds-tcs-register.html"

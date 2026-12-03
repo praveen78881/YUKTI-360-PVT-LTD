@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -38,7 +37,7 @@ export default function CostSheetPage() {
   const balances = useMemo(() => computeAllBalances(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -85,21 +84,21 @@ export default function CostSheetPage() {
 
   return (
     <div>
-      <PageHeader title="Cost Sheet" description="Product costing — material, labour, overheads">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Cost Sheet" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={costItems} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Cost Sheet" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={costItems} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Cost Sheet</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Cost Sheet</h3>
+            <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
           </div>
           <div className="p-6 space-y-4">
             {/* Input fields in a grid */}
@@ -115,12 +114,12 @@ export default function CostSheetPage() {
                 { label: 'Selling & Distribution Overheads', value: sellingOverheads, setter: setSellingOverheads },
               ].map(field => (
                 <div key={field.label}>
-                  <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">{field.label}</label>
+                  <label className="block text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">{field.label}</label>
                   <input
                     type="number"
                     value={field.value}
                     onChange={e => field.setter(e.target.value)}
-                    className="w-full px-3 py-1.5 text-sm text-right font-mono border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-1.5 text-sm text-right font-mono border border-[var(--sand)] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--navy)]"
                     placeholder="0"
                   />
                 </div>
@@ -128,13 +127,13 @@ export default function CostSheetPage() {
             </div>
 
             {/* Cost Statement */}
-            <div className="border-t border-gray-200 pt-4">
-              <h4 className="text-sm font-bold text-gray-800 mb-2">Cost Statement</h4>
+            <div className="border-t border-[var(--sand)] pt-4">
+              <h4 className="text-sm font-bold text-[var(--ink)] mb-2">Cost Statement</h4>
               <table className="w-full text-sm">
                 <tbody>
                   {costItems.map((item, i) => (
-                    <tr key={i} className={`${item.section === 'subtotal' ? 'bg-gray-50 font-bold border-t border-b border-gray-200' : item.section === 'result' ? (item.amount >= 0 ? 'bg-green-50' : 'bg-red-50') + ' font-bold border-t-2 border-gray-200' : ''}`}>
-                      <td className={`px-3 py-1.5 ${item.section === 'subtotal' || item.section === 'result' ? 'text-gray-900' : 'text-gray-700'}`}>{item.label}</td>
+                    <tr key={i} className={`${item.section === 'subtotal' ? 'bg-[var(--cream-2)] font-bold border-t border-b border-[var(--sand)]' : item.section === 'result' ? (item.amount >= 0 ? 'bg-green-50' : 'bg-red-50') + ' font-bold border-t-2 border-[var(--sand)]' : ''}`}>
+                      <td className={`px-3 py-1.5 ${item.section === 'subtotal' || item.section === 'result' ? 'text-[var(--ink)]' : 'text-[var(--ink-2)]'}`}>{item.label}</td>
                       <td className={`px-3 py-2 text-right font-mono text-[13px] tabular-nums ${item.section === 'result' ? (item.amount >= 0 ? 'text-green-700' : 'text-red-700') : ''}`}>
                         {item.amount < 0 ? `(${formatIndianCurrency(Math.abs(item.amount))})` : formatIndianCurrency(item.amount)}
                       </td>
@@ -144,7 +143,7 @@ export default function CostSheetPage() {
               </table>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-xs text-blue-700">
+            <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3 text-xs text-[var(--navy-2)]">
               <p className="font-medium">Note:</p>
               <p>Purchases and Direct Expenses are auto-computed from journal entries. Other cost elements must be entered manually. This is a working paper for costing analysis.</p>
             </div>

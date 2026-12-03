@@ -7,10 +7,10 @@ import { AlertCircle, Check, X, type LucideIcon } from 'lucide-react';
 
 /* ── Field well ── pale cream-2 at rest, white + slate-blue ring on focus ── */
 export const inp =
-  'h-10 w-full rounded-[10px] border-[1.5px] border-[var(--sand)] bg-[var(--cream-2)] px-3 text-[14px] text-[var(--ink)] ' +
+  'h-9 w-full rounded-lg border border-[var(--sand)] bg-white px-3 text-[13px] text-[var(--ink)] ' +
   'placeholder:text-[var(--ink-3)] transition-[background-color,border-color,box-shadow] duration-[160ms] ' +
   'hover:border-[var(--sand-2)] focus:outline-none focus:bg-white focus:border-[var(--slate-blue)] ' +
-  'focus:shadow-[0_0_0_3px_rgba(23,69,127,0.12)]';
+  'focus:shadow-[0_0_0_2px_rgba(23,69,127,0.10)]';
 export const inpErr = '!border-[var(--bad)] !shadow-[0_0_0_3px_rgba(178,59,51,0.14)] field-error';
 export const mono = 'font-mono tracking-[0.04em] uppercase';
 
@@ -21,20 +21,22 @@ export function Field({
   icon?: LucideIcon; optional?: boolean;
 }) {
   return (
-    <div className={span2 ? 'sm:col-span-2' : ''}>
-      <label className="mb-1.5 flex items-center gap-1.5 font-display text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-2)]">
+    <div className={`flex items-start gap-0 border-b border-[var(--cream)] ${span2 ? 'sm:col-span-2' : ''}`}>
+      <label className="flex w-[180px] shrink-0 items-center gap-1.5 self-stretch bg-[var(--cream-2)] px-3 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)] border-r border-[var(--cream)]">
         {Icon && <Icon className="h-3 w-3 text-[var(--slate-blue)]" />}
-        {label}
-        {optional && <span className="font-sans text-[10px] font-medium normal-case tracking-normal text-[var(--ink-3)]">optional</span>}
+        <span className="leading-tight">{label}
+        {optional && <span className="ml-1 font-sans text-[9px] font-medium normal-case tracking-normal text-[var(--ink-3)]">optional</span>}</span>
       </label>
-      {children}
-      {error ? (
-        <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-[var(--bad)]">
-          <AlertCircle className="h-3 w-3" />{error}
-        </p>
-      ) : hint ? (
-        <p className="mt-1.5 text-[11px] text-[var(--ink-3)]">{hint}</p>
-      ) : null}
+      <div className="flex-1 min-w-0 px-2 py-1.5">
+        {children}
+        {error ? (
+          <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-[var(--bad)]">
+            <AlertCircle className="h-3 w-3" />{error}
+          </p>
+        ) : hint ? (
+          <p className="mt-1 text-[11px] text-[var(--ink-3)]">{hint}</p>
+        ) : null}
+      </div>
     </div>
   );
 }

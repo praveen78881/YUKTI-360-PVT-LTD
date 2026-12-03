@@ -20,8 +20,8 @@ export function AgeingFormat({
 }: AgeingFormatProps) {
   if (data.length === 0) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-        <p className="text-gray-400">{emptyMessage}</p>
+      <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+        <p className="text-[var(--ink-3)]">{emptyMessage}</p>
       </div>
     );
   }
@@ -40,30 +40,30 @@ export function AgeingFormat({
   );
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-      <div className="px-4 py-3 border-b border-gray-200">
-        <p className="text-xs text-gray-500">{companyName}</p>
-        <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-        <p className="text-sm text-gray-500">As at {asAtDate}</p>
+    <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+      <div className="px-4 py-3 border-b border-[var(--sand)]">
+        <p className="text-xs text-[var(--ink-3)]">{companyName}</p>
+        <h3 className="text-lg font-bold text-[var(--ink)]">{title}</h3>
+        <p className="text-sm text-[var(--ink-3)]">As at {asAtDate}</p>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="px-3 py-2 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Party Name</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Current</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">0-30 Days</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">31-60 Days</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">61-90 Days</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">91-180 Days</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">180+ Days</th>
-              <th className="px-3 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+            <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+              <th className="px-3 py-2 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Party Name</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Current</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">0-30 Days</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">31-60 Days</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">61-90 Days</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">91-180 Days</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">180+ Days</th>
+              <th className="px-3 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Total</th>
             </tr>
           </thead>
           <tbody>
             {data.map((row, i) => (
-              <tr key={i} className="border-b border-gray-100 hover:bg-gray-50">
+              <tr key={i} className="border-b border-[var(--cream)] hover:bg-[var(--cream-2)]">
                 <td className="px-3 py-1.5 font-medium">{row.accountName}</td>
                 <td className="px-3 py-1.5 text-right font-mono">{row.ageing.current > 0 ? formatIndianCurrency(row.ageing.current) : ''}</td>
                 <td className="px-3 py-1.5 text-right font-mono">{row.ageing.days_0_30 > 0 ? formatIndianCurrency(row.ageing.days_0_30) : ''}</td>
@@ -76,7 +76,7 @@ export function AgeingFormat({
             ))}
           </tbody>
           <tfoot>
-            <tr className="bg-gray-50 border-t-2 border-gray-200 font-bold">
+            <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand)] font-bold">
               <td className="px-3 py-2">Total</td>
               <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(totals.current)}</td>
               <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(totals.days_0_30)}</td>

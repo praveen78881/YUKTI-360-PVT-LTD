@@ -341,10 +341,10 @@ export function LedgersPanel() {
 
 /* ---------- scoped CSS (ported from ledgers.html; prefixed to avoid global collisions) ---------- */
 const LEDGER_CSS = `
-.ledgers-root{--l-blue:#17457F;--l-blue-deep:#0F3162;--l-blue-mid:#2A5C9C;--l-blue-pale:#DFEAF9;--l-blue-line:#D4E2F0;--l-ink:#14191F;--l-muted:#4C5A6A;--l-green:#2F7D5A;--l-red:#B23B33;color:var(--l-ink);font:14px/1.5 'Mulish',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ledgers-root{--l-blue:#C07530;--l-blue-deep:#A05E20;--l-blue-mid:#D08838;--l-blue-pale:#FEF0E0;--l-blue-line:#EAE0D4;--l-ink:#14191F;--l-muted:#4C5A6A;--l-green:#2F7D5A;--l-red:#B23B33;color:var(--l-ink);font:14px/1.5 'Roboto','Noto Sans',ui-sans-serif,system-ui,-apple-system,sans-serif}
 .ledgers-root *{box-sizing:border-box}
 .ledgers-root .l-topbar{background:linear-gradient(180deg,var(--l-blue-deep),var(--l-blue));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;border-radius:12px;box-shadow:0 2px 10px rgba(8,59,111,.2)}
-.ledgers-root .l-topbar h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.045em;font-family:'Oswald',ui-sans-serif,system-ui,sans-serif;text-transform:uppercase}
+.ledgers-root .l-topbar h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.045em;font-family:'Roboto','Noto Sans',ui-sans-serif,system-ui,sans-serif;text-transform:none}
 .ledgers-root .l-gstin{font-size:12px;opacity:.85;margin-top:1px;letter-spacing:.5px}
 .ledgers-root .l-tright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .ledgers-root .l-range{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#fff;opacity:.95}
@@ -364,7 +364,7 @@ const LEDGER_CSS = `
 .ledgers-root .l-balrow{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px 0 4px}
 @media(max-width:900px){.ledgers-root .l-balrow{grid-template-columns:1fr}}
 .ledgers-root .balcard{border:1px solid var(--l-blue-line);border-radius:12px;overflow:hidden;background:#fff}
-.ledgers-root .balcard .bhead{background:var(--l-blue);color:#fff;padding:10px 16px;font-size:13.5px;font-weight:600;font-family:'Oswald',ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.ledgers-root .balcard .bhead{background:var(--l-blue);color:#fff;padding:10px 16px;font-size:13.5px;font-weight:600;font-family:'Roboto','Noto Sans',ui-sans-serif,system-ui,sans-serif;text-transform:none;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
 .ledgers-root .balcard .bhead .ason{font-size:11px;font-weight:400;opacity:.85}
 .ledgers-root .balcard table{width:100%;border-collapse:collapse;font-size:13px}
 .ledgers-root .balcard th{background:var(--l-blue-pale);color:var(--l-blue-deep);font-weight:650;padding:7px 10px;border:1px solid var(--l-blue-line);font-size:12px}
@@ -374,7 +374,7 @@ const LEDGER_CSS = `
 .ledgers-root .l-screen{margin:14px 0}
 .ledgers-root .l-panel{border:1px solid var(--l-blue-line);border-radius:12px;overflow:hidden;background:#fff}
 .ledgers-root .l-phead{background:linear-gradient(180deg,var(--l-blue),var(--l-blue-mid));color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.ledgers-root .l-phead h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.045em;font-family:'Oswald',ui-sans-serif,system-ui,sans-serif;text-transform:uppercase}
+.ledgers-root .l-phead h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.045em;font-family:'Roboto','Noto Sans',ui-sans-serif,system-ui,sans-serif;text-transform:none}
 .ledgers-root .l-metatxt{font-size:11.5px;opacity:.9}
 .ledgers-root .l-tablewrap{overflow-x:auto;background:#fff}
 .ledgers-root table.ledger{border-collapse:collapse;width:100%;font-size:12.6px;min-width:1150px}

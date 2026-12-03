@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { RegisterFormat } from '@/components/formats/RegisterFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -26,7 +25,7 @@ export default function TrialBalancePage() {
   const trialBalance = useMemo(() => computeTrialBalance(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -55,29 +54,20 @@ export default function TrialBalancePage() {
 
   return (
     <div>
-      <PageHeader title="Trial Balance" description="Statement of all account balances">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(f, t) => { setFromDate(f); setToDate(t); }}
             allRange={allRange}
           />
-          <ExportButtons title="Trial Balance" companyName={company.name} entityType={entityLabel} dateRange={`As at ${toDate}`} columns={columns} data={tableData} />
         </div>
-      </PageHeader>
-
-      {/* Tally indicator */}
-      {!loading && entries.length > 0 && (
-        <div className={trialBalance.tallies ? 'tally-ok' : 'tally-err'}>
-          {trialBalance.tallies
-            ? '✓ Trial Balance tallies — Debit total equals Credit total.'
-            : `⚠ Trial Balance does NOT tally — Difference: ₹${Math.abs(trialBalance.totalDebit - trialBalance.totalCredit).toFixed(2)}`}
-        </div>
-      )}
+        <ExportButtons title="Trial Balance" companyName={company.name} entityType={entityLabel} dateRange={`As at ${toDate}`} columns={columns} data={tableData} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : (
         <RegisterFormat
           title="Trial Balance"

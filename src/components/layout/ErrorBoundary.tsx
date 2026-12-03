@@ -39,9 +39,9 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="text-red-400 mb-3">
             <svg className="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           </div>
-          <h3 className="text-lg font-medium text-gray-700 mb-1">Something went wrong</h3>
-          <p className="text-sm text-gray-500 mb-4">{this.state.error?.message || 'An unexpected error occurred'}</p>
-          <button onClick={() => this.setState({ hasError: false, error: null })} className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+          <h3 className="text-lg font-medium text-[var(--ink-2)] mb-1">Something went wrong</h3>
+          <p className="text-sm text-[var(--ink-3)] mb-4">{this.state.error?.message || 'An unexpected error occurred'}</p>
+          <button onClick={() => this.setState({ hasError: false, error: null })} className="px-4 py-2 bg-[var(--navy)] text-white rounded-lg text-sm font-medium hover:bg-[var(--navy-2)] transition-colors">
             Try Again
           </button>
         </div>

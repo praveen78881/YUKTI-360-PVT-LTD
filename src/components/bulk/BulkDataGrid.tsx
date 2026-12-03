@@ -47,7 +47,7 @@ function formatDate(d: string | null) {
 }
 
 function rowBg(status: SuspenseTransaction['status'], selected: boolean): string {
-  if (selected) return 'bg-blue-100';
+  if (selected) return 'bg-[var(--cream)]';
   if (status === 'ALLOCATED') return 'bg-green-50';
   if (status === 'FLAGGED') return 'bg-amber-50';
   return '';
@@ -71,7 +71,7 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
 
   const statusBadge = (t: SuspenseTransaction) => {
     if (t.status === 'UNALLOCATED') {
-      return <span className="bg-gray-100 text-gray-500 px-2 py-0.5 rounded text-[10px] font-medium border border-gray-200">Pending</span>;
+      return <span className="bg-[var(--cream)] text-[var(--ink-3)] px-2 py-0.5 rounded text-[10px] font-medium border border-[var(--sand)]">Pending</span>;
     }
     if (t.status === 'ALLOCATED') {
       const ledger = t.allocatedLedgerId ? ledgerAccounts.find((l) => l.id === t.allocatedLedgerId) : null;
@@ -247,32 +247,32 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
   };
 
   const SortIcon = ({ col }: { col: SortKey }) => {
-    if (sortKey !== col) return <ArrowUpDown className="h-3 w-3 text-gray-300" />;
+    if (sortKey !== col) return <ArrowUpDown className="h-3 w-3 text-[var(--sand-2)]" />;
     return sortDir === 'asc'
-      ? <ChevronUp className="h-3 w-3 text-blue-500" />
-      : <ChevronDown className="h-3 w-3 text-blue-500" />;
+      ? <ChevronUp className="h-3 w-3 text-[var(--navy)]" />
+      : <ChevronDown className="h-3 w-3 text-[var(--navy)]" />;
   };
 
   return (
     <div className="flex flex-col h-full">
       {/* Toolbar */}
-      <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 border-b border-gray-200 shrink-0">
-        <div className="flex items-center gap-1.5 flex-1 bg-white border border-gray-200 rounded-md px-2.5 py-1.5">
-          <Search className="h-3.5 w-3.5 text-gray-400" />
+      <div className="flex items-center gap-3 px-3 py-2 bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)] shrink-0">
+        <div className="flex items-center gap-1.5 flex-1 bg-white border border-[var(--sand)] rounded-md px-2.5 py-1.5">
+          <Search className="h-3.5 w-3.5 text-[var(--ink-3)]" />
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(0); }}
             placeholder="Filter by narration or reference..."
-            className="flex-1 text-sm bg-transparent outline-none text-gray-700 placeholder-gray-400"
+            className="flex-1 text-sm bg-transparent outline-none text-[var(--ink-2)] placeholder-gray-400"
           />
         </div>
 
         <div className="flex items-center gap-1.5">
-          <Filter className="h-3.5 w-3.5 text-gray-400" />
+          <Filter className="h-3.5 w-3.5 text-[var(--ink-3)]" />
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value as typeof statusFilter); setPage(0); }}
-            className="text-xs border border-gray-200 rounded px-2 py-1.5 bg-white text-gray-600 focus:outline-none"
+            className="text-xs border border-[var(--sand)] rounded px-2 py-1.5 bg-white text-[var(--ink-2)] focus:outline-none"
           >
             <option value="ALL">All status</option>
             <option value="UNALLOCATED">Pending</option>
@@ -281,24 +281,24 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
           </select>
         </div>
 
-        <div className="h-4 w-px bg-gray-300 mx-1" />
+        <div className="h-4 w-px bg-[var(--sand)] mx-1" />
 
         <button
           onClick={() => { setIsCollageMode(!isCollageMode); setPage(0); }}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded transition-colors border ${
             isCollageMode 
-              ? 'bg-blue-50 border-blue-200 text-blue-700 font-medium' 
-              : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+              ? 'bg-[var(--cream)] border-[var(--sand)] text-[var(--navy-2)] font-medium' 
+              : 'bg-white border-[var(--sand)] text-[var(--ink-2)] hover:bg-[var(--cream-2)]'
           }`}
           title="Group by Payee (Highest transaction count first)"
         >
-          <Layers className={`h-3.5 w-3.5 ${isCollageMode ? 'text-blue-600' : 'text-gray-400'}`} />
+          <Layers className={`h-3.5 w-3.5 ${isCollageMode ? 'text-[var(--navy)]' : 'text-[var(--ink-3)]'}`} />
           Collage by Payee
         </button>
 
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-[var(--ink-3)]">
           {filtered.length.toLocaleString()} rows
-          {selected.size > 0 && <span className="text-blue-600 font-medium"> · {selected.size} selected</span>}
+          {selected.size > 0 && <span className="text-[var(--navy)] font-medium"> · {selected.size} selected</span>}
         </span>
 
         <div className="flex-1" />
@@ -306,7 +306,7 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
         {onCreateNewLedger && (
           <button
             onClick={onCreateNewLedger}
-            className="px-2.5 py-1.5 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 rounded font-medium transition-colors border border-blue-200"
+            className="px-2.5 py-1.5 text-xs text-[var(--navy)] bg-[var(--cream)] hover:bg-[var(--cream)] rounded font-medium transition-colors border border-[var(--sand)]"
           >
             + New Ledger
           </button>
@@ -324,8 +324,8 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
             }}
             className={`px-3 py-1.5 text-xs rounded font-medium transition-colors ${
               selected.size > MAX_BULK_ACTION
-                ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
-                : 'bg-blue-600 text-white hover:bg-blue-700'
+                ? 'bg-[var(--cream)] text-[var(--ink-3)] border border-[var(--sand)] cursor-not-allowed'
+                : 'bg-[var(--navy)] text-white hover:bg-[var(--navy-2)]'
             }`}
             title={selected.size > MAX_BULK_ACTION ? `Select at most ${MAX_BULK_ACTION} rows to move (${selected.size} selected)` : undefined}
           >
@@ -337,14 +337,14 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
       {/* Table */}
       <div className="flex-1 overflow-auto">
         <table className="w-full text-[11px] border-collapse">
-          <thead className="sticky top-0 z-10 bg-gray-100">
+          <thead className="sticky top-0 z-10 bg-[var(--cream)]">
             <tr>
               <th className="w-8 px-2 py-1.5 text-left">
                 <input
                   type="checkbox"
                   checked={paged.length > 0 && selected.size === paged.length}
                   onChange={handleSelectAll}
-                  className="rounded border-gray-300"
+                  className="rounded border-[var(--sand-2)]"
                 />
               </th>
               {([
@@ -358,8 +358,8 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
                 <th
                   key={key}
                   onClick={() => key !== 'referenceNo' && toggleSort(key as SortKey)}
-                  className={`px-3 py-1.5 text-left font-semibold text-gray-600 tracking-wide whitespace-nowrap ${
-                    key !== 'referenceNo' ? 'cursor-pointer hover:bg-gray-200 select-none' : ''
+                  className={`px-3 py-1.5 text-left font-semibold text-[var(--ink-2)] tracking-wide whitespace-nowrap ${
+                    key !== 'referenceNo' ? 'cursor-pointer hover:bg-[var(--sand)] select-none' : ''
                   } ${key === 'amount' ? 'text-right' : ''}`}
                 >
                   <span className="flex items-center gap-1 justify-start">
@@ -373,7 +373,7 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
           <tbody>
             {paged.length === 0 ? (
               <tr>
-                <td colSpan={7} className="text-center text-gray-400 py-8">
+                <td colSpan={7} className="text-center text-[var(--ink-3)] py-8">
                   {transactions.length === 0
                     ? 'No transactions yet — import a bank statement to begin.'
                     : 'No rows match the current filter.'}
@@ -386,11 +386,11 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
                   <React.Fragment key={t.id}>
                     {isNewGroup && (
                       <tr>
-                        <td colSpan={7} className="h-3 bg-gray-50 border-y border-gray-200 shadow-inner"></td>
+                        <td colSpan={7} className="h-3 bg-[var(--cream-2)] border-y border-[var(--sand)] shadow-inner"></td>
                       </tr>
                     )}
                     <tr
-                      className={`border-b border-gray-100 cursor-pointer hover:bg-blue-50 transition-colors ${rowBg(t.status, selected.has(t.id))}`}
+                      className={`border-b border-[var(--cream)] cursor-pointer hover:bg-[var(--cream)] transition-colors ${rowBg(t.status, selected.has(t.id))}`}
                       onClick={(e) => handleInteraction(e, t.id, false)}
                       onContextMenu={(e) => handleContextMenu(e, t.id)}
                     >
@@ -399,13 +399,13 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
                       type="checkbox"
                       checked={selected.has(t.id)}
                       readOnly
-                      className="rounded border-gray-300 cursor-pointer"
+                      className="rounded border-[var(--sand-2)] cursor-pointer"
                       onClick={(e) => handleInteraction(e, t.id, true)}
                     />
                   </td>
-                  <td className="px-3 py-1 whitespace-nowrap text-gray-600">{formatDate(t.txnDate)}</td>
-                  <td className="px-3 py-1 text-gray-800 break-words">{t.narration}</td>
-                  <td className="px-3 py-1 text-gray-500 max-w-[120px] truncate">{t.referenceNo || '—'}</td>
+                  <td className="px-3 py-1 whitespace-nowrap text-[var(--ink-2)]">{formatDate(t.txnDate)}</td>
+                  <td className="px-3 py-1 text-[var(--ink)] break-words">{t.narration}</td>
+                  <td className="px-3 py-1 text-[var(--ink-3)] max-w-[120px] truncate">{t.referenceNo || '—'}</td>
                   <td className={`px-3 py-1 text-right font-mono tabular-nums whitespace-nowrap ${
                     t.direction === 'PAYMENT' ? 'text-red-600' : 'text-green-700'
                   }`}>
@@ -430,22 +430,22 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-2 border-t border-gray-200 bg-gray-50 shrink-0">
-          <span className="text-xs text-gray-500">
+        <div className="flex items-center justify-between px-4 py-2 border-t border-[var(--sand)] bg-[var(--cream-2)] shrink-0">
+          <span className="text-xs text-[var(--ink-3)]">
             Page {page + 1} of {totalPages} · Showing {paged.length} of {filtered.length} rows
           </span>
           <div className="flex gap-1">
             <button
               disabled={page === 0}
               onClick={() => setPage((p) => p - 1)}
-              className="px-2 py-1 text-xs border border-gray-200 rounded hover:bg-gray-100 disabled:opacity-40"
+              className="px-2 py-1 text-xs border border-[var(--sand)] rounded hover:bg-[var(--cream)] disabled:opacity-40"
             >
               ← Prev
             </button>
             <button
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => p + 1)}
-              className="px-2 py-1 text-xs border border-gray-200 rounded hover:bg-gray-100 disabled:opacity-40"
+              className="px-2 py-1 text-xs border border-[var(--sand)] rounded hover:bg-[var(--cream)] disabled:opacity-40"
             >
               Next →
             </button>
@@ -471,12 +471,12 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
             ref={ctxRef}
             onMouseDown={(e) => e.stopPropagation()}
             style={{ position: 'fixed', left: ctx.x, top: ctx.y, zIndex: 9999 }}
-            className="bg-white border border-gray-200 rounded-lg shadow-xl py-1 min-w-[200px] text-sm"
+            className="bg-white border border-[var(--sand)] rounded-lg shadow-xl py-1 min-w-[200px] text-sm"
           >
-            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-widest px-3 py-1">
+            <p className="text-[10px] uppercase font-bold text-[var(--ink-3)] tracking-widest px-3 py-1">
               {ctxIds.length} row{ctxIds.length !== 1 ? 's' : ''} selected
             </p>
-            <div className="my-1 border-t border-gray-100" />
+            <div className="my-1 border-t border-[var(--cream)]" />
             {allAllocated ? (
               <>
                 <CtxItem
@@ -502,7 +502,7 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
                   sub="Create a new ledger inline"
                   onClick={guardMove(() => { setCtx(null); onCreateAndMove(ctxIds); })}
                 />
-                <div className="my-1 border-t border-gray-100" />
+                <div className="my-1 border-t border-[var(--cream)]" />
                 <CtxItem
                   label="Flag for Review"
                   sub="Mark as needs review"
@@ -510,7 +510,7 @@ export function BulkDataGrid({ transactions, ledgerAccounts, onMoveToLedger, onC
                 />
               </>
             )}
-            <div className="my-1 border-t border-gray-100" />
+            <div className="my-1 border-t border-[var(--cream)]" />
             <CtxItem
               label="Delete Rows"
               sub={`Permanently remove ${ctxIds.length.toLocaleString()} row${ctxIds.length !== 1 ? 's' : ''}`}
@@ -539,11 +539,11 @@ function CtxItem({
     <button
       onClick={onClick}
       className={`w-full flex flex-col items-start px-3 py-2 text-left transition-colors ${
-        danger ? 'text-red-600 hover:bg-red-50' : 'text-gray-700 hover:bg-gray-50'
+        danger ? 'text-red-600 hover:bg-red-50' : 'text-[var(--ink-2)] hover:bg-[var(--cream-2)]'
       }`}
     >
       <span className="text-[13px] font-medium">{label}</span>
-      <span className="text-[11px] text-gray-400 mt-0.5">{sub}</span>
+      <span className="text-[11px] text-[var(--ink-3)] mt-0.5">{sub}</span>
     </button>
   );
 }

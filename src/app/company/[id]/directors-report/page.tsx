@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
 import type { EntityType } from '@/types/company';
@@ -39,7 +38,7 @@ export default function DirectorsReportPage() {
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -61,10 +60,7 @@ export default function DirectorsReportPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Director's Report"
-        description="Checklist of contents as per Companies Act, 2013 — Section 134"
-      >
+      <div className="flex items-center justify-end gap-2 mb-4">
         <ExportButtons
           title="Directors Report Checklist"
           companyName={company.name}
@@ -73,29 +69,29 @@ export default function DirectorsReportPage() {
           columns={columns}
           data={exportData}
         />
-      </PageHeader>
+      </div>
 
       <div className="mb-4 flex items-center gap-4">
-        <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
-          <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Completed</p>
-          <p className="text-lg font-bold text-blue-700">{completed} / {items.length}</p>
+        <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+          <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Completed</p>
+          <p className="text-lg font-bold text-[var(--navy-2)]">{completed} / {items.length}</p>
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-28">Clause</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Description</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-24">Done</th>
-              <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Remarks</th>
+            <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-28">Clause</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Description</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-24">Done</th>
+              <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Remarks</th>
             </tr>
           </thead>
           <tbody>
             {items.map((item) => (
-              <tr key={item.id} className="border-b border-gray-100">
-                <td className="px-3 py-2 font-mono text-gray-600">{item.clause}</td>
+              <tr key={item.id} className="border-b border-[var(--cream)]">
+                <td className="px-3 py-2 font-mono text-[var(--ink-2)]">{item.clause}</td>
                 <td className="px-3 py-2">{item.description}</td>
                 <td className="px-3 py-2">
                   <input
@@ -110,7 +106,7 @@ export default function DirectorsReportPage() {
                     value={item.remarks}
                     onChange={(e) => updateItem(item.id, { remarks: e.target.value })}
                     placeholder="Notes"
-                    className="w-full border border-gray-200 rounded px-2 py-1 text-sm"
+                    className="w-full border border-[var(--sand)] rounded px-2 py-1 text-sm"
                   />
                 </td>
               </tr>

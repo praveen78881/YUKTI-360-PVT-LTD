@@ -34,7 +34,7 @@ function YearButton({ onClick, period, label }: { onClick: () => void; period: s
       type="button"
       onClick={onClick}
       title={`Download every available month of FY ${fyLabel}`}
-      className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-gray-600 hover:bg-gray-50"
+      className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"
     >
       <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75" />
@@ -234,31 +234,31 @@ export function GstReturnDownloader({ type }: { type: GstReturnType }) {
 
   if (!username) {
     return (
-      <div className="mx-auto max-w-lg rounded-xl border border-gray-200 bg-white p-6">
-        <h3 className="text-sm font-bold text-gray-900">Connect the GST portal</h3>
-        <p className="mt-1 text-xs text-gray-500">
+      <div className="mx-auto max-w-lg rounded-xl border border-[var(--sand)] bg-white p-6">
+        <h3 className="text-sm font-bold text-[var(--ink)]">Connect the GST portal</h3>
+        <p className="mt-1 text-xs text-[var(--ink-3)]">
           One-time setup. Enter this client's <b>GST portal username</b> — the OTP is sent to the
           taxpayer's own registered mobile/email each time you download.
         </p>
-        <div className="mt-2 rounded-lg bg-gray-50 px-3 py-2 text-xs text-gray-600">
-          GSTIN <span className="font-mono font-semibold text-gray-800">{gstin}</span>
+        <div className="mt-2 rounded-lg bg-[var(--cream-2)] px-3 py-2 text-xs text-[var(--ink-2)]">
+          GSTIN <span className="font-mono font-semibold text-[var(--ink)]">{gstin}</span>
         </div>
         <div className="mt-3 flex gap-2">
           <input
             value={usernameDraft}
             onChange={(e) => setUsernameDraft(e.target.value)}
             placeholder="GST portal username"
-            className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]"
           />
           <button
             type="button"
             onClick={saveUsername}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            className="rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)]"
           >
             Save
           </button>
         </div>
-        <p className="mt-3 text-[11px] text-gray-400">
+        <p className="mt-3 text-[11px] text-[var(--ink-3)]">
           The client must have enabled <b>Manage API Access</b> on the GST portal (valid up to 30 days)
           before OTP will work.
         </p>
@@ -274,11 +274,11 @@ export function GstReturnDownloader({ type }: { type: GstReturnType }) {
 
       {/* ── No stored data yet: import / gate / OTP ── */}
       {!stored && (
-        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center">
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-6 text-center">
           {phase === 'otp' ? (
             <div className="mx-auto max-w-sm">
-              <p className="text-sm font-semibold text-gray-900">Enter the OTP</p>
-              <p className="mt-1 text-xs text-gray-500">Sent to the taxpayer's registered mobile/email.</p>
+              <p className="text-sm font-semibold text-[var(--ink)]">Enter the OTP</p>
+              <p className="mt-1 text-xs text-[var(--ink-3)]">Sent to the taxpayer's registered mobile/email.</p>
               <div className="mt-3 flex gap-2">
                 <input
                   value={otp}
@@ -286,7 +286,7 @@ export function GstReturnDownloader({ type }: { type: GstReturnType }) {
                   placeholder="6-digit OTP"
                   maxLength={8}
                   inputMode="numeric"
-                  className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  className="flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]"
                 />
                 <button
                   type="button"
@@ -296,22 +296,22 @@ export function GstReturnDownloader({ type }: { type: GstReturnType }) {
                   Verify &amp; Download
                 </button>
               </div>
-              <button type="button" onClick={() => setPhase('idle')} className="mt-3 text-xs text-gray-400 hover:text-gray-600">
+              <button type="button" onClick={() => setPhase('idle')} className="mt-3 text-xs text-[var(--ink-3)] hover:text-[var(--ink-2)]">
                 Cancel
               </button>
             </div>
           ) : busy ? (
             <div className="flex flex-col items-center gap-3 py-4">
-              <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
-              <p className="text-sm text-gray-500">{busyMsg}</p>
+              <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />
+              <p className="text-sm text-[var(--ink-3)]">{busyMsg}</p>
             </div>
           ) : gate.available ? (
             <div className="py-2">
-              <p className="text-sm text-gray-500">No {label} downloaded for <b>{periodLabel(period)}</b> yet.</p>
+              <p className="text-sm text-[var(--ink-3)]">No {label} downloaded for <b>{periodLabel(period)}</b> yet.</p>
               <button
                 type="button"
                 onClick={startImport}
-                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[var(--navy)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)]"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -322,13 +322,13 @@ export function GstReturnDownloader({ type }: { type: GstReturnType }) {
             </div>
           ) : (
             <div className="py-2">
-              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--ink-3)]">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
                 </svg>
               </div>
-              <p className="text-sm font-semibold text-gray-700">Not available yet</p>
-              <p className="mt-1 text-xs text-gray-500">{gate.reason}</p>
+              <p className="text-sm font-semibold text-[var(--ink-2)]">Not available yet</p>
+              <p className="mt-1 text-xs text-[var(--ink-3)]">{gate.reason}</p>
               <YearButton onClick={downloadYear} period={period} label={label} />
             </div>
           )}
@@ -376,10 +376,10 @@ function GstReturnView({
     <div className="space-y-4">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-gray-500">
-          <span className="font-semibold text-gray-700">{label}</span> · {periodLabel(record.period)} ·{' '}
+        <div className="text-xs text-[var(--ink-3)]">
+          <span className="font-semibold text-[var(--ink-2)]">{label}</span> · {periodLabel(record.period)} ·{' '}
           <span className="font-mono">{record.gstin}</span>
-          <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-[10px] text-gray-500">
+          <span className="ml-2 rounded-full bg-[var(--cream)] px-2 py-0.5 text-[10px] text-[var(--ink-3)]">
             Fetched {new Date(record.fetchedAt).toLocaleString()}
           </span>
         </div>
@@ -387,7 +387,7 @@ function GstReturnView({
           <button
             type="button"
             onClick={onExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"
           >
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -398,7 +398,7 @@ function GstReturnView({
             type="button"
             onClick={onReDownload}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50"
           >
             {busy ? (
               <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -412,7 +412,7 @@ function GstReturnView({
         </div>
       </div>
 
-      {busy && <p className="text-xs text-blue-600">{busyMsg}</p>}
+      {busy && <p className="text-xs text-[var(--navy)]">{busyMsg}</p>}
 
       {/* ITC summary KPIs (2B) */}
       {s && (
@@ -420,16 +420,16 @@ function GstReturnView({
           {[
             { k: 'IGST', v: s.igst }, { k: 'CGST', v: s.cgst }, { k: 'SGST', v: s.sgst }, { k: 'Total ITC', v: s.total },
           ].map((kpi) => (
-            <div key={kpi.k} className="rounded-xl border border-gray-200 bg-white p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">{kpi.k}</p>
-              <p className="mt-0.5 font-mono text-lg font-bold text-gray-900">{money(kpi.v)}</p>
+            <div key={kpi.k} className="rounded-xl border border-[var(--sand)] bg-white p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{kpi.k}</p>
+              <p className="mt-0.5 font-mono text-lg font-bold text-[var(--ink)]">{money(kpi.v)}</p>
             </div>
           ))}
         </div>
       )}
 
       {record.noData ? (
-        <div className="rounded-xl border border-gray-200 bg-gray-50 p-8 text-center text-sm text-gray-500">
+        <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream-2)] p-8 text-center text-sm text-[var(--ink-3)]">
           The portal returned no {label} data for {periodLabel(record.period)}.
         </div>
       ) : record.rows.length === 0 ? (
@@ -446,16 +446,16 @@ function GstReturnView({
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
           {/* Section tabs */}
-          <div className="flex flex-wrap gap-1 border-b border-gray-100 bg-gray-50/60 p-2">
+          <div className="flex flex-wrap gap-1 border-b border-[var(--cream)] bg-[var(--cream-2)]/60 p-2">
             {sections.map((sec) => (
               <button
                 key={sec}
                 type="button"
                 onClick={() => setActiveSection(sec)}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                  sec === activeSection ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'
+                  sec === activeSection ? 'bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'
                 }`}
               >
                 {sec}{sec !== 'ALL' ? ` (${record.rows.filter((r) => r.section === sec).length})` : ` (${record.rows.length})`}
@@ -465,8 +465,8 @@ function GstReturnView({
 
           <div className="max-h-[560px] overflow-auto">
             <table className="w-full text-xs">
-              <thead className="sticky top-0 bg-gray-50">
-                <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wider text-gray-500">
+              <thead className="sticky top-0 bg-[var(--cream-2)]">
+                <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
                   <th className="px-3 py-2 text-left font-semibold">Section</th>
                   <th className="px-3 py-2 text-left font-semibold">Supplier GSTIN</th>
                   <th className="px-3 py-2 text-left font-semibold">Supplier</th>
@@ -483,8 +483,8 @@ function GstReturnView({
               </thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={i} className="border-b border-gray-50 hover:bg-blue-50/30">
-                    <td className="px-3 py-1.5"><span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600">{r.section}</span></td>
+                  <tr key={i} className="border-b border-[var(--cream-2)] hover:bg-[var(--cream)]/30">
+                    <td className="px-3 py-1.5"><span className="rounded bg-[var(--cream)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-2)]">{r.section}</span></td>
                     <td className="px-3 py-1.5 font-mono text-[11px]">{r.supplierGstin}</td>
                     <td className="px-3 py-1.5 max-w-[180px] truncate" title={r.supplierName}>{r.supplierName}</td>
                     <td className="px-3 py-1.5">{r.docNo}</td>
@@ -505,7 +505,7 @@ function GstReturnView({
                   </tr>
                 ))}
                 {rows.length === 0 && (
-                  <tr><td colSpan={12} className="px-3 py-8 text-center text-gray-400">No rows in this section.</td></tr>
+                  <tr><td colSpan={12} className="px-3 py-8 text-center text-[var(--ink-3)]">No rows in this section.</td></tr>
                 )}
               </tbody>
             </table>

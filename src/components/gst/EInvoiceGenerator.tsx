@@ -27,25 +27,25 @@ interface Item { desc: string; isServ: boolean; hsn: string; qty: string; unit: 
 const blankItem = (): Item => ({ desc: '', isServ: false, hsn: '', qty: '1', unit: 'NOS', unitPrice: '', rate: '18' });
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (<div><label className="mb-0.5 block text-[11px] font-medium text-gray-500">{label}</label>{children}</div>);
+  return (<div><label className="mb-0.5 block text-[11px] font-medium text-[var(--ink-3)]">{label}</label>{children}</div>);
 }
 function In({ value, onChange, placeholder, right, readOnly }: { value: string; onChange: (v: string) => void; placeholder?: string; right?: boolean; readOnly?: boolean }) {
   return (<input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
-    className={`w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 ${right ? 'text-right font-mono' : ''} ${readOnly ? 'bg-gray-50 text-gray-500' : ''}`} />);
+    className={`w-full rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)] ${right ? 'text-right font-mono' : ''} ${readOnly ? 'bg-[var(--cream-2)] text-[var(--ink-3)]' : ''}`} />);
 }
 function Sel({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { v: string; l: string }[] }) {
-  return (<select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none">{options.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</select>);
+  return (<select value={value} onChange={(e) => onChange(e.target.value)} className="w-full rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">{options.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</select>);
 }
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
-  return (<div className="rounded-xl border border-gray-200 bg-white p-4"><p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500">{icon}{title}</p><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{children}</div></div>);
+  return (<div className="rounded-xl border border-[var(--sand)] bg-white p-4"><p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--ink-3)]">{icon}{title}</p><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{children}</div></div>);
 }
 function SetupCard({ title, body, to }: { title: string; body: string; to: string }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600"><Settings className="h-5 w-5" /></div>
-      <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-      <p className="mx-auto mt-1 max-w-md text-xs text-gray-500">{body}</p>
-      <Link to={to} className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"><Settings className="h-4 w-4" /> Open Settings</Link>
+    <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center">
+      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--navy)]"><Settings className="h-5 w-5" /></div>
+      <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
+      <p className="mx-auto mt-1 max-w-md text-xs text-[var(--ink-3)]">{body}</p>
+      <Link to={to} className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)]"><Settings className="h-4 w-4" /> Open Settings</Link>
     </div>
   );
 }
@@ -192,14 +192,14 @@ export function EInvoiceGenerator({ onGenerated }: { onGenerated?: () => void })
 
   if (!gstin) return <SetupCard title="Add your GSTIN to continue" body="e-Invoices are generated against your company GSTIN. Add it in Settings to get started." to={settingsPath} />;
   if (!apiUser || !apiPass) return <SetupCard title="Set up e-Invoice access" body="Enter your GSP API credentials once in Settings (shared with e-Way Bill). After that, e-Invoices generate directly here." to={settingsPath} />;
-  if (connecting && !connected) return <div className="flex items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white py-12 text-sm text-gray-500"><Loader2 className="h-5 w-5 animate-spin text-blue-600" /> Preparing the e-Invoice portal…</div>;
+  if (connecting && !connected) return <div className="flex items-center justify-center gap-3 rounded-xl border border-[var(--sand)] bg-white py-12 text-sm text-[var(--ink-3)]"><Loader2 className="h-5 w-5 animate-spin text-[var(--navy)]" /> Preparing the e-Invoice portal…</div>;
   if (!connected) return (
     <div className="rounded-xl border border-red-200 bg-red-50 p-5">
       <div className="flex items-center gap-2 text-sm font-semibold text-red-800"><AlertTriangle className="h-4 w-4" /> e-Invoice portal unavailable</div>
       <p className="mt-1 text-xs text-red-700">{connError || 'Could not connect. Check your API credentials in Settings.'}</p>
       <div className="mt-3 flex gap-2">
-        <button type="button" onClick={doConnect} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"><RefreshCw className="h-3.5 w-3.5" /> Retry</button>
-        <Link to={settingsPath} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><Settings className="h-3.5 w-3.5" /> Open Settings</Link>
+        <button type="button" onClick={doConnect} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--navy-2)]"><RefreshCw className="h-3.5 w-3.5" /> Retry</button>
+        <Link to={settingsPath} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"><Settings className="h-3.5 w-3.5" /> Open Settings</Link>
       </div>
     </div>
   );
@@ -227,7 +227,7 @@ export function EInvoiceGenerator({ onGenerated }: { onGenerated?: () => void })
         <Field label="GSTIN">
           <div className="flex gap-1.5">
             <In value={buyerGstin} onChange={(v) => setBuyerGstin(v.toUpperCase())} placeholder="29AWGPV7107B1Z1" />
-            <button type="button" onClick={lookupBuyer} disabled={lookingUp} title="Look up buyer" className="shrink-0 rounded-lg border border-gray-200 px-2 text-gray-500 hover:bg-gray-50 disabled:opacity-50">{lookingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}</button>
+            <button type="button" onClick={lookupBuyer} disabled={lookingUp} title="Look up buyer" className="shrink-0 rounded-lg border border-[var(--sand)] px-2 text-[var(--ink-3)] hover:bg-[var(--cream-2)] disabled:opacity-50">{lookingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}</button>
           </div>
         </Field>
         <Field label="Legal name"><In value={buyerName} onChange={setBuyerName} /></Field>
@@ -238,14 +238,14 @@ export function EInvoiceGenerator({ onGenerated }: { onGenerated?: () => void })
       </Section>
 
       {/* Items */}
-      <div className="rounded-xl border border-gray-200 bg-white p-4">
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Items {interState ? '· Inter-state (IGST)' : '· Intra-state (CGST+SGST)'}</p>
-          <button type="button" onClick={() => setItems((xs) => [...xs, blankItem()])} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"><Plus className="h-3.5 w-3.5" /> Add item</button>
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-3)]">Items {interState ? '· Inter-state (IGST)' : '· Intra-state (CGST+SGST)'}</p>
+          <button type="button" onClick={() => setItems((xs) => [...xs, blankItem()])} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--navy)] hover:text-[var(--navy-2)]"><Plus className="h-3.5 w-3.5" /> Add item</button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-sm">
-            <thead><tr className="text-[10px] uppercase tracking-wider text-gray-400">
+            <thead><tr className="text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
               <th className="px-1 py-1 text-left font-semibold">Description</th><th className="px-1 py-1 text-left font-semibold">HSN/SAC</th>
               <th className="px-1 py-1 text-center font-semibold">Svc</th><th className="px-1 py-1 text-right font-semibold">Qty</th>
               <th className="px-1 py-1 text-left font-semibold">Unit</th><th className="px-1 py-1 text-right font-semibold">Unit ₹</th>
@@ -261,8 +261,8 @@ export function EInvoiceGenerator({ onGenerated }: { onGenerated?: () => void })
                   <td className="px-1 py-1 w-20"><Sel value={it.unit} onChange={(v) => setItem(i, { unit: v })} options={UQC.map((u) => ({ v: u, l: u }))} /></td>
                   <td className="px-1 py-1 w-24"><In value={it.unitPrice} onChange={(v) => setItem(i, { unitPrice: v })} right /></td>
                   <td className="px-1 py-1 w-16"><In value={it.rate} onChange={(v) => setItem(i, { rate: v })} right /></td>
-                  <td className="px-1 py-1 w-24 text-right font-mono text-xs text-gray-600">{formatIndianCurrency(r2(num(it.qty) * num(it.unitPrice)))}</td>
-                  <td className="px-1 py-1 w-8 text-center"><button type="button" onClick={() => setItems((xs) => (xs.length > 1 ? xs.filter((_, j) => j !== i) : xs))} className="text-gray-300 hover:text-red-500"><Trash2 className="h-4 w-4" /></button></td>
+                  <td className="px-1 py-1 w-24 text-right font-mono text-xs text-[var(--ink-2)]">{formatIndianCurrency(r2(num(it.qty) * num(it.unitPrice)))}</td>
+                  <td className="px-1 py-1 w-8 text-center"><button type="button" onClick={() => setItems((xs) => (xs.length > 1 ? xs.filter((_, j) => j !== i) : xs))} className="text-[var(--sand-2)] hover:text-red-500"><Trash2 className="h-4 w-4" /></button></td>
                 </tr>
               ))}
             </tbody>
@@ -270,23 +270,23 @@ export function EInvoiceGenerator({ onGenerated }: { onGenerated?: () => void })
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {[{ l: 'Assessable', v: totals.ass }, { l: 'IGST', v: totals.igst }, { l: 'CGST', v: totals.cgst }, { l: 'SGST', v: totals.sgst }, { l: 'Invoice total', v: totals.tot }].map((c) => (
-            <div key={c.l} className="rounded-lg bg-gray-50 px-2.5 py-1.5"><p className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">{c.l}</p><p className="font-mono text-xs font-bold text-gray-800">{formatIndianCurrency(c.v)}</p></div>
+            <div key={c.l} className="rounded-lg bg-[var(--cream-2)] px-2.5 py-1.5"><p className="text-[9px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{c.l}</p><p className="font-mono text-xs font-bold text-[var(--ink)]">{formatIndianCurrency(c.v)}</p></div>
           ))}
         </div>
       </div>
 
       <div className="flex items-center gap-3">
         <button type="button" onClick={generate} disabled={generating} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">{generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileCheck2 className="h-4 w-4" />} Generate e-Invoice (IRN)</button>
-        <span className="text-xs text-gray-400">Invoice total {formatIndianCurrency(totals.tot)}</span>
+        <span className="text-xs text-[var(--ink-3)]">Invoice total {formatIndianCurrency(totals.tot)}</span>
       </div>
 
       {result && (result.ok ? (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <div className="flex items-center gap-2 text-sm font-bold text-emerald-800"><FileCheck2 className="h-5 w-5" /> e-Invoice generated</div>
           <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="sm:col-span-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">IRN</p><p className="break-all font-mono text-xs font-bold text-gray-900">{result.irn}</p></div>
-            <div><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Ack No.</p><p className="font-mono text-sm text-gray-800">{result.ackNo || '—'}</p></div>
-            <div><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Ack Date</p><p className="text-sm text-gray-800">{result.ackDt || '—'}</p></div>
+            <div className="sm:col-span-3"><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">IRN</p><p className="break-all font-mono text-xs font-bold text-[var(--ink)]">{result.irn}</p></div>
+            <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Ack No.</p><p className="font-mono text-sm text-[var(--ink)]">{result.ackNo || '—'}</p></div>
+            <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Ack Date</p><p className="text-sm text-[var(--ink)]">{result.ackDt || '—'}</p></div>
           </div>
           <p className="mt-2 text-xs text-emerald-700">Saved to the Register tab.</p>
         </div>

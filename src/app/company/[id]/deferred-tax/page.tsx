@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -53,7 +52,7 @@ export default function DeferredTaxPage() {
   }, [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -102,69 +101,69 @@ export default function DeferredTaxPage() {
 
   return (
     <div>
-      <PageHeader title="Deferred Tax Computation (AS-22)" description="Timing differences between book profit and taxable profit">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Deferred Tax (AS-22)" companyName={company.name} entityType={entityLabel} dateRange={`For the year ended ${toDate}`} columns={columns} data={exportData} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Deferred Tax (AS-22)" companyName={company.name} entityType={entityLabel} dateRange={`For the year ended ${toDate}`} columns={columns} data={exportData} locked />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : (
         <div className="space-y-4">
           {/* Tax Rate */}
-          <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
+          <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-gray-700">Enacted Tax Rate (%):</span>
+              <span className="text-sm font-medium text-[var(--ink-2)]">Enacted Tax Rate (%):</span>
               <input
                 type="number"
                 value={taxRate}
                 onChange={e => setTaxRate(e.target.value)}
                 step="0.001"
-                className="w-28 px-2 py-1 text-sm text-right font-mono border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-28 px-2 py-1 text-sm text-right font-mono border border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
               />
-              <span className="text-xs text-gray-400">e.g., 25.168% = 22% + surcharge + cess</span>
+              <span className="text-xs text-[var(--ink-3)]">e.g., 25.168% = 22% + surcharge + cess</span>
             </div>
           </div>
 
           {/* Book depreciation auto-detected */}
           {bookDepreciation > 0 && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
-              <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Book Depreciation (auto-computed, WDV method)</p>
-              <p className="text-lg font-bold font-mono text-blue-700">{formatIndianCurrency(bookDepreciation)}</p>
-              <p className="text-xs text-gray-400 mt-1">Use this as the &quot;Book Amount&quot; for the Depreciation row below</p>
+            <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+              <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Book Depreciation (auto-computed, WDV method)</p>
+              <p className="text-lg font-bold font-mono text-[var(--navy-2)]">{formatIndianCurrency(bookDepreciation)}</p>
+              <p className="text-xs text-[var(--ink-3)] mt-1">Use this as the &quot;Book Amount&quot; for the Depreciation row below</p>
             </div>
           )}
 
           {/* Timing Differences Table */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Deferred Tax Computation (AS-22)</h3>
-            <p className="text-xs text-gray-400 mt-0.5">For the year ended {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Deferred Tax Computation (AS-22)</h3>
+            <p className="text-xs text-white/60 mt-0.5">For the year ended {toDate}</p>
           </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-200">
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Timing Difference</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Book Amount (₹)</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Tax Amount (₹)</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Difference (₹)</th>
-                    <th className="px-3 py-2.5 text-center text-[11px] font-semibold text-gray-500 uppercase tracking-wider">DTA / DTL</th>
+                  <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Timing Difference</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Book Amount (₹)</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Tax Amount (₹)</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Difference (₹)</th>
+                    <th className="px-3 py-2.5 text-center text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">DTA / DTL</th>
                   </tr>
                 </thead>
                 <tbody>
                   {computedDiffs.map((d, i) => (
-                    <tr key={i} className="border-b border-gray-100">
+                    <tr key={i} className="border-b border-[var(--cream)]">
                       <td className="px-3 py-2">
                         <input
                           type="text"
                           value={d.description}
                           onChange={e => updateDifference(i, 'description', e.target.value)}
-                          className="w-full px-1 py-0.5 text-sm border-0 border-b border-transparent hover:border-gray-300 focus:border-blue-500 focus:outline-none bg-transparent"
+                          className="w-full px-1 py-0.5 text-sm border-0 border-b border-transparent hover:border-[var(--sand-2)] focus:border-[var(--navy)] focus:outline-none bg-transparent"
                         />
                       </td>
                       <td className="px-3 py-2">
@@ -172,7 +171,7 @@ export default function DeferredTaxPage() {
                           type="number"
                           value={differences[i].bookAmount}
                           onChange={e => updateDifference(i, 'bookAmount', e.target.value)}
-                          className="w-full px-1 py-0.5 text-sm text-right font-mono border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-full px-1 py-0.5 text-sm text-right font-mono border border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                           placeholder="0"
                         />
                       </td>
@@ -181,7 +180,7 @@ export default function DeferredTaxPage() {
                           type="number"
                           value={differences[i].taxAmount}
                           onChange={e => updateDifference(i, 'taxAmount', e.target.value)}
-                          className="w-full px-1 py-0.5 text-sm text-right font-mono border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-full px-1 py-0.5 text-sm text-right font-mono border border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                           placeholder="0"
                         />
                       </td>
@@ -197,7 +196,7 @@ export default function DeferredTaxPage() {
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-gray-50 border-t-2 border-gray-200">
+                  <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand)]">
                     <td className="px-3 py-2 font-bold" colSpan={3}>Net Timing Difference</td>
                     <td className="px-3 py-2 text-right font-mono font-bold">{formatIndianCurrency(Math.abs(netTimingDifference))}</td>
                     <td className="px-3 py-2 text-center font-bold">{isNetDTL ? 'Net DTL' : 'Net DTA'}</td>
@@ -206,10 +205,10 @@ export default function DeferredTaxPage() {
               </table>
             </div>
 
-            <div className="px-3 py-2 border-t border-gray-200">
+            <div className="px-3 py-2 border-t border-[var(--sand)]">
               <button
                 onClick={() => setDifferences([...differences, { description: '', bookAmount: '', taxAmount: '', difference: 0, type: 'DTA' }])}
-                className="text-xs text-blue-600 hover:underline"
+                className="text-xs text-[var(--navy)] hover:underline"
               >
                 + Add timing difference
               </button>
@@ -217,45 +216,45 @@ export default function DeferredTaxPage() {
           </div>
 
           {/* DTA/DTL Computation */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-              <h4 className="text-sm font-bold text-gray-800">DTA / DTL Computation</h4>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+              <h4 className="text-sm font-bold text-white">DTA / DTL Computation</h4>
             </div>
             <div className="p-4 space-y-3">
               <div className="flex justify-between items-center py-1">
-                <span className="text-sm text-gray-700">Net Timing Difference</span>
+                <span className="text-sm text-[var(--ink-2)]">Net Timing Difference</span>
                 <span className="text-sm font-mono">{formatIndianCurrency(Math.abs(netTimingDifference))} ({isNetDTL ? 'DTL' : 'DTA'})</span>
               </div>
               <div className="flex justify-between items-center py-1">
-                <span className="text-sm text-gray-700">Tax Rate Applied</span>
+                <span className="text-sm text-[var(--ink-2)]">Tax Rate Applied</span>
                 <span className="text-sm font-mono">{rate}%</span>
               </div>
-              <div className="flex justify-between items-center py-1 border-t border-gray-200 font-bold">
+              <div className="flex justify-between items-center py-1 border-t border-[var(--sand)] font-bold">
                 <span className="text-sm">{isNetDTL ? 'Closing Deferred Tax Liability' : 'Closing Deferred Tax Asset'}</span>
                 <span className="text-sm font-mono">{formatIndianCurrency(isNetDTL ? closingDTLAmount : closingDTAAmount)}</span>
               </div>
 
               {/* Opening balances */}
-              <div className="mt-4 pt-3 border-t border-gray-200">
-                <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Opening Balances (from previous year)</p>
+              <div className="mt-4 pt-3 border-t border-[var(--sand)]">
+                <p className="text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1.5">Opening Balances (from previous year)</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Opening DTA</label>
+                    <label className="block text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Opening DTA</label>
                     <input
                       type="number"
                       value={openingDTA}
                       onChange={e => setOpeningDTA(e.target.value)}
-                      className="w-full px-2 py-1 text-sm text-right font-mono border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="w-full px-2 py-1 text-sm text-right font-mono border border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                       placeholder="0"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">Opening DTL</label>
+                    <label className="block text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider mb-1">Opening DTL</label>
                     <input
                       type="number"
                       value={openingDTL}
                       onChange={e => setOpeningDTL(e.target.value)}
-                      className="w-full px-2 py-1 text-sm text-right font-mono border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="w-full px-2 py-1 text-sm text-right font-mono border border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                       placeholder="0"
                     />
                   </div>
@@ -277,15 +276,15 @@ export default function DeferredTaxPage() {
           </div>
 
           {/* Journal Entry Suggestion */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-              <h4 className="text-sm font-bold text-gray-800">Suggested Journal Entry</h4>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+              <h4 className="text-sm font-bold text-white">Suggested Journal Entry</h4>
             </div>
             <div className="p-4">
               {deferredTaxExpense > 0 ? (
                 <div className="text-sm space-y-1">
-                  <p className="font-medium text-gray-800">If DTL increased (Tax Expense):</p>
-                  <div className="bg-gray-50 rounded p-3 font-mono text-xs">
+                  <p className="font-medium text-[var(--ink)]">If DTL increased (Tax Expense):</p>
+                  <div className="bg-[var(--cream-2)] rounded p-3 font-mono text-xs">
                     <div className="flex justify-between">
                       <span>P&L (Tax Expense) Dr</span>
                       <span>{formatIndianCurrency(Math.abs(deferredTaxExpense))}</span>
@@ -298,8 +297,8 @@ export default function DeferredTaxPage() {
                 </div>
               ) : deferredTaxExpense < 0 ? (
                 <div className="text-sm space-y-1">
-                  <p className="font-medium text-gray-800">If DTA increased (Tax Income):</p>
-                  <div className="bg-gray-50 rounded p-3 font-mono text-xs">
+                  <p className="font-medium text-[var(--ink)]">If DTA increased (Tax Income):</p>
+                  <div className="bg-[var(--cream-2)] rounded p-3 font-mono text-xs">
                     <div className="flex justify-between">
                       <span>Deferred Tax Asset Dr</span>
                       <span>{formatIndianCurrency(Math.abs(deferredTaxExpense))}</span>
@@ -311,15 +310,15 @@ export default function DeferredTaxPage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-gray-400">No deferred tax movement — no journal entry needed.</p>
+                <p className="text-sm text-[var(--ink-3)]">No deferred tax movement — no journal entry needed.</p>
               )}
             </div>
           </div>
 
           {/* AS-22 Notes */}
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-sm text-blue-700">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3 text-sm text-[var(--navy-2)]">
             <p className="font-medium">AS-22 Notes:</p>
-            <ul className="mt-1 text-xs space-y-0.5 list-disc list-inside text-blue-600">
+            <ul className="mt-1 text-xs space-y-0.5 list-disc list-inside text-[var(--navy)]">
               <li>Timing differences: differences between book profit and taxable profit that will reverse in future</li>
               <li>Permanent differences (penalty, donation disallowance): do NOT create deferred tax</li>
               <li>DTA recognized only when there is reasonable/virtual certainty of sufficient future taxable income</li>

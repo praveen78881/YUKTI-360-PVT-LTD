@@ -3,7 +3,6 @@
 import { useState, useMemo, useRef } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { exportElementAsImagePDF } from '@/components/export/exportUtils';
@@ -86,7 +85,7 @@ export default function BalanceSheetNotesPage() {
   const contingentItems = companyId ? getContingentItems(companyId) : [];
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -127,35 +126,32 @@ export default function BalanceSheetNotesPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Balance Sheet Notes"
-        description="Schedule III notes — auto-linked to VAARTA sub-groups and journal-only balances"
-      >
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(f, t) => { setFromDate(f); setToDate(t); }}
           />
-          <ExportButtons
-            title="Balance Sheet Notes"
-            companyName={company.name}
-            entityType={entityLabel}
-            dateRange={`As at ${toDate}`}
-            columns={exportColumns}
-            data={exportData}
-          />
         </div>
-      </PageHeader>
+        <ExportButtons
+          title="Balance Sheet Notes"
+          companyName={company.name}
+          entityType={entityLabel}
+          dateRange={`As at ${toDate}`}
+          columns={exportColumns}
+          data={exportData}
+        />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-4">
           {groupedNotes.length === 0 && (
-            <p className="text-sm text-gray-500 bg-white border border-dashed border-gray-300 rounded-xl px-4 py-3">
+            <p className="text-sm text-[var(--ink-3)] bg-white border border-dashed border-[var(--sand-2)] rounded-xl px-4 py-3">
               No balances found for Schedule III note groups. Create journal entries first.
             </p>
           )}
@@ -164,21 +160,21 @@ export default function BalanceSheetNotesPage() {
             <div
               key={note.noteNo}
               ref={(el) => { noteCardRefs.current[note.noteNo] = el; }}
-              className="bg-white border border-gray-200 rounded-xl overflow-hidden"
+              className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden"
             >
-              <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-[var(--sand)] flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-gray-800">
+                  <h3 className="text-sm font-bold text-[var(--ink)]">
                     Note {note.noteNo} — {note.title}
                   </h3>
-                  <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+                  <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">
                     Groups: {note.groups.join(', ')}
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="text-right">
-                    <p className="text-[11px] uppercase tracking-wide text-gray-400">Total</p>
-                    <p className="text-sm font-mono font-semibold text-blue-700">
+                    <p className="text-[11px] uppercase tracking-wide text-[var(--ink-3)]">Total</p>
+                    <p className="text-sm font-mono font-semibold text-[var(--navy-2)]">
                       {formatIndianCurrency(total)}
                     </p>
                   </div>
@@ -221,19 +217,19 @@ export default function BalanceSheetNotesPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-12">S. No.</th>
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-40">Group</th>
-                      <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-32">Amount (₹)</th>
+                    <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-12">S. No.</th>
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">Group</th>
+                      <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-32">Amount (₹)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {lines.map((line, idx) => (
-                      <tr key={line.account_name} className="border-b border-gray-100">
-                        <td className="px-3 py-1.5 text-xs font-mono text-gray-500">{idx + 1}</td>
-                        <td className="px-3 py-2 text-gray-800">{line.account_name}</td>
-                        <td className="px-3 py-1.5 text-xs text-gray-500">{line.account_group}</td>
+                      <tr key={line.account_name} className="border-b border-[var(--cream)]">
+                        <td className="px-3 py-1.5 text-xs font-mono text-[var(--ink-3)]">{idx + 1}</td>
+                        <td className="px-3 py-2 text-[var(--ink)]">{line.account_name}</td>
+                        <td className="px-3 py-1.5 text-xs text-[var(--ink-3)]">{line.account_group}</td>
                         <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-sm">
                           {formatIndianCurrency(noteLineAmount(line))}
                         </td>
@@ -241,18 +237,18 @@ export default function BalanceSheetNotesPage() {
                     ))}
                     {lines.length === 0 && (
                       <tr>
-                        <td colSpan={4} className="px-3 py-2 text-xs text-gray-400 text-center">
+                        <td colSpan={4} className="px-3 py-2 text-xs text-[var(--ink-3)] text-center">
                           No balances in these groups for the selected period.
                         </td>
                       </tr>
                     )}
                   </tbody>
                   <tfoot>
-                    <tr className="bg-gray-50 border-t border-gray-200">
-                      <td className="px-3 py-2 text-xs font-semibold text-gray-600" colSpan={3}>
+                    <tr className="bg-[var(--cream-2)] border-t border-[var(--sand)]">
+                      <td className="px-3 py-2 text-xs font-semibold text-[var(--ink-2)]" colSpan={3}>
                         Note {note.noteNo} Total
                       </td>
-                      <td className="px-3 py-2 text-right font-mono font-semibold text-blue-700">
+                      <td className="px-3 py-2 text-right font-mono font-semibold text-[var(--navy-2)]">
                         {formatIndianCurrency(total)}
                       </td>
                     </tr>
@@ -261,22 +257,22 @@ export default function BalanceSheetNotesPage() {
               </div>
 
               {note.noteNo === '6' && creditorAgeing.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-200">
-                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Ageing (Schedule III) — Trade Payables</p>
+                <div className="px-4 py-3 border-t border-[var(--sand)]">
+                  <p className="text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1.5">Ageing (Schedule III) — Trade Payables</p>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-200">
-                        <th className="px-2 py-2 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Party</th>
+                      <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Party</th>
                         {SCHEDULE_III_AGEING_LABELS.map(({ label }) => (
-                          <th key={label} className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{label}</th>
+                          <th key={label} className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">{label}</th>
                         ))}
-                        <th className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+                        <th className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       {creditorAgeing.map((row) => (
-                        <tr key={row.accountName} className="border-b border-gray-100">
-                          <td className="px-2 py-1.5 text-gray-800">{row.accountName}</td>
+                        <tr key={row.accountName} className="border-b border-[var(--cream)]">
+                          <td className="px-2 py-1.5 text-[var(--ink)]">{row.accountName}</td>
                           {SCHEDULE_III_AGEING_LABELS.map(({ key }) => (
                             <td key={key} className="px-2 py-1.5 text-right font-mono">
                               {row.scheduleIIIAgeing ? formatIndianCurrency((row.scheduleIIIAgeing as unknown as Record<string, number>)[key]) : '—'}
@@ -293,22 +289,22 @@ export default function BalanceSheetNotesPage() {
               )}
 
               {note.noteNo === '14' && debtorAgeing.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-200">
-                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Ageing (Schedule III) — Trade Receivables</p>
+                <div className="px-4 py-3 border-t border-[var(--sand)]">
+                  <p className="text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1.5">Ageing (Schedule III) — Trade Receivables</p>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-200">
-                        <th className="px-2 py-2 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Party</th>
+                      <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Party</th>
                         {SCHEDULE_III_AGEING_LABELS.map(({ label }) => (
-                          <th key={label} className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{label}</th>
+                          <th key={label} className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">{label}</th>
                         ))}
-                        <th className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+                        <th className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       {debtorAgeing.map((row) => (
-                        <tr key={row.accountName} className="border-b border-gray-100">
-                          <td className="px-2 py-1.5 text-gray-800">{row.accountName}</td>
+                        <tr key={row.accountName} className="border-b border-[var(--cream)]">
+                          <td className="px-2 py-1.5 text-[var(--ink)]">{row.accountName}</td>
                           {SCHEDULE_III_AGEING_LABELS.map(({ key }) => (
                             <td key={key} className="px-2 py-1.5 text-right font-mono">
                               {row.scheduleIIIAgeing ? formatIndianCurrency((row.scheduleIIIAgeing as unknown as Record<string, number>)[key]) : '—'}
@@ -325,22 +321,22 @@ export default function BalanceSheetNotesPage() {
               )}
 
               {note.noteNo === '9a' && cwipAgeing.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-200">
-                  <p className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-1.5">Ageing (Schedule III) — CWIP by period of incurrence</p>
+                <div className="px-4 py-3 border-t border-[var(--sand)]">
+                  <p className="text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1.5">Ageing (Schedule III) — CWIP by period of incurrence</p>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-200">
-                        <th className="px-2 py-2 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
+                      <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                        <th className="px-2 py-2 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
                         {SCHEDULE_III_AGEING_LABELS.map(({ label }) => (
-                          <th key={label} className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{label}</th>
+                          <th key={label} className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">{label}</th>
                         ))}
-                        <th className="px-2 py-2 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+                        <th className="px-2 py-2 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       {cwipAgeing.map((row) => (
-                        <tr key={row.accountName} className="border-b border-gray-100">
-                          <td className="px-2 py-1.5 text-gray-800">{row.accountName}</td>
+                        <tr key={row.accountName} className="border-b border-[var(--cream)]">
+                          <td className="px-2 py-1.5 text-[var(--ink)]">{row.accountName}</td>
                           {SCHEDULE_III_AGEING_LABELS.map(({ key }) => (
                             <td key={key} className="px-2 py-1.5 text-right font-mono">
                               {row.scheduleIIIAgeing ? formatIndianCurrency((row.scheduleIIIAgeing as unknown as Record<string, number>)[key]) : '—'}
@@ -359,31 +355,31 @@ export default function BalanceSheetNotesPage() {
           ))}
 
           {contingentItems.length > 0 && (
-            <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-              <div className="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
+            <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--sand)] flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-gray-800">Note 17 — Contingent Liabilities & Contingent Assets (AS 29)</h3>
-                  <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
-                    Disclosure schedule — data from <Link to={`/company/${companyId}/contingent-liabilities`} className="text-blue-600 hover:underline">Contingent Liabilities</Link> page
+                  <h3 className="text-sm font-bold text-[var(--ink)]">Note 17 — Contingent Liabilities & Contingent Assets (AS 29)</h3>
+                  <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">
+                    Disclosure schedule — data from <Link to={`/company/${companyId}/contingent-liabilities`} className="text-[var(--navy)] hover:underline">Contingent Liabilities</Link> page
                   </p>
                 </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Type</th>
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Description</th>
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-40">Category</th>
-                      <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-32">Amount (₹)</th>
+                    <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Type</th>
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Description</th>
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">Category</th>
+                      <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-32">Amount (₹)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {contingentItems.map((item) => (
-                      <tr key={item.id} className="border-b border-gray-100">
+                      <tr key={item.id} className="border-b border-[var(--cream)]">
                         <td className="px-3 py-2 capitalize">{item.type}</td>
                         <td className="px-3 py-2">{item.description}</td>
-                        <td className="px-3 py-2 text-gray-600">{item.category ?? '—'}</td>
+                        <td className="px-3 py-2 text-[var(--ink-2)]">{item.category ?? '—'}</td>
                         <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(item.amount)}</td>
                       </tr>
                     ))}

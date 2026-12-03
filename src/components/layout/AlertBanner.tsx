@@ -11,7 +11,7 @@ interface AlertBannerProps {
 }
 
 const STYLES = {
-  info:    { wrap: 'bg-blue-50 border-blue-200',   text: 'text-blue-700',  title: 'text-blue-800',  Icon: Info },
+  info:    { wrap: 'bg-[var(--cream)] border-[var(--sand)]',   text: 'text-[var(--navy-2)]',  title: 'text-[var(--navy-2)]',  Icon: Info },
   warning: { wrap: 'bg-amber-50 border-amber-200', text: 'text-amber-700', title: 'text-amber-800', Icon: AlertTriangle },
   error:   { wrap: 'bg-red-50 border-red-200',     text: 'text-red-700',   title: 'text-red-800',   Icon: XCircle },
   success: { wrap: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-700', title: 'text-emerald-800', Icon: CheckCircle },

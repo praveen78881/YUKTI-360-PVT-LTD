@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { CalendarCheck, Download, Loader2, KeyRound } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { sandboxClient } from '@/lib/gst/sandbox/client';
 import { getSessionToken } from '@/lib/gst/sandbox/store';
@@ -28,7 +27,7 @@ function Gstr9PageUnlocked() {
   const gstr2bPath = companyId ? `/company/${companyId}/gst/gstr2b` : '#';
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const load = async () => {
@@ -60,52 +59,50 @@ function Gstr9PageUnlocked() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="GST Annuals — GSTR-9" description="Load and review the annual return figures from the GST portal">
-        <div className="flex items-center gap-2">
-          <select value={fy} onChange={(e) => setFy(e.target.value)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-            {fys.map((f) => <option key={f.label} value={f.label}>FY {f.label}</option>)}
-          </select>
-          <button type="button" onClick={load} disabled={loading} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck className="h-4 w-4" />} Load GSTR-9
-          </button>
-        </div>
-      </PageHeader>
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <select value={fy} onChange={(e) => setFy(e.target.value)} className="rounded-lg border border-[var(--sand)] px-3 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+          {fys.map((f) => <option key={f.label} value={f.label}>FY {f.label}</option>)}
+        </select>
+        <button type="button" onClick={load} disabled={loading} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck className="h-4 w-4" />} Load GSTR-9
+        </button>
+      </div>
 
       {!gstin ? (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
           Add your GSTIN in <Link to={settingsPath} className="font-semibold underline">Settings</Link> to load annual returns.
         </div>
       ) : !hasSession && !data ? (
-        <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600"><KeyRound className="h-5 w-5" /></div>
-          <h3 className="text-sm font-bold text-gray-900">Connect the GST portal</h3>
-          <p className="mx-auto mt-1 max-w-md text-xs text-gray-500">GSTR-9 is read from the taxpayer portal, which needs a one-time OTP session. Start one by downloading a <Link to={gstr2bPath} className="font-semibold text-blue-600 hover:underline">GSTR-2A/2B</Link> for this GSTIN, then come back and load GSTR-9.</p>
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--navy)]"><KeyRound className="h-5 w-5" /></div>
+          <h3 className="text-sm font-bold text-[var(--ink)]">Connect the GST portal</h3>
+          <p className="mx-auto mt-1 max-w-md text-xs text-[var(--ink-3)]">GSTR-9 is read from the taxpayer portal, which needs a one-time OTP session. Start one by downloading a <Link to={gstr2bPath} className="font-semibold text-[var(--navy)] hover:underline">GSTR-2A/2B</Link> for this GSTIN, then come back and load GSTR-9.</p>
         </div>
       ) : null}
 
       {data && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3">
-            <div className="text-sm text-gray-600">
-              <span className="font-semibold text-gray-800">GSTR-9</span> · FY {fy} · <span className="font-mono">{gstin}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
+            <div className="text-sm text-[var(--ink-2)]">
+              <span className="font-semibold text-[var(--ink)]">GSTR-9</span> · FY {fy} · <span className="font-mono">{gstin}</span>
             </div>
-            <button type="button" onClick={download} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><Download className="h-3.5 w-3.5" /> Download JSON</button>
+            <button type="button" onClick={download} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"><Download className="h-3.5 w-3.5" /> Download JSON</button>
           </div>
 
           {numericFields.length > 0 && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {numericFields.slice(0, 8).map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-gray-200 bg-white p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">{k}</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-gray-900">{formatIndianCurrency(v)}</p>
+                <div key={k} className="rounded-xl border border-[var(--sand)] bg-white p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{k}</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-[var(--ink)]">{formatIndianCurrency(v)}</p>
                 </div>
               ))}
             </div>
           )}
 
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-            <div className="border-b border-gray-100 bg-gray-50/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Full GSTR-9 data</div>
-            <pre className="max-h-[520px] overflow-auto p-4 text-[11px] leading-relaxed text-gray-700">{JSON.stringify(data, null, 2)}</pre>
+          <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
+            <div className="border-b border-[var(--cream)] bg-[var(--cream-2)]/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Full GSTR-9 data</div>
+            <pre className="max-h-[520px] overflow-auto p-4 text-[11px] leading-relaxed text-[var(--ink-2)]">{JSON.stringify(data, null, 2)}</pre>
           </div>
         </div>
       )}

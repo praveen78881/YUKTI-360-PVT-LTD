@@ -6,7 +6,6 @@ import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { RegisterFormat } from '@/components/formats/RegisterFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
@@ -58,19 +57,19 @@ function EditGroupDialog({ accountName, currentGroup, companyId, onClose }: {
   return (
     <div className="fixed inset-0 bg-black/40 z-[70] flex items-center justify-center p-4">
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-lg">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--cream)]">
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Edit Account Group</p>
-            <p className="text-sm font-bold text-gray-900 mt-0.5 truncate max-w-sm">{accountName}</p>
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">Edit Account Group</p>
+            <p className="text-sm font-bold text-[var(--ink)] mt-0.5 truncate max-w-sm">{accountName}</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
+          <button onClick={onClose} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)]"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
         </div>
         <div className="p-5">
           {/* PG tabs */}
           <div className="flex gap-1.5 flex-wrap mb-3">
             {PG_ORDER.map(pg => (
               <button key={pg} type="button" onClick={() => { setActivePG(pg); setSelectedGroupId(''); }}
-                className={`h-7 px-3 rounded-full text-[11px] font-semibold transition-colors ${activePG === pg ? 'bg-blue-100 text-blue-700 ring-1 ring-blue-400' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}>
+                className={`h-7 px-3 rounded-full text-[11px] font-semibold transition-colors ${activePG === pg ? 'bg-[var(--cream)] text-[var(--navy-2)] ring-1 ring-[var(--navy)]' : 'bg-[var(--cream)] text-[var(--ink-3)] hover:bg-[var(--sand)]'}`}>
                 {pg}
               </button>
             ))}
@@ -79,17 +78,17 @@ function EditGroupDialog({ accountName, currentGroup, companyId, onClose }: {
           <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
             {LEDGER_GROUPS.filter(g => g.primaryGroup === activePG).map(group => (
               <button key={group.id} type="button" onClick={() => setSelectedGroupId(group.id)}
-                className={`text-left p-3 rounded-xl border transition-colors ${selectedGroupId === group.id ? 'border-blue-400 bg-blue-50' : 'border-gray-100 bg-gray-50/50 hover:border-blue-200 hover:bg-blue-50/30'}`}>
-                <p className="text-[11px] font-bold text-gray-800 mb-0.5">{group.label}</p>
-                <p className="text-[10px] text-gray-400 leading-tight">{group.description}</p>
+                className={`text-left p-3 rounded-xl border transition-colors ${selectedGroupId === group.id ? 'border-[var(--navy)] bg-[var(--cream)]' : 'border-[var(--cream)] bg-[var(--cream-2)] hover:border-[var(--sand)] hover:bg-[var(--cream)]/30'}`}>
+                <p className="text-[11px] font-bold text-[var(--ink)] mb-0.5">{group.label}</p>
+                <p className="text-[10px] text-[var(--ink-3)] leading-tight">{group.description}</p>
               </button>
             ))}
           </div>
         </div>
-        <div className="flex gap-2 px-5 py-3 border-t border-gray-100 bg-gray-50/50">
-          <button onClick={onClose} className="flex-1 h-8 text-xs text-gray-600 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors">Cancel</button>
+        <div className="flex gap-2 px-5 py-3 border-t border-[var(--cream)] bg-[var(--cream-2)]">
+          <button onClick={onClose} className="flex-1 h-8 text-xs text-[var(--ink-2)] border border-[var(--sand)] rounded-lg bg-white hover:bg-[var(--cream-2)] transition-colors">Cancel</button>
           <button onClick={handleSave} disabled={!selectedGroupId}
-            className="flex-1 h-8 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors">
+            className="flex-1 h-8 text-xs font-bold bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 disabled:opacity-40 transition-colors">
             Save Group
           </button>
         </div>
@@ -126,19 +125,19 @@ function MoveTxDialog({ entryId, fromAccount, companyId, onClose }: {
   return (
     <div className="fixed inset-0 bg-black/40 z-[70] flex items-center justify-center p-4">
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-sm">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--cream)]">
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Move Transaction</p>
-            <p className="text-xs text-gray-600 mt-0.5">From: <span className="font-semibold text-gray-900">{fromAccount}</span></p>
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">Move Transaction</p>
+            <p className="text-xs text-[var(--ink-2)] mt-0.5">From: <span className="font-semibold text-[var(--ink)]">{fromAccount}</span></p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
+          <button onClick={onClose} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)]"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
         </div>
         <div className="p-5 space-y-3">
-          <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Move Line To</label>
+          <label className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">Move Line To</label>
           <select
             value={newAccount}
             onChange={e => setNewAccount(e.target.value)}
-            className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400/40"
+            className="w-full h-9 px-3 text-sm border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/40"
           >
             <option value="">Select account…</option>
             {all.filter(n => n !== fromAccount).map(n => (
@@ -147,10 +146,10 @@ function MoveTxDialog({ entryId, fromAccount, companyId, onClose }: {
           </select>
           <p className="text-[11px] text-amber-600">This will change the account on this line of the journal entry. The debit/credit side is preserved.</p>
         </div>
-        <div className="flex gap-2 px-5 py-3 border-t border-gray-100 bg-gray-50/50">
-          <button onClick={onClose} className="flex-1 h-8 text-xs text-gray-600 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors">Cancel</button>
+        <div className="flex gap-2 px-5 py-3 border-t border-[var(--cream)] bg-[var(--cream-2)]">
+          <button onClick={onClose} className="flex-1 h-8 text-xs text-[var(--ink-2)] border border-[var(--sand)] rounded-lg bg-white hover:bg-[var(--cream-2)] transition-colors">Cancel</button>
           <button onClick={handleMove} disabled={!newAccount}
-            className="flex-1 h-8 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors">
+            className="flex-1 h-8 text-xs font-bold bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 disabled:opacity-40 transition-colors">
             Move
           </button>
         </div>
@@ -193,28 +192,28 @@ function RenameAccountDialog({ accountName, companyId, onClose }: {
   return (
     <div className="fixed inset-0 bg-black/40 z-[70] flex items-center justify-center p-4">
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-sm">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--cream)]">
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Rename Account</p>
-            <p className="text-xs text-gray-600 mt-0.5">Current: <span className="font-semibold text-gray-900">{accountName}</span></p>
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">Rename Account</p>
+            <p className="text-xs text-[var(--ink-2)] mt-0.5">Current: <span className="font-semibold text-[var(--ink)]">{accountName}</span></p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
+          <button onClick={onClose} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)]"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
         </div>
         <div className="p-5">
-          <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">New Name</label>
+          <label className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">New Name</label>
           <input
             autoFocus
             value={newName}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') handleRename(); if (e.key === 'Escape') onClose(); }}
-            className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400/40"
+            className="w-full h-9 px-3 text-sm border border-[var(--sand)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/40"
           />
           <p className="text-[11px] text-amber-600 mt-2">Updates this account name in all journal entries.</p>
         </div>
-        <div className="flex gap-2 px-5 py-3 border-t border-gray-100 bg-gray-50/50">
-          <button onClick={onClose} className="flex-1 h-8 text-xs text-gray-600 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors">Cancel</button>
+        <div className="flex gap-2 px-5 py-3 border-t border-[var(--cream)] bg-[var(--cream-2)]">
+          <button onClick={onClose} className="flex-1 h-8 text-xs text-[var(--ink-2)] border border-[var(--sand)] rounded-lg bg-white hover:bg-[var(--cream-2)] transition-colors">Cancel</button>
           <button onClick={handleRename} disabled={!newName.trim() || newName.trim() === accountName}
-            className="flex-1 h-8 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors">
+            className="flex-1 h-8 text-xs font-bold bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 disabled:opacity-40 transition-colors">
             Rename
           </button>
         </div>
@@ -240,26 +239,26 @@ function BulkMoveTxDialog({ count, fromAccount, companyId, onMove, onClose }: {
   return (
     <div className="fixed inset-0 bg-black/40 z-[70] flex items-center justify-center p-4">
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-sm">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--cream)]">
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Move {count} Transactions</p>
-            <p className="text-xs text-gray-600 mt-0.5">From: <span className="font-semibold text-gray-900">{fromAccount}</span></p>
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">Move {count} Transactions</p>
+            <p className="text-xs text-[var(--ink-2)] mt-0.5">From: <span className="font-semibold text-[var(--ink)]">{fromAccount}</span></p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
+          <button onClick={onClose} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)]"><svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
         </div>
         <div className="p-5 space-y-3">
-          <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Move Lines To</label>
+          <label className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">Move Lines To</label>
           <select value={newAccount} onChange={e => setNewAccount(e.target.value)}
-            className="w-full h-9 px-3 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400/40">
+            className="w-full h-9 px-3 text-sm border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/40">
             <option value="">Select account…</option>
             {all.filter(n => n !== fromAccount).map(n => <option key={n} value={n}>{n}</option>)}
           </select>
           <p className="text-[11px] text-amber-600">Moves the <strong>{fromAccount}</strong> line in each of the {count} selected journal entries to the new account. Debit/credit side is preserved.</p>
         </div>
-        <div className="flex gap-2 px-5 py-3 border-t border-gray-100 bg-gray-50/50">
-          <button onClick={onClose} className="flex-1 h-8 text-xs text-gray-600 border border-gray-200 rounded-lg bg-white hover:bg-gray-50 transition-colors">Cancel</button>
+        <div className="flex gap-2 px-5 py-3 border-t border-[var(--cream)] bg-[var(--cream-2)]">
+          <button onClick={onClose} className="flex-1 h-8 text-xs text-[var(--ink-2)] border border-[var(--sand)] rounded-lg bg-white hover:bg-[var(--cream-2)] transition-colors">Cancel</button>
           <button onClick={() => newAccount && onMove(newAccount)} disabled={!newAccount}
-            className="flex-1 h-8 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors">
+            className="flex-1 h-8 text-xs font-bold bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 disabled:opacity-40 transition-colors">
             Move All
           </button>
         </div>
@@ -545,8 +544,8 @@ export default function LedgerPage() {
       const creditBeforeCd = (opening < 0 ? Math.abs(opening) : 0) + monthCreditTotal;
       const equalTotal = Math.max(debitBeforeCd, creditBeforeCd);
 
-      leftMonth.push({ date: '', particulars: 'Total', jf: '', amount: equalTotal, _rowClass: 'bg-gray-100 font-semibold' });
-      rightMonth.push({ date: '', particulars: 'Total', jf: '', amount: equalTotal, _rowClass: 'bg-gray-100 font-semibold' });
+      leftMonth.push({ date: '', particulars: 'Total', jf: '', amount: equalTotal, _rowClass: 'bg-[var(--cream)] font-semibold' });
+      rightMonth.push({ date: '', particulars: 'Total', jf: '', amount: equalTotal, _rowClass: 'bg-[var(--cream)] font-semibold' });
 
       // Ensure both sides remain same length after total row
       const maxAfter = Math.max(leftMonth.length, rightMonth.length);
@@ -642,7 +641,7 @@ export default function LedgerPage() {
   };
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -675,46 +674,43 @@ export default function LedgerPage() {
 
     return (
       <div>
-        <PageHeader title="Ledger" description="All ledger accounts">
-          <div className="flex flex-col gap-2 items-end">
+        {/* toolbar: hidden DateRange + 3-dot menu */}
+        <div className="flex items-center justify-end gap-2 mb-4">
+          <div className="hidden">
             <DateRangeFilter
               fromDate={fromDate}
               toDate={toDate}
               onDateChange={(f, t) => { setFromDate(f); setToDate(t); }}
               allRange={allRange}
             />
-            <div className="flex items-center gap-2">
-              <button onClick={() => setShowNewLedger(true)} className="btn-pill-outline !h-8 !text-xs">
-                <Plus className="h-3.5 w-3.5" /> New Ledger
-              </button>
-              <button onClick={() => setShowNewEntry(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                <Plus className="h-3.5 w-3.5" /> New Entry
-              </button>
-              <ExportButtons title="Ledger Accounts" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={listColumns} data={listData} />
-            </div>
           </div>
-        </PageHeader>
+          <ExportButtons title="Ledger Accounts" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={[]} data={[]}
+            locked
+            extraItems={[
+              { label: 'New Ledger', icon: <Plus className="h-3.5 w-3.5 text-[var(--ink-2)]" />, onClick: () => setShowNewLedger(true) },
+            ]}
+          />
+        </div>
         {loading ? (
-          <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+          <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
         ) : (
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-              <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-              <h3 className="text-base font-bold text-gray-900 mt-0.5">Ledger Accounts</h3>
-              <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+              <h3 className="text-base font-bold text-white uppercase tracking-wide">Ledger Accounts</h3>
+              <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
             </div>
             {balances.length === 0 ? (
-              <div className="text-center py-14"><p className="text-sm text-gray-400">No ledger accounts yet. Create one with New Ledger, or post a journal entry.</p></div>
+              <div className="text-center py-14"><p className="text-sm text-[var(--ink-3)]">No ledger accounts yet. Create one with New Ledger, or post a journal entry.</p></div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="sticky top-0">
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-14">S.No</th>
-                      <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Account Name</th>
-                      <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Debit (₹)</th>
-                      <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Credit (₹)</th>
-                      <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Balance (₹)</th>
+                    <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-14">S.No</th>
+                      <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Account Name</th>
+                      <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Debit (₹)</th>
+                      <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Credit (₹)</th>
+                      <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Balance (₹)</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -724,7 +720,7 @@ export default function LedgerPage() {
                       return (
                         <tr
                           key={b.account_name}
-                          className={`border-b border-gray-100 hover:bg-blue-50/40 cursor-pointer transition-colors ${i % 2 === 1 ? 'bg-gray-50/30' : ''}`}
+                          className={`border-b border-[var(--cream)] hover:bg-[var(--cream)]/40 cursor-pointer transition-colors ${i % 2 === 1 ? 'bg-[var(--cream-2)]/30' : ''}`}
                           onClick={() => {
                             setSelectedAccount(b.account_name);
                             setViewMode('running');
@@ -735,18 +731,18 @@ export default function LedgerPage() {
                             setAcctCtxMenu({ x: e.clientX, y: e.clientY, accountName: b.account_name });
                           }}
                         >
-                          <td className="px-3 py-2 text-xs text-gray-400">{i + 1}</td>
-                          <td className="px-3 py-2 font-medium text-blue-600 text-sm">
+                          <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{i + 1}</td>
+                          <td className="px-3 py-2 font-medium text-[var(--navy)] text-sm">
                             {b.account_name}
                             {unused && <span className="status-idle ml-2 align-middle">No entries</span>}
                           </td>
                           <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-dr">{b.total_debit > 0 ? formatIndianCurrency(b.total_debit) : ''}</td>
                           <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-cr">{b.total_credit > 0 ? formatIndianCurrency(b.total_credit) : ''}</td>
                           {unused ? (
-                            <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-gray-400">{formatIndianCurrency(0)}</td>
+                            <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-[var(--ink-3)]">{formatIndianCurrency(0)}</td>
                           ) : (
                             <td className={`px-3 py-2 text-right font-mono text-[13px] tabular-nums font-semibold ${b.balance_type === 'Dr' ? 'text-dr' : 'text-cr'}`}>
-                              {formatIndianCurrency(b.balance)} <span className="text-[10px] text-gray-400">{b.balance_type}</span>
+                              {formatIndianCurrency(b.balance)} <span className="text-[10px] text-[var(--ink-3)]">{b.balance_type}</span>
                             </td>
                           )}
                         </tr>
@@ -772,13 +768,13 @@ export default function LedgerPage() {
 
         {/* Account right-click context menu (list view) */}
         {acctCtxMenu && (
-          <div className="fixed z-[80] bg-white border border-gray-200 rounded-xl shadow-xl py-1 min-w-[180px]"
+          <div className="fixed z-[80] bg-white border border-[var(--sand)] rounded-xl shadow-xl py-1 min-w-[180px]"
             style={{ left: acctCtxMenu.x, top: acctCtxMenu.y }}
             onMouseDown={e => e.stopPropagation()}>
-            <div className="px-3 py-1.5 border-b border-gray-100 mb-1">
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider truncate max-w-[160px]">{acctCtxMenu.accountName}</p>
+            <div className="px-3 py-1.5 border-b border-[var(--cream)] mb-1">
+              <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider truncate max-w-[160px]">{acctCtxMenu.accountName}</p>
             </div>
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            <button className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
               onClick={() => {
                 const bal = balances.find(b => b.account_name === acctCtxMenu.accountName);
                 setEditGroupDialog({ accountName: acctCtxMenu.accountName, currentGroup: bal?.account_group || '' });
@@ -787,12 +783,12 @@ export default function LedgerPage() {
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" /></svg>
               Edit Account Group
             </button>
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            <button className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
               onClick={() => { setRenameDialog({ accountName: acctCtxMenu.accountName }); setAcctCtxMenu(null); }}>
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>
               Rename Account
             </button>
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            <button className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
               onClick={() => {
                 setSelectedAccount(acctCtxMenu.accountName);
                 setViewMode('running');
@@ -881,52 +877,50 @@ export default function LedgerPage() {
 
   return (
     <div>
-      <PageHeader title={`Ledger: ${selectedAccount}`} description={selectedGroup ? `(${selectedGroup}) — Account ledger detail` : 'Account ledger detail'}>
-        <div className="flex flex-col gap-2 items-end">
-          <div className="flex gap-2">
+      <div className="flex items-center gap-2 mb-4">
+        <button
+          onClick={() => {
+            setSelectedAccount(null);
+            setViewMode('list');
+            setSearchParams({});
+          }}
+          className="px-3 py-1.5 text-sm border border-[var(--sand)] rounded-xl hover:bg-[var(--cream-2)]"
+        >
+          Back to List
+        </button>
+        <button
+          onClick={() => setShowNewEntry(true)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold bg-[var(--navy)] text-white rounded-xl hover:bg-[var(--navy-2)] transition-colors"
+        >
+          <Plus className="h-3.5 w-3.5" /> New Entry
+        </button>
+        <div className="flex border border-[var(--sand)] rounded-xl overflow-hidden">
+          {(['running', 'tformat'] as ViewMode[]).map(mode => (
             <button
+              key={mode}
               onClick={() => {
-                setSelectedAccount(null);
-                setViewMode('list');
-                setSearchParams({});
+                setViewMode(mode);
+                if (selectedAccount) {
+                  setSearchParams({ account: selectedAccount, view: mode });
+                }
               }}
-              className="px-3 py-1.5 text-sm border border-gray-200 rounded-xl hover:bg-gray-50"
+              className={`px-3 py-1.5 text-sm ${
+                viewMode === mode ? 'bg-[var(--navy)] text-white' : 'bg-white text-[var(--ink-2)] hover:bg-[var(--cream-2)]'
+              }`}
             >
-              Back to List
+              {mode === 'running' ? 'Running Balance' : 'T-Format'}
             </button>
-            {/* Shortcut to the SAME journal entry flow as the Journal page — same
-                store, same voucher numbering; nothing ledger-specific is created. */}
-            <button
-              onClick={() => setShowNewEntry(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors"
-            >
-              <Plus className="h-3.5 w-3.5" /> New Entry
-            </button>
-            <div className="flex border border-gray-200 rounded-xl overflow-hidden">
-              {(['running', 'tformat'] as ViewMode[]).map(mode => (
-                <button
-                  key={mode}
-                  onClick={() => {
-                    setViewMode(mode);
-                    if (selectedAccount) {
-                      setSearchParams({ account: selectedAccount, view: mode });
-                    }
-                  }}
-                  className={`px-3 py-1.5 text-sm ${
-                    viewMode === mode ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
-                  }`}
-                >
-                  {mode === 'running' ? 'Running Balance' : 'T-Format'}
-                </button>
-              ))}
-            </div>
-          </div>
+          ))}
+        </div>
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(f, t) => { setFromDate(f); setToDate(t); }}
             allRange={allRange}
           />
+        </div>
+        <div className="ml-auto">
           <ExportButtons
             title={`Ledger - ${selectedAccount}`}
             companyName={company.name}
@@ -943,10 +937,10 @@ export default function LedgerPage() {
             }
           />
         </div>
-      </PageHeader>
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : viewMode === 'tformat' ? (
         <div ref={detailRef}>
           <TAccountFormat
@@ -983,19 +977,19 @@ export default function LedgerPage() {
       ) : (
         <div ref={detailRef}>
           {/* Custom running-balance table with right-click support */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-2 border-b border-gray-200 bg-gray-50/50">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-              <h3 className="text-sm font-bold text-gray-900 mt-px">{selectedAccount} — Ledger</h3>
-              {selectedGroup && <p className="text-[10px] font-semibold text-gray-500 mt-px">({selectedGroup})</p>}
-              <p className="text-[10px] text-gray-400 mt-px">{fromDate} to {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-2 border-b border-[var(--sand)] bg-[var(--cream-2)]">
+              <p className="text-[10px] text-[var(--ink-3)] uppercase tracking-wide">{company.name}</p>
+              <h3 className="text-sm font-bold text-[var(--ink)] mt-px">{selectedAccount} — Ledger</h3>
+              {selectedGroup && <p className="text-[10px] font-semibold text-[var(--ink-3)] mt-px">({selectedGroup})</p>}
+              <p className="text-[10px] text-[var(--ink-3)] mt-px">{fromDate} to {toDate}</p>
             </div>
             {selectedTxIds.size > 0 && (
-              <div className="flex items-center gap-2 px-3 py-2 bg-blue-50 border-b border-blue-100 flex-wrap">
-                <span className="text-[11px] font-semibold text-blue-700 mr-1">{selectedTxIds.size} of {ledgerRows.length} selected</span>
+              <div className="flex items-center gap-2 px-3 py-2 bg-[var(--cream)] border-b border-[var(--sand)] flex-wrap">
+                <span className="text-[11px] font-semibold text-[var(--navy-2)] mr-1">{selectedTxIds.size} of {ledgerRows.length} selected</span>
                 {ledgerRows.length > 0 && selectedTxIds.size < ledgerRows.length && (
                   <button onClick={() => { setSelectedTxIds(new Set(ledgerRows.map(r => r.entry_id))); }}
-                    className="px-2 py-0.5 rounded text-[11px] text-blue-600 hover:bg-blue-100 transition-colors border border-blue-200">
+                    className="px-2 py-0.5 rounded text-[11px] text-[var(--navy)] hover:bg-[var(--cream)] transition-colors border border-[var(--sand)]">
                     Select All ({ledgerRows.length})
                   </button>
                 )}
@@ -1010,7 +1004,7 @@ export default function LedgerPage() {
                   Delete All
                 </button>
                 <button onClick={() => { setSelectedTxIds(new Set()); lastSelectedIdxRef.current = null; }}
-                  className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] text-gray-500 hover:bg-gray-200 transition-colors ml-auto">
+                  className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] text-[var(--ink-3)] hover:bg-[var(--sand)] transition-colors ml-auto">
                   <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                   Cancel
                 </button>
@@ -1019,7 +1013,7 @@ export default function LedgerPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-[11px] min-w-[700px]">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-200">
+                  <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                     {selectedTxIds.size > 0 && (
                       <th className="px-2 py-2 w-8">
                         <input type="checkbox"
@@ -1034,24 +1028,24 @@ export default function LedgerPage() {
                           className="h-3.5 w-3.5" />
                       </th>
                     )}
-                    <th className="px-2 py-2 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">Date</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
-                    <th className="px-2 py-2 text-center text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap w-12">L.F.</th>
-                    <th className="px-2 py-2 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">Voucher No.</th>
-                    <th className="px-2 py-2 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">Debit (₹)</th>
-                    <th className="px-2 py-2 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">Credit (₹)</th>
-                    <th className="px-2 py-2 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap">Balance (₹)</th>
+                    <th className="px-2 py-2 text-left text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap">Date</th>
+                    <th className="px-2 py-2 text-left text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
+                    <th className="px-2 py-2 text-center text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap w-12">L.F.</th>
+                    <th className="px-2 py-2 text-left text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap">Voucher No.</th>
+                    <th className="px-2 py-2 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap">Debit (₹)</th>
+                    <th className="px-2 py-2 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap">Credit (₹)</th>
+                    <th className="px-2 py-2 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap">Balance (₹)</th>
                   </tr>
                 </thead>
                 {ledgerRows.length === 0 ? (
                   <tbody>
-                    <tr><td colSpan={selectedTxIds.size > 0 ? 8 : 7} className="px-4 py-10 text-center text-[11px] text-gray-400">No transactions found for this account.</td></tr>
+                    <tr><td colSpan={selectedTxIds.size > 0 ? 8 : 7} className="px-4 py-10 text-center text-[11px] text-[var(--ink-3)]">No transactions found for this account.</td></tr>
                   </tbody>
                 ) : (
                   ledgerRows.map((r, i) => {
                     const isSelected = selectedTxIds.has(r.entry_id);
                     const lines = runningLines(r);
-                    const tone = isSelected ? 'bg-blue-100/60' : i % 2 === 1 ? 'bg-gray-50/30' : '';
+                    const tone = isSelected ? 'bg-[var(--cream)]/60' : i % 2 === 1 ? 'bg-[var(--cream-2)]/30' : '';
                     const onRowClick = (e: ReactMouseEvent) => {
                       if (selectedTxIds.size > 0) {
                         if (e.shiftKey && lastSelectedIdxRef.current !== null) {
@@ -1086,7 +1080,7 @@ export default function LedgerPage() {
                           return (
                             <tr
                               key={k}
-                              className={`${last ? 'border-b border-gray-100' : ''} group-hover/entry:bg-blue-50/30 cursor-pointer transition-colors ${tone}`}
+                              className={`${last ? 'border-b border-[var(--cream)]' : ''} group-hover/entry:bg-[var(--cream)]/30 cursor-pointer transition-colors ${tone}`}
                               onClick={onRowClick}
                               onContextMenu={onRowContextMenu}
                             >
@@ -1102,27 +1096,27 @@ export default function LedgerPage() {
                                   </td>
                                 ) : <td className={`px-2 ${py}`} />
                               )}
-                              <td className={`px-2 ${py} text-gray-600 whitespace-nowrap align-top`}>{first ? r.date : ''}</td>
+                              <td className={`px-2 ${py} text-[var(--ink-2)] whitespace-nowrap align-top`}>{first ? r.date : ''}</td>
                               {ln.kind === 'detail' ? (
-                                <td className={`pl-5 pr-2 ${py} text-gray-500 align-top`}>
+                                <td className={`pl-5 pr-2 ${py} text-[var(--ink-3)] align-top`}>
                                   <div className="flex items-baseline gap-3">
                                     <span className="flex-1 min-w-0">{ln.name}</span>
                                     {ln.detail && (
-                                      <span className="shrink-0 font-mono tabular-nums text-[10.5px] text-gray-400 whitespace-nowrap">
+                                      <span className="shrink-0 font-mono tabular-nums text-[10.5px] text-[var(--ink-3)] whitespace-nowrap">
                                         {formatIndianCurrency(ln.detail.amount)} {ln.detail.side}
                                       </span>
                                     )}
                                   </div>
                                 </td>
                               ) : (
-                                <td className={`px-2 ${py} text-gray-700 font-medium align-top`}>{ln.name}</td>
+                                <td className={`px-2 ${py} text-[var(--ink-2)] font-medium align-top`}>{ln.name}</td>
                               )}
-                              <td className={`px-2 ${py} text-center font-mono tabular-nums text-gray-400 whitespace-nowrap align-top`}>{ln.lf}</td>
-                              <td className={`px-2 ${py} text-gray-500 font-mono whitespace-nowrap align-top`}>{first ? (r.entry_code || `UN${String(i + 1).padStart(5, '0')}`) : ''}</td>
+                              <td className={`px-2 ${py} text-center font-mono tabular-nums text-[var(--ink-3)] whitespace-nowrap align-top`}>{ln.lf}</td>
+                              <td className={`px-2 ${py} text-[var(--ink-3)] font-mono whitespace-nowrap align-top`}>{first ? (r.entry_code || `UN${String(i + 1).padStart(5, '0')}`) : ''}</td>
                               <td className={`px-2 ${py} text-right font-mono tabular-nums text-dr whitespace-nowrap align-top`}>{ln.debit > 0 ? formatIndianCurrency(ln.debit) : ''}</td>
                               <td className={`px-2 ${py} text-right font-mono tabular-nums text-cr whitespace-nowrap align-top`}>{ln.credit > 0 ? formatIndianCurrency(ln.credit) : ''}</td>
                               <td className={`px-2 ${py} text-right font-mono tabular-nums font-semibold whitespace-nowrap align-top ${r.balance_type === 'Dr' ? 'text-dr' : 'text-cr'}`}>
-                                {ln.showBalance && <>{formatIndianCurrency(r.running_balance)} <span className="text-[10px] text-gray-400">{r.balance_type}</span></>}
+                                {ln.showBalance && <>{formatIndianCurrency(r.running_balance)} <span className="text-[10px] text-[var(--ink-3)]">{r.balance_type}</span></>}
                               </td>
                             </tr>
                           );
@@ -1132,8 +1126,8 @@ export default function LedgerPage() {
                   })
                 )}
                 <tfoot>
-                  <tr className="bg-gray-50 border-t-2 border-gray-300">
-                    <td colSpan={selectedTxIds.size > 0 ? 5 : 4} className="px-2 py-2 font-bold text-[11px] text-gray-800">Total</td>
+                  <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)]">
+                    <td colSpan={selectedTxIds.size > 0 ? 5 : 4} className="px-2 py-2 font-bold text-[11px] text-[var(--ink)]">Total</td>
                     <td className="px-2 py-2 text-right font-mono font-bold text-[11px] text-dr">{formatIndianCurrency(totalDebit)}</td>
                     <td className="px-2 py-2 text-right font-mono font-bold text-[11px] text-cr">{formatIndianCurrency(totalCredit)}</td>
                     <td className="px-2 py-2" />
@@ -1166,15 +1160,15 @@ export default function LedgerPage() {
       {/* Account right-click context menu */}
       {acctCtxMenu && (
         <div
-          className="fixed z-[80] bg-white border border-gray-200 rounded-xl shadow-xl py-1 min-w-[180px]"
+          className="fixed z-[80] bg-white border border-[var(--sand)] rounded-xl shadow-xl py-1 min-w-[180px]"
           style={{ left: acctCtxMenu.x, top: acctCtxMenu.y }}
           onMouseDown={e => e.stopPropagation()}
         >
-          <div className="px-3 py-1.5 border-b border-gray-100 mb-1">
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider truncate max-w-[160px]">{acctCtxMenu.accountName}</p>
+          <div className="px-3 py-1.5 border-b border-[var(--cream)] mb-1">
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider truncate max-w-[160px]">{acctCtxMenu.accountName}</p>
           </div>
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
             onClick={() => {
               const bal = balances.find(b => b.account_name === acctCtxMenu.accountName);
               setEditGroupDialog({ accountName: acctCtxMenu.accountName, currentGroup: bal?.account_group || '' });
@@ -1185,7 +1179,7 @@ export default function LedgerPage() {
             Edit Account Group
           </button>
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
             onClick={() => {
               setRenameDialog({ accountName: acctCtxMenu.accountName });
               setAcctCtxMenu(null);
@@ -1195,7 +1189,7 @@ export default function LedgerPage() {
             Rename Account
           </button>
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
             onClick={() => {
               setSelectedAccount(acctCtxMenu.accountName);
               setViewMode('running');
@@ -1212,12 +1206,12 @@ export default function LedgerPage() {
       {/* Transaction right-click context menu */}
       {txCtxMenu && (
         <div
-          className="fixed z-[80] bg-white border border-gray-200 rounded-xl shadow-xl py-1 min-w-[180px]"
+          className="fixed z-[80] bg-white border border-[var(--sand)] rounded-xl shadow-xl py-1 min-w-[180px]"
           style={{ left: txCtxMenu.x, top: txCtxMenu.y }}
           onMouseDown={e => e.stopPropagation()}
         >
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
             onClick={() => {
               setSelectedTxIds(prev => { const n = new Set(prev); n.add(txCtxMenu.entryId); return n; });
               setTxCtxMenu(null);
@@ -1227,14 +1221,14 @@ export default function LedgerPage() {
             Select
           </button>
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] hover:text-[var(--navy-2)] transition-colors flex items-center gap-2"
             onClick={() => { handleEditTx(txCtxMenu.entryId); setTxCtxMenu(null); }}
           >
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" /></svg>
             Edit Transaction
           </button>
           <button
-            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-700 transition-colors flex items-center gap-2"
+            className="w-full text-left px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-amber-50 hover:text-amber-700 transition-colors flex items-center gap-2"
             onClick={() => {
               if (selectedAccount) setMoveTxDialog({ entryId: txCtxMenu.entryId, accountName: selectedAccount });
               setTxCtxMenu(null);
@@ -1295,3 +1289,4 @@ export default function LedgerPage() {
     </div>
   );
 }
+

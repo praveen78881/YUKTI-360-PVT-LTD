@@ -142,8 +142,10 @@ export function Field({
         {label}
         {required && <span className="yk-req" aria-hidden> *</span>}
       </label>
-      {children}
-      {error ? <span className="yk-err" role="alert">{error}</span> : hint ? <span className="yk-hint">{hint}</span> : null}
+      <div className="yk-field-body">
+        {children}
+        {error ? <span className="yk-err" role="alert">{error}</span> : hint ? <span className="yk-hint">{hint}</span> : null}
+      </div>
     </div>
   );
 }

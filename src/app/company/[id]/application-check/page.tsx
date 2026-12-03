@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -28,7 +27,7 @@ export default function ApplicationCheckPage() {
   const balances = useMemo(() => computeAllBalances(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -69,18 +68,18 @@ export default function ApplicationCheckPage() {
 
   return (
     <div>
-      <PageHeader title="85% Application Check" description="Section 11 — Application of Income verification">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="85% Application Check" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
+        <ExportButtons title="85% Application Check" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No entries found. Create journal entries to check 85% application compliance.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No entries found. Create journal entries to check 85% application compliance.</p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -101,46 +100,46 @@ export default function ApplicationCheckPage() {
           </div>
 
           {/* Computation Table */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Section 11 — 85% Application Check</h3>
-            <p className="text-xs text-gray-400 mt-0.5">For the year ended {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Section 11 — 85% Application Check</h3>
+            <p className="text-xs text-white/60 mt-0.5">For the year ended {toDate}</p>
           </div>
             <div className="p-4">
               <table className="w-full text-sm">
                 <tbody>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2.5 text-gray-700 font-medium">Total Income</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2.5 text-[var(--ink-2)] font-medium">Total Income</td>
                     <td className="py-2.5 text-right font-mono font-semibold">{formatIndianCurrency(totalIncome)}</td>
-                    <td className="py-2.5 text-right text-gray-500 w-20">100%</td>
+                    <td className="py-2.5 text-right text-[var(--ink-3)] w-20">100%</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2.5 text-gray-700">Required Application (85%)</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2.5 text-[var(--ink-2)]">Required Application (85%)</td>
                     <td className="py-2.5 text-right font-mono">{formatIndianCurrency(requiredApplication)}</td>
-                    <td className="py-2.5 text-right text-gray-500 w-20">85%</td>
+                    <td className="py-2.5 text-right text-[var(--ink-3)] w-20">85%</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2.5 text-gray-700 font-medium">Actual Application / Expenditure</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2.5 text-[var(--ink-2)] font-medium">Actual Application / Expenditure</td>
                     <td className="py-2.5 text-right font-mono font-semibold">{formatIndianCurrency(totalExpenditure)}</td>
-                    <td className="py-2.5 text-right text-gray-500 w-20">{applicationPercentage.toFixed(1)}%</td>
+                    <td className="py-2.5 text-right text-[var(--ink-3)] w-20">{applicationPercentage.toFixed(1)}%</td>
                   </tr>
-                  <tr className={`border-b border-gray-200 ${isCompliant ? 'bg-green-50' : 'bg-red-50'}`}>
+                  <tr className={`border-b border-[var(--sand)] ${isCompliant ? 'bg-green-50' : 'bg-red-50'}`}>
                     <td className="py-2.5 font-bold">{isCompliant ? 'Excess Application' : 'Shortfall'}</td>
                     <td className={`py-2.5 text-right font-mono font-bold ${isCompliant ? 'text-green-700' : 'text-red-700'}`}>
                       {formatIndianCurrency(Math.abs(totalExpenditure - requiredApplication))}
                     </td>
                     <td className="py-2.5" />
                   </tr>
-                  <tr className="border-b border-gray-100 pt-4">
-                    <td className="py-2.5 text-gray-700">Accumulation Allowed (15%)</td>
+                  <tr className="border-b border-[var(--cream)] pt-4">
+                    <td className="py-2.5 text-[var(--ink-2)]">Accumulation Allowed (15%)</td>
                     <td className="py-2.5 text-right font-mono">{formatIndianCurrency(accumulationAllowed)}</td>
-                    <td className="py-2.5 text-right text-gray-500 w-20">15%</td>
+                    <td className="py-2.5 text-right text-[var(--ink-3)] w-20">15%</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2.5 text-gray-700">Actual Accumulation</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2.5 text-[var(--ink-2)]">Actual Accumulation</td>
                     <td className="py-2.5 text-right font-mono">{formatIndianCurrency(actualAccumulation)}</td>
-                    <td className="py-2.5 text-right text-gray-500 w-20">{totalIncome > 0 ? ((actualAccumulation / totalIncome) * 100).toFixed(1) : '0'}%</td>
+                    <td className="py-2.5 text-right text-[var(--ink-3)] w-20">{totalIncome > 0 ? ((actualAccumulation / totalIncome) * 100).toFixed(1) : '0'}%</td>
                   </tr>
                 </tbody>
               </table>
@@ -148,7 +147,7 @@ export default function ApplicationCheckPage() {
           </div>
 
           {/* Note */}
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-sm text-blue-700">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3 text-sm text-[var(--navy-2)]">
             <p className="font-medium">Section 11(1) — Application of Income</p>
             <p className="mt-1">A trust/institution must apply at least 85% of its income towards its objects during the previous year. The remaining 15% may be accumulated. Failure to apply may result in loss of exemption under Section 11.</p>
           </div>

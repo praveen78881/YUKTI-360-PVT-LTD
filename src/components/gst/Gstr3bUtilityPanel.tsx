@@ -27,7 +27,7 @@ function Cell({
       type="text"
       inputMode="decimal"
       disabled={disabled}
-      className="w-full min-w-[76px] border-0 bg-white px-1.5 py-1.5 text-right font-mono text-[13px] text-gray-900 outline-none focus:bg-amber-50/80 focus:ring-1 focus:ring-inset focus:ring-emerald-700/40 disabled:bg-gray-100 disabled:text-gray-500"
+      className="w-full min-w-[76px] border-0 bg-white px-1.5 py-1.5 text-right font-mono text-[13px] text-[var(--ink)] outline-none focus:bg-amber-50/80 focus:ring-1 focus:ring-inset focus:ring-emerald-700/40 disabled:bg-[var(--cream)] disabled:text-[var(--ink-3)]"
       value={Number.isFinite(value) ? String(value) : '0'}
       onChange={(e) => onChange(parseAmt(e.target.value))}
     />
@@ -50,8 +50,8 @@ function Row5({
   return (
     <tr className="border-b border-[#D4E2F0] hover:bg-white/90">
       <td className="border-r border-[#D4E2F0] px-2 py-1.5 align-top">
-        <p className="text-[13px] font-medium text-gray-900">{label}</p>
-        {sub ? <p className="text-[11px] text-gray-600 leading-snug">{sub}</p> : null}
+        <p className="text-[13px] font-medium text-[var(--ink)]">{label}</p>
+        {sub ? <p className="text-[11px] text-[var(--ink-2)] leading-snug">{sub}</p> : null}
       </td>
       <td className="border-r border-[#D4E2F0]">
         <Cell value={row.txval} disabled={disabled} onChange={(txval) => onPatch({ txval })} />
@@ -88,13 +88,13 @@ function RowTxvalOnly({
   return (
     <tr className="border-b border-[#D4E2F0] hover:bg-white/90">
       <td className="border-r border-[#D4E2F0] px-2 py-1.5 align-top">
-        <p className="text-[13px] font-medium text-gray-900">{label}</p>
-        {sub ? <p className="text-[11px] text-gray-600 leading-snug">{sub}</p> : null}
+        <p className="text-[13px] font-medium text-[var(--ink)]">{label}</p>
+        {sub ? <p className="text-[11px] text-[var(--ink-2)] leading-snug">{sub}</p> : null}
       </td>
       <td className="border-r border-[#D4E2F0]">
         <Cell value={txval} disabled={disabled} onChange={onTxval} />
       </td>
-      <td colSpan={4} className="bg-gray-50/80 px-2 py-2 text-center text-[11px] text-gray-500">
+      <td colSpan={4} className="bg-[var(--cream-2)]/80 px-2 py-2 text-center text-[11px] text-[var(--ink-3)]">
         Enter taxable value only for this row (portal field)
       </td>
     </tr>
@@ -115,7 +115,7 @@ function Itc4({
   return (
     <tr className="border-b border-[#D4E2F0] hover:bg-white/90">
       <td className="border-r border-[#D4E2F0] px-2 py-1.5">
-        <p className="text-[13px] font-medium text-gray-900">{label}</p>
+        <p className="text-[13px] font-medium text-[var(--ink)]">{label}</p>
       </td>
       <td className="border-r border-[#D4E2F0]">
         <Cell value={v.iamt} disabled={disabled} onChange={(iamt) => onPatch({ iamt })} />
@@ -214,15 +214,15 @@ export function Gstr3bUtilityPanel({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3">
+      <div className="flex flex-wrap items-end gap-3 rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Company</p>
-          <p className="text-sm font-semibold text-gray-900">{companyName}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-3)]">Company</p>
+          <p className="text-sm font-semibold text-[var(--ink)]">{companyName}</p>
         </div>
         <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 mb-1">Return month</label>
+          <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-3)] mb-1">Return month</label>
           <select
-            className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm font-medium text-gray-900"
+            className="rounded-lg border border-[var(--sand-2)] bg-white px-2 py-1.5 text-sm font-medium text-[var(--ink)]"
             value={month}
             onChange={(e) => onMonthYearChange(Number(e.target.value), year)}
           >
@@ -234,18 +234,18 @@ export function Gstr3bUtilityPanel({
           </select>
         </div>
         <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 mb-1">Year</label>
+          <label className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--ink-3)] mb-1">Year</label>
           <input
             type="number"
-            className="w-24 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm font-mono font-medium text-gray-900"
+            className="w-24 rounded-lg border border-[var(--sand-2)] bg-white px-2 py-1.5 text-sm font-mono font-medium text-[var(--ink)]"
             value={year}
             min={2017}
             max={2100}
             onChange={(e) => onMonthYearChange(month, Number(e.target.value) || year)}
           />
         </div>
-        <div className="text-xs text-gray-500">
-          Period code <span className="font-mono font-semibold text-gray-800">{retPeriod}</span>
+        <div className="text-xs text-[var(--ink-3)]">
+          Period code <span className="font-mono font-semibold text-[var(--ink)]">{retPeriod}</span>
         </div>
       </div>
 
@@ -256,7 +256,7 @@ export function Gstr3bUtilityPanel({
         </div>
         <table className="w-full min-w-[720px] border-collapse bg-[#F5FAFE] text-sm">
           <thead>
-            <tr className="bg-[#DFEAF9] text-xs font-bold uppercase tracking-wide text-gray-800">
+            <tr className="bg-[#DFEAF9] text-xs font-bold uppercase tracking-wide text-[var(--ink)]">
               <th className="border border-[#D4E2F0] px-2 py-2 text-left">Particulars</th>
               <th className="border border-[#D4E2F0] px-2 py-2 text-right">Taxable value</th>
               <th className="border border-[#D4E2F0] px-2 py-2 text-right">IGST</th>
@@ -302,7 +302,7 @@ export function Gstr3bUtilityPanel({
         <div className="bg-[#17457F] px-3 py-2 text-sm font-bold text-white">Section 4 — Eligible ITC (₹)</div>
         <table className="w-full min-w-[640px] border-collapse bg-[#F5FAFE] text-sm">
           <thead>
-            <tr className="bg-[#DFEAF9] text-xs font-bold uppercase tracking-wide text-gray-800">
+            <tr className="bg-[#DFEAF9] text-xs font-bold uppercase tracking-wide text-[var(--ink)]">
               <th className="border border-[#D4E2F0] px-2 py-2 text-left">Description</th>
               <th className="border border-[#D4E2F0] px-2 py-2 text-right">IGST</th>
               <th className="border border-[#D4E2F0] px-2 py-2 text-right">CGST</th>
@@ -340,19 +340,19 @@ export function Gstr3bUtilityPanel({
         </table>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
         <button
           type="button"
           onClick={onLoadFromBooks}
           disabled={loadingBooks}
-          className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm hover:bg-gray-50 disabled:opacity-50"
+          className="rounded-lg border border-[var(--sand-2)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] shadow-sm hover:bg-[var(--cream-2)] disabled:opacity-50"
         >
           {loadingBooks ? 'Loading books…' : 'Load figures from books'}
         </button>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-800">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--ink)]">
           <input
             type="checkbox"
-            className="h-4 w-4 rounded border-gray-400"
+            className="h-4 w-4 rounded border-[var(--sand-2)]"
             checked={caConfirmed}
             onChange={(e) => onCaConfirmedChange(e.target.checked)}
           />
@@ -372,11 +372,11 @@ export function Gstr3bUtilityPanel({
         ) : null}
       </div>
 
-      <details className="rounded-lg border border-gray-200 bg-gray-50/80 px-3 py-2 text-sm text-gray-700">
-        <summary className="cursor-pointer font-medium text-gray-900">Alternate: CBIC Excel utility (.xlsm)</summary>
+      <details className="rounded-lg border border-[var(--sand)] bg-[var(--cream-2)]/80 px-3 py-2 text-sm text-[var(--ink-2)]">
+        <summary className="cursor-pointer font-medium text-[var(--ink)]">Alternate: CBIC Excel utility (.xlsm)</summary>
         <p className="mt-2 text-[13px] leading-relaxed">
           If you prefer the official macro workbook, you can still download it and use it instead.{' '}
-          <a href={utilityHref} download={GSTR3B_EXCEL_UTILITY_FILENAME} className="font-semibold text-blue-700 hover:underline">
+          <a href={utilityHref} download={GSTR3B_EXCEL_UTILITY_FILENAME} className="font-semibold text-[var(--navy-2)] hover:underline">
             {GSTR3B_EXCEL_UTILITY_FILENAME}
           </a>
         </p>
@@ -385,7 +385,7 @@ export function Gstr3bUtilityPanel({
             href={GST_PORTAL_RETURNS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--navy-2)]"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             GST portal
@@ -394,7 +394,7 @@ export function Gstr3bUtilityPanel({
             href={GST_HELP_DOWNLOADS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--navy-2)]"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             GST tutorial

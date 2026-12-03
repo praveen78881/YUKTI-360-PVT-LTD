@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { DocumentWizard } from '@/components/invoices/document-wizard';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { useCompany } from '@/hooks/useCompany';
 import {
   deleteInvoiceV2,
@@ -154,7 +153,7 @@ export default function SalesRegisterPage() {
   if (loading || !company || !companyId) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" />
       </div>
     );
   }
@@ -163,14 +162,14 @@ export default function SalesRegisterPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Sales Invoices" description="Manage your sales transactions">
+      <div className="flex items-center justify-end gap-2 mb-4">
         <button
           onClick={() => setIsWizardOpen(true)}
-          className="h-9 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+          className="h-9 rounded-lg bg-[var(--navy)] px-4 text-sm font-semibold text-white hover:bg-[var(--navy-2)]"
         >
           + New Invoice
         </button>
-      </PageHeader>
+      </div>
 
       {(isWizardOpen || editing) && (
         <DocumentWizard
@@ -185,36 +184,36 @@ export default function SalesRegisterPage() {
       )}
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <p className="text-xs text-gray-500">Taxable Value</p>
+        <div className="rounded-lg border border-[var(--sand)] bg-white p-3">
+          <p className="text-xs text-[var(--ink-3)]">Taxable Value</p>
           <p className="text-sm font-semibold">{inr(totals.taxable)}</p>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <p className="text-xs text-gray-500">CGST</p>
+        <div className="rounded-lg border border-[var(--sand)] bg-white p-3">
+          <p className="text-xs text-[var(--ink-3)]">CGST</p>
           <p className="text-sm font-semibold">{inr(totals.cgst)}</p>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <p className="text-xs text-gray-500">SGST</p>
+        <div className="rounded-lg border border-[var(--sand)] bg-white p-3">
+          <p className="text-xs text-[var(--ink-3)]">SGST</p>
           <p className="text-sm font-semibold">{inr(totals.sgst)}</p>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-3">
-          <p className="text-xs text-gray-500">IGST</p>
+        <div className="rounded-lg border border-[var(--sand)] bg-white p-3">
+          <p className="text-xs text-[var(--ink-3)]">IGST</p>
           <p className="text-sm font-semibold">{inr(totals.igst)}</p>
         </div>
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-3">
-          <p className="text-xs text-blue-700">Total Value</p>
-          <p className="text-sm font-semibold text-blue-800">{inr(totals.total)}</p>
+        <div className="rounded-lg border border-[var(--sand)] bg-[var(--cream)] p-3">
+          <p className="text-xs text-[var(--navy-2)]">Total Value</p>
+          <p className="text-sm font-semibold text-[var(--navy-2)]">{inr(totals.total)}</p>
         </div>
       </div>
 
-      <div className="rounded-xl border border-gray-200 bg-white">
-        <div className="flex items-center justify-between border-b border-gray-100 px-3 py-2">
-          <h3 className="text-sm font-semibold text-gray-800">Sales Transactions</h3>
-          <p className="text-xs text-gray-500">Showing {combinedRows.length} entries</p>
+      <div className="rounded-xl border border-[var(--sand)] bg-white">
+        <div className="flex items-center justify-between border-b border-[var(--cream)] px-3 py-2">
+          <h3 className="text-sm font-semibold text-[var(--ink)]">Sales Transactions</h3>
+          <p className="text-xs text-[var(--ink-3)]">Showing {combinedRows.length} entries</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1100px] text-sm">
-            <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+            <thead className="bg-[var(--cream-2)] text-xs uppercase tracking-wide text-[var(--ink-3)]">
               <tr>
                 <th className="px-3 py-2 text-left">Invoice No</th>
                 <th className="px-3 py-2 text-left">Date</th>
@@ -232,7 +231,7 @@ export default function SalesRegisterPage() {
             <tbody>
               {combinedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-3 py-10 text-center text-sm text-gray-500">
+                  <td colSpan={11} className="px-3 py-10 text-center text-sm text-[var(--ink-3)]">
                     No invoices yet. Click "+ New Invoice" to create one.
                   </td>
                 </tr>
@@ -240,7 +239,7 @@ export default function SalesRegisterPage() {
                 combinedRows.map((r) => (
                   <tr
                     key={r.id}
-                    className="cursor-default select-none border-t border-gray-100 hover:bg-gray-50/50"
+                    className="cursor-default select-none border-t border-[var(--cream)] hover:bg-[var(--cream-2)]"
                     onContextMenu={(e) => { e.preventDefault(); setCtxMenu({ x: e.clientX, y: e.clientY, row: r }); }}
                     onDoubleClick={() => startEdit(r)}
                     title={r.isLegacy ? undefined : 'Double-click to edit'}
@@ -248,7 +247,7 @@ export default function SalesRegisterPage() {
                     <td className="px-3 py-2 font-mono text-xs">{compactInvoiceNo(r.invoice_no)}</td>
                     <td className="px-3 py-2">{r.invoice_date}</td>
                     <td className="px-3 py-2">{r.buyer_name}</td>
-                    <td className="max-w-[260px] px-3 py-2 text-xs text-gray-700">
+                    <td className="max-w-[260px] px-3 py-2 text-xs text-[var(--ink-2)]">
                       <span className="line-clamp-2">{r.item_summary || '—'}</span>
                     </td>
                     <td className="px-3 py-2 font-mono text-xs">{r.buyer_gstin || '—'}</td>
@@ -280,13 +279,13 @@ export default function SalesRegisterPage() {
         <>
           <div className="fixed inset-0 z-40" onClick={() => setCtxMenu(null)} />
           <div
-            className="fixed z-50 min-w-[160px] rounded-lg border border-gray-200 bg-white py-1 shadow-xl"
+            className="fixed z-50 min-w-[160px] rounded-lg border border-[var(--sand)] bg-white py-1 shadow-xl"
             style={{ top: ctxMenu.y, left: ctxMenu.x }}
           >
             {!ctxMenu.row.isLegacy && (
               <button
                 onClick={() => { startEdit(ctxMenu.row); setCtxMenu(null); }}
-                className="flex w-full items-center gap-2 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50"
+                className="flex w-full items-center gap-2 px-4 py-2 text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--cream-2)]"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 Edit

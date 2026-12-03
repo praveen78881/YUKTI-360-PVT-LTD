@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { RegisterFormat } from '@/components/formats/RegisterFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
@@ -43,7 +42,7 @@ export default function KartaCapitalPage() {
     balances.find(b => b.account_name.toLowerCase().includes('drawing')), [balances]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -71,49 +70,51 @@ export default function KartaCapitalPage() {
 
   return (
     <div>
-      <PageHeader title="Karta's Capital Account" description="Capital account of the Karta (HUF)">
-        <div className="flex flex-col gap-2 items-end">
-          <div className="flex border border-gray-200 rounded-xl overflow-hidden">
-            {(['running', 'tformat'] as const).map(mode => (
-              <button
-                key={mode}
-                onClick={() => setViewMode(mode)}
-                className={`px-3 py-1.5 text-sm ${viewMode === mode ? 'bg-blue-600 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'}`}
-              >
-                {mode === 'running' ? 'Running Balance' : 'T-Format'}
-              </button>
-            ))}
-          </div>
+      <div className="flex items-center gap-2 mb-4">
+        <div className="flex border border-[var(--sand)] rounded-xl overflow-hidden">
+          {(['running', 'tformat'] as const).map(mode => (
+            <button
+              key={mode}
+              onClick={() => setViewMode(mode)}
+              className={`px-3 py-1.5 text-sm ${viewMode === mode ? 'bg-[var(--navy)] text-white' : 'bg-white text-[var(--ink-2)] hover:bg-[var(--cream-2)]'}`}
+            >
+              {mode === 'running' ? 'Running Balance' : 'T-Format'}
+            </button>
+          ))}
+        </div>
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
+        </div>
+        <div className="ml-auto">
           <ExportButtons title="Karta Capital" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={runningColumns} data={runningData} />
         </div>
-      </PageHeader>
+      </div>
 
       {/* Capital summary */}
       {!loading && kartaAccount && (
         <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Capital Balance</p>
-            <p className="text-lg font-bold font-mono text-gray-900">{formatIndianCurrency(kartaAccount.balance)} {kartaAccount.balance_type}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Capital Balance</p>
+            <p className="text-lg font-bold font-mono text-[var(--ink)]">{formatIndianCurrency(kartaAccount.balance)} {kartaAccount.balance_type}</p>
           </div>
-          <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Total Capital Introduced</p>
-            <p className="text-lg font-bold font-mono text-gray-900">{formatIndianCurrency(kartaAccount.total_credit)}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Total Capital Introduced</p>
+            <p className="text-lg font-bold font-mono text-[var(--ink)]">{formatIndianCurrency(kartaAccount.total_credit)}</p>
           </div>
           {drawingsAccount && (
-            <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-              <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Total Drawings</p>
-              <p className="text-lg font-bold font-mono text-gray-900">{formatIndianCurrency(drawingsAccount.balance)}</p>
+            <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+              <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Total Drawings</p>
+              <p className="text-lg font-bold font-mono text-[var(--ink)]">{formatIndianCurrency(drawingsAccount.balance)}</p>
             </div>
           )}
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : !kartaAccount ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No Karta Capital Account found. Create journal entries with a Capital Account to see this statement.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No Karta Capital Account found. Create journal entries with a Capital Account to see this statement.</p>
         </div>
       ) : viewMode === 'tformat' ? (
         <TAccountFormat

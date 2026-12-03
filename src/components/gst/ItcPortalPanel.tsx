@@ -84,8 +84,8 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
 
   if (!gate.available) {
     return (
-      <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-400">
-        <Lock className="mx-auto mb-2 h-5 w-5 text-gray-300" />
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center text-sm text-[var(--ink-3)]">
+        <Lock className="mx-auto mb-2 h-5 w-5 text-[var(--sand-2)]" />
         {gate.reason || 'This period is not filed yet.'}
       </div>
     );
@@ -93,10 +93,10 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
 
   if (phase === 'otp') {
     return (
-      <div className="mx-auto max-w-sm rounded-xl border border-gray-200 bg-white p-4 text-center">
+      <div className="mx-auto max-w-sm rounded-xl border border-[var(--sand)] bg-white p-4 text-center">
         <div className="flex gap-2">
           <input value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="OTP" maxLength={8} inputMode="numeric"
-            className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-blue-400 focus:outline-none" />
+            className="flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 text-center font-mono text-lg tracking-widest focus:border-[var(--navy)] focus:outline-none" />
           <button type="button" onClick={verifyOtp} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Verify</button>
         </div>
       </div>
@@ -105,9 +105,9 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
 
   if (!stored) {
     return (
-      <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center">
         <button type="button" onClick={startImport} disabled={busy}
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--navy)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Import filed ITC — {periodLabel(period)}
         </button>
       </div>
@@ -117,25 +117,25 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
   return (
     <div onContextMenu={(e) => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY }); }}>
       {/* Summary strip + re-download */}
-      <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-lg border border-gray-200 bg-white px-4 py-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">{periodLabel(stored.period)}</span>
-        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">CGST</span><span className="font-mono text-sm text-gray-700">{money(s?.cgst)}</span></span>
-        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">SGST</span><span className="font-mono text-sm text-gray-700">{money(s?.sgst)}</span></span>
-        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">IGST</span><span className="font-mono text-sm text-gray-700">{money(s?.igst)}</span></span>
-        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Total ITC</span><span className="font-mono text-sm font-bold text-gray-900">{money(s?.total)}</span></span>
-        <button type="button" onClick={startImport} disabled={busy} title="Re-download" className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-40">
+      <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-lg border border-[var(--sand)] bg-white px-4 py-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-3)]">{periodLabel(stored.period)}</span>
+        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">CGST</span><span className="font-mono text-sm text-[var(--ink-2)]">{money(s?.cgst)}</span></span>
+        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">SGST</span><span className="font-mono text-sm text-[var(--ink-2)]">{money(s?.sgst)}</span></span>
+        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">IGST</span><span className="font-mono text-sm text-[var(--ink-2)]">{money(s?.igst)}</span></span>
+        <span className="inline-flex items-baseline gap-1.5"><span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Total ITC</span><span className="font-mono text-sm font-bold text-[var(--ink)]">{money(s?.total)}</span></span>
+        <button type="button" onClick={startImport} disabled={busy} title="Re-download" className="ml-auto inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--ink-3)] hover:bg-[var(--cream)] hover:text-[var(--ink-2)] disabled:opacity-40">
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
         </button>
       </div>
 
       {stored.noData || stored.rows.length === 0 ? (
-        <div className="rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-400">No ITC filed for {periodLabel(stored.period)}.</div>
+        <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center text-sm text-[var(--ink-3)]">No ITC filed for {periodLabel(stored.period)}.</div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+        <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
           <div className="max-h-[600px] overflow-auto">
             <table className="w-full text-[13px]">
-              <thead className="sticky top-0 bg-gray-50">
-                <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wide text-gray-500">
+              <thead className="sticky top-0 bg-[var(--cream-2)]">
+                <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wide text-[var(--ink-3)]">
                   <th className="px-2 py-1.5 text-left font-semibold">Section</th>
                   <th className="px-2 py-1.5 text-left font-semibold">Supplier GSTIN</th>
                   <th className="px-2 py-1.5 text-left font-semibold">Supplier</th>
@@ -151,12 +151,12 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
               </thead>
               <tbody>
                 {stored.rows.map((r, i) => (
-                  <tr key={i} className="border-b border-gray-50 hover:bg-blue-50/30">
-                    <td className="px-2 py-1"><span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600">{r.section}</span></td>
+                  <tr key={i} className="border-b border-[var(--cream-2)] hover:bg-[var(--cream)]/30">
+                    <td className="px-2 py-1"><span className="rounded bg-[var(--cream)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ink-2)]">{r.section}</span></td>
                     <td className="px-2 py-1 font-mono text-[11px]">{r.supplierGstin}</td>
                     <td className="px-2 py-1 max-w-[180px] truncate" title={r.supplierName}>{r.supplierName}</td>
                     <td className="px-2 py-1">{r.docNo}</td>
-                    <td className="px-2 py-1 whitespace-nowrap text-gray-500">{r.docDate}</td>
+                    <td className="px-2 py-1 whitespace-nowrap text-[var(--ink-3)]">{r.docDate}</td>
                     <td className="px-2 py-1 text-right font-mono">{money(r.taxableValue)}</td>
                     <td className="px-2 py-1 text-right font-mono">{money(r.igst)}</td>
                     <td className="px-2 py-1 text-right font-mono">{money(r.cgst)}</td>
@@ -172,7 +172,7 @@ export function ItcPortalPanel({ gstin, username, companyId, year, month }: {
       )}
 
       {ctx && (
-        <div className="fixed z-50 min-w-[150px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
+        <div className="fixed z-50 min-w-[150px] rounded-lg border border-[var(--sand)] bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
           <button type="button" onClick={remove} className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-medium text-red-600 hover:bg-red-50"><Trash2 className="h-3.5 w-3.5" /> Delete {periodLabel(period)}</button>
         </div>
       )}

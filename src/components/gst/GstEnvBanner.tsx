@@ -33,8 +33,8 @@ export function GstEnvBanner({ placement = 'page', gstin: gstinProp }: { placeme
   // TEST — subtle neutral badge (not alarming)
   return (
     <div className="mb-3">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-[10px] font-semibold text-gray-500">
-        <span className="h-1.5 w-1.5 rounded-full bg-gray-400" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sand)] bg-[var(--cream-2)] px-2.5 py-1 text-[10px] font-semibold text-[var(--ink-3)]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--sand-2)]" />
         TEST environment
       </span>
     </div>
@@ -49,10 +49,10 @@ export function GstEnvBadge() {
   const live = env.mode === 'live';
   return (
     <span
-      className="inline-flex items-center gap-1 text-[10px] font-medium text-gray-400"
+      className="inline-flex items-center gap-1 text-[10px] font-medium text-[var(--ink-3)]"
       title={live ? 'Live — real GSTN' : 'Sandbox test environment'}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-gray-500' : 'bg-gray-300'}`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-[var(--cream-2)]0' : 'bg-[var(--sand)]'}`} />
       {live ? 'Live' : 'Test'}
     </span>
   );

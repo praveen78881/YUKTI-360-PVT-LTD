@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -28,7 +27,7 @@ export default function Form10BPage() {
   const balances = useMemo(() => computeAllBalances(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -74,44 +73,44 @@ export default function Form10BPage() {
 
   return (
     <div>
-      <PageHeader title="Form 10B" description="Audit Report u/s 12A — Trust/Institution">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Form 10B" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={clauses} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Form 10B" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={clauses} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No entries found. Create journal entries to generate Form 10B data.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No entries found. Create journal entries to generate Form 10B data.</p>
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="px-4 py-4 border-b border-gray-200 text-center">
-              <h2 className="text-sm font-bold text-gray-900">FORM NO. 10B</h2>
-              <p className="text-sm text-gray-600">[See rule 17B]</p>
-              <p className="text-xs text-gray-400 mt-0.5">Audit Report under Section 12A(1)(b) of the Income-tax Act, 1961</p>
-              <p className="text-sm text-gray-500">in the case of {company.name}</p>
-              <p className="text-xs text-gray-400 mt-0.5">for the year ended {toDate}</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="px-4 py-4 border-b border-[var(--sand)] text-center">
+              <h2 className="text-sm font-bold text-[var(--ink)]">FORM NO. 10B</h2>
+              <p className="text-sm text-[var(--ink-2)]">[See rule 17B]</p>
+              <p className="text-xs text-[var(--ink-3)] mt-0.5">Audit Report under Section 12A(1)(b) of the Income-tax Act, 1961</p>
+              <p className="text-sm text-[var(--ink-3)]">in the case of {company.name}</p>
+              <p className="text-xs text-[var(--ink-3)] mt-0.5">for the year ended {toDate}</p>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-50 border-b border-gray-200">
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-16">Sl.No</th>
-                    <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Clause / Particulars</th>
-                    <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-48">Details</th>
+                  <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-16">Sl.No</th>
+                    <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Clause / Particulars</th>
+                    <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-48">Details</th>
                   </tr>
                 </thead>
                 <tbody>
                   {clauses.map((c, i) => (
-                    <tr key={i} className="border-b border-gray-100">
-                      <td className="px-3 py-2 text-xs text-gray-400">{c.no}</td>
-                      <td className="px-3 py-2 text-gray-700">{c.clause}</td>
+                    <tr key={i} className="border-b border-[var(--cream)]">
+                      <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{c.no}</td>
+                      <td className="px-3 py-2 text-[var(--ink-2)]">{c.clause}</td>
                       <td className="px-3 py-2 text-right font-mono font-semibold">{c.value}</td>
                     </tr>
                   ))}
@@ -120,22 +119,22 @@ export default function Form10BPage() {
             </div>
 
             {/* Signature Block */}
-            <div className="flex justify-between px-8 py-6 border-t border-gray-200">
+            <div className="flex justify-between px-8 py-6 border-t border-[var(--sand)]">
               <div className="text-center">
-                <div className="border-t border-gray-400 w-40 pt-1">
-                  <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Trustee / Managing Committee</p>
+                <div className="border-t border-[var(--sand-2)] w-40 pt-1">
+                  <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Trustee / Managing Committee</p>
                 </div>
               </div>
               <div className="text-center">
-                <div className="border-t border-gray-400 w-40 pt-1">
-                  <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Chartered Accountant</p>
-                  <p className="text-xs text-gray-400">FRN / Membership No.</p>
+                <div className="border-t border-[var(--sand-2)] w-40 pt-1">
+                  <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Chartered Accountant</p>
+                  <p className="text-xs text-[var(--ink-3)]">FRN / Membership No.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-sm text-blue-700">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3 text-sm text-[var(--navy-2)]">
             <p className="font-medium">Note:</p>
             <p className="mt-1">This is a draft Form 10B generated from the accounting data. The actual filing must be done by a Chartered Accountant on the Income Tax e-filing portal.</p>
           </div>

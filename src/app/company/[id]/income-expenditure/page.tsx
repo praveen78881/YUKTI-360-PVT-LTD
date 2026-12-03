@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -27,7 +26,7 @@ export default function IncomeExpenditurePage() {
   const balances = useMemo(() => computeAllBalances(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -80,28 +79,18 @@ export default function IncomeExpenditurePage() {
 
   return (
     <div>
-      <PageHeader title="Income & Expenditure Account" description="Revenue account for non-profit entities">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Income & Expenditure" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
-
-      {!loading && entries.length > 0 && (
-        <div className={
-          surplus >= 0
-             ? "tally-ok" : "tally-err"}>
-          {surplus >= 0
-            ? `Surplus (Excess of Income over Expenditure): ${formatIndianCurrency(surplus)}`
-            : `Deficit (Excess of Expenditure over Income): ${formatIndianCurrency(Math.abs(surplus))}`}
-        </div>
-      )}
+        <ExportButtons title="Income & Expenditure" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No entries found. Create journal entries to generate the Income & Expenditure Account.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No entries found. Create journal entries to generate the Income & Expenditure Account.</p>
         </div>
       ) : (
         <TAccountFormat

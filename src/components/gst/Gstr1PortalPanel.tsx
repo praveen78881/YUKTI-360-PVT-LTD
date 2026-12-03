@@ -105,12 +105,12 @@ export function Gstr1PortalPanel() {
 
   if (!username) {
     return (
-      <div className="rounded-xl border border-gray-200 bg-white p-5">
-        <h3 className="text-sm font-bold text-gray-900">Connect the GST portal</h3>
-        <p className="mt-1 text-xs text-gray-500">One-time: enter this client's <b>GST portal username</b> (GSTIN <span className="font-mono">{gstin}</span>).</p>
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-5">
+        <h3 className="text-sm font-bold text-[var(--ink)]">Connect the GST portal</h3>
+        <p className="mt-1 text-xs text-[var(--ink-3)]">One-time: enter this client's <b>GST portal username</b> (GSTIN <span className="font-mono">{gstin}</span>).</p>
         <div className="mt-2 flex gap-2">
-          <input value={usernameDraft} onChange={(e) => setUsernameDraft(e.target.value)} placeholder="GST portal username" className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100" />
-          <button type="button" onClick={saveUsername} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Save</button>
+          <input value={usernameDraft} onChange={(e) => setUsernameDraft(e.target.value)} placeholder="GST portal username" className="flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]" />
+          <button type="button" onClick={saveUsername} className="rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)]">Save</button>
         </div>
       </div>
     );
@@ -125,15 +125,15 @@ export function Gstr1PortalPanel() {
       ) : (
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={download} disabled={session.phase === 'busy' || !!busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50">
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)] disabled:opacity-50">
             Download filed GSTR-1 ({periodLabel(period)})
           </button>
           <button type="button" onClick={openConfirm} disabled={session.phase === 'busy' || !!busy}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
             Upload all sections (Save draft)
           </button>
           {filing ? (
-            <span className="text-xs text-gray-400">{sections.reduce((a, s) => a + s.count, 0)} records across {sections.length} sections ready</span>
+            <span className="text-xs text-[var(--ink-3)]">{sections.reduce((a, s) => a + s.count, 0)} records across {sections.length} sections ready</span>
           ) : (
             <span className="text-xs text-amber-600">No prepared GSTR-1 for {periodLabel(period)} — build it on the tabs below, then upload.</span>
           )}
@@ -141,8 +141,8 @@ export function Gstr1PortalPanel() {
       )}
 
       {busy && (
-        <div className="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/50 px-4 py-3 text-sm text-blue-700">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" /> {busy}
+        <div className="flex items-center gap-3 rounded-xl border border-[var(--sand)] bg-[var(--cream)]/50 px-4 py-3 text-sm text-[var(--navy-2)]">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--navy)] border-t-transparent" /> {busy}
         </div>
       )}
 
@@ -159,19 +159,19 @@ export function Gstr1PortalPanel() {
 
       {/* Downloaded summary */}
       {summary && (
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <div className="border-b border-gray-100 bg-gray-50/60 px-4 py-2 text-xs font-semibold text-gray-600">Filed GSTR-1 — {periodLabel(period)} (section summary)</div>
+        <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
+          <div className="border-b border-[var(--cream)] bg-[var(--cream-2)]/60 px-4 py-2 text-xs font-semibold text-[var(--ink-2)]">Filed GSTR-1 — {periodLabel(period)} (section summary)</div>
           {summary.length === 0 ? (
-            <div className="p-6 text-center text-sm text-gray-500">No data on the portal for this period.</div>
+            <div className="p-6 text-center text-sm text-[var(--ink-3)]">No data on the portal for this period.</div>
           ) : (
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-[10px] uppercase tracking-wider text-gray-500">
+              <thead className="bg-[var(--cream-2)] text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
                 <tr><th className="px-4 py-2 text-left">Section</th><th className="px-4 py-2 text-right">Records</th><th className="px-4 py-2 text-right">Value</th><th className="px-4 py-2 text-right">Tax</th></tr>
               </thead>
               <tbody>
                 {summary.map((s) => (
-                  <tr key={s.section} className="border-b border-gray-50">
-                    <td className="px-4 py-1.5 font-semibold text-gray-700">{s.section}</td>
+                  <tr key={s.section} className="border-b border-[var(--cream-2)]">
+                    <td className="px-4 py-1.5 font-semibold text-[var(--ink-2)]">{s.section}</td>
                     <td className="px-4 py-1.5 text-right font-mono">{s.records}</td>
                     <td className="px-4 py-1.5 text-right font-mono">{formatIndianCurrency(s.value)}</td>
                     <td className="px-4 py-1.5 text-right font-mono">{formatIndianCurrency(s.tax)}</td>
@@ -187,29 +187,29 @@ export function Gstr1PortalPanel() {
       {confirmOpen && saveBody && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" onClick={() => setConfirmOpen(false)}>
           <div className="ca-modal-panel w-full max-w-md rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-sm font-bold text-gray-900">Upload GSTR-1 for {periodLabel(period)}</h3>
-            <p className="mt-1 text-xs text-gray-500">This saves a <b>draft</b> on the portal (reversible via Reset) — it does <b>not</b> file the return.</p>
+            <h3 className="text-sm font-bold text-[var(--ink)]">Upload GSTR-1 for {periodLabel(period)}</h3>
+            <p className="mt-1 text-xs text-[var(--ink-3)]">This saves a <b>draft</b> on the portal (reversible via Reset) — it does <b>not</b> file the return.</p>
 
-            <div className="mt-3 max-h-40 overflow-auto rounded-lg border border-gray-100 bg-gray-50/60 p-3">
-              {sections.length === 0 ? <p className="text-xs text-gray-400">No populated sections.</p> : (
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-700">
-                  {sections.map((s) => <li key={s.section} className="flex justify-between"><span>{s.section}</span><span className="font-mono text-gray-500">{s.count}</span></li>)}
+            <div className="mt-3 max-h-40 overflow-auto rounded-lg border border-[var(--cream)] bg-[var(--cream-2)]/60 p-3">
+              {sections.length === 0 ? <p className="text-xs text-[var(--ink-3)]">No populated sections.</p> : (
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--ink-2)]">
+                  {sections.map((s) => <li key={s.section} className="flex justify-between"><span>{s.section}</span><span className="font-mono text-[var(--ink-3)]">{s.count}</span></li>)}
                 </ul>
               )}
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-3">
-              <label className="text-xs font-semibold text-gray-600">Gross turnover (gt)
-                <input type="number" value={gt} onChange={(e) => setGt(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-gray-200 px-2 py-1.5 text-sm font-mono" />
+              <label className="text-xs font-semibold text-[var(--ink-2)]">Gross turnover (gt)
+                <input type="number" value={gt} onChange={(e) => setGt(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[var(--sand)] px-2 py-1.5 text-sm font-mono" />
               </label>
-              <label className="text-xs font-semibold text-gray-600">Current turnover (cur_gt)
-                <input type="number" value={curGt} onChange={(e) => setCurGt(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-gray-200 px-2 py-1.5 text-sm font-mono" />
+              <label className="text-xs font-semibold text-[var(--ink-2)]">Current turnover (cur_gt)
+                <input type="number" value={curGt} onChange={(e) => setCurGt(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[var(--sand)] px-2 py-1.5 text-sm font-mono" />
               </label>
             </div>
 
             <div className="mt-4 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmOpen(false)} className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">Cancel</button>
-              <button type="button" onClick={doSave} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Save draft to portal</button>
+              <button type="button" onClick={() => setConfirmOpen(false)} className="rounded-lg border border-[var(--sand)] px-4 py-2 text-sm font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">Cancel</button>
+              <button type="button" onClick={doSave} className="rounded-lg bg-[var(--navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)]">Save draft to portal</button>
             </div>
           </div>
         </div>

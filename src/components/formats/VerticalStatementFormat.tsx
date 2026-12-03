@@ -43,26 +43,26 @@ export function VerticalStatementFormat({
   return (
     // Page-fit: cap the statement at roughly A4 width and centre it, so the
     // Particulars column hugs its text instead of stretching across the screen.
-    <div className="mx-auto w-full max-w-3xl bg-white border border-gray-200 rounded-xl overflow-hidden">
+    <div className="mx-auto w-full max-w-3xl bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
       {/* Header */}
-      <div className="text-center py-4 border-b border-gray-200 bg-gray-50/50">
-        <h2 className="text-base font-bold text-gray-900">{companyName}</h2>
-        {cin && <p className="text-[11px] text-gray-400 mt-0.5">CIN: {cin}</p>}
-        <h3 className="text-sm font-semibold text-gray-700 mt-1">{title}</h3>
-        <p className="text-xs text-gray-400 mt-0.5">{period}</p>
+      <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+        <h2 className="text-base font-bold text-white uppercase tracking-wide">{companyName}</h2>
+        {cin && <p className="text-[11px] text-white/60 mt-0.5">CIN: {cin}</p>}
+        <h3 className="text-sm font-semibold text-white/80 mt-1 uppercase tracking-wide">{title}</h3>
+        <p className="text-xs text-white/60 mt-0.5">{period}</p>
       </div>
 
       {/* Table */}
       <table className="w-full text-sm">
         <thead>
-          <tr className="bg-gray-50 border-b border-gray-200">
-            <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-12">Note</th>
-            <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
-            <th className="px-4 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-40">
+          <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+            <th className="px-4 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-12">Note</th>
+            <th className="px-4 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
+            <th className="px-4 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">
               Current Year (₹)
             </th>
             {showPreviousYear && (
-              <th className="px-4 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-40">
+              <th className="px-4 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">
                 Previous Year (₹)
               </th>
             )}
@@ -72,10 +72,10 @@ export function VerticalStatementFormat({
           {sections.map((section, si) => (
             <React.Fragment key={si}>
               {/* Section heading row */}
-              <tr className="bg-gray-50/60 border-b border-gray-100">
+              <tr className="bg-[var(--cream-2)]/60 border-b border-[var(--cream)]">
                 <td className="px-4 py-2" />
                 <td
-                  className="px-4 py-2 font-bold text-gray-800 text-xs uppercase tracking-wide"
+                  className="px-4 py-2 font-bold text-[var(--ink)] text-xs uppercase tracking-wide"
                   style={{ paddingLeft: `${(section.indent || 0) * 16 + 16}px` }}
                 >
                   {section.heading}
@@ -88,21 +88,21 @@ export function VerticalStatementFormat({
               {section.items.map((item, ii) => (
                 <tr
                   key={ii}
-                  className={`border-b border-gray-100 ${
+                  className={`border-b border-[var(--cream)] ${
                     item.isTotal
-                      ? 'bg-gray-50 border-t border-gray-300'
-                      : 'hover:bg-blue-50/10 transition-colors'
+                      ? 'bg-[var(--cream-2)] border-t border-[var(--sand-2)]'
+                      : 'hover:bg-[var(--cream)]/10 transition-colors'
                   }`}
                 >
-                  <td className="px-4 py-2 text-[11px] text-gray-400">{item.noteNo || ''}</td>
+                  <td className="px-4 py-2 text-[11px] text-[var(--ink-3)]">{item.noteNo || ''}</td>
                   <td
-                    className={`px-4 py-2 text-gray-700 ${item.isBold || item.isTotal ? 'font-semibold text-gray-900' : ''}`}
+                    className={`px-4 py-2 text-[var(--ink-2)] ${item.isBold || item.isTotal ? 'font-semibold text-[var(--ink)]' : ''}`}
                     style={{ paddingLeft: `${((item.indent || 0) + (section.indent || 0)) * 16 + 16}px` }}
                   >
                     {onItemClick && !item.isTotal ? (
                       <button
                         onClick={() => onItemClick(item.label, item.noteNo)}
-                        className="text-left hover:text-blue-600 hover:underline cursor-pointer transition-colors"
+                        className="text-left hover:text-[var(--navy)] hover:underline cursor-pointer transition-colors"
                       >
                         {item.label}
                       </button>
@@ -110,7 +110,7 @@ export function VerticalStatementFormat({
                       item.label
                     )}
                   </td>
-                  <td className={`px-4 py-2 text-right font-mono text-[13px] tabular-nums ${item.isTotal ? 'font-bold text-gray-900' : 'text-gray-700'}`}>
+                  <td className={`px-4 py-2 text-right font-mono text-[13px] tabular-nums ${item.isTotal ? 'font-bold text-[var(--ink)]' : 'text-[var(--ink-2)]'}`}>
                     {item.onEdit ? (
                       <input
                         type="number"
@@ -125,14 +125,14 @@ export function VerticalStatementFormat({
                     )}
                   </td>
                   {showPreviousYear && (
-                    <td className="px-4 py-2 text-right font-mono text-[13px] tabular-nums text-gray-400">
+                    <td className="px-4 py-2 text-right font-mono text-[13px] tabular-nums text-[var(--ink-3)]">
                       {item.onPrevEdit ? (
                         <input
                           type="number"
                           value={item.prevEditValue ?? ''}
                           onChange={e => item.onPrevEdit!(e.target.value)}
                           placeholder="0"
-                          className="w-full text-right bg-gray-50 border border-gray-200 rounded px-2 py-0.5 font-mono text-[13px] tabular-nums text-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-300 focus:bg-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          className="w-full text-right bg-[var(--cream-2)] border border-[var(--sand)] rounded px-2 py-0.5 font-mono text-[13px] tabular-nums text-[var(--ink-2)] focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:bg-white [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                         />
                       ) : (
                         item.previousYear !== null ? formatIndianCurrency(item.previousYear) : '—'
@@ -148,11 +148,11 @@ export function VerticalStatementFormat({
 
       {/* Signature block */}
       {signatureBlock && (
-        <div className="flex justify-between px-10 py-8 border-t border-gray-200 mt-2">
+        <div className="flex justify-between px-10 py-8 border-t border-[var(--sand)] mt-2">
           {['Director', 'Director', 'Chartered Accountant'].map((role, ri) => (
             <div key={`${role}-${ri}`} className="text-center">
-              <div className="w-36 border-t border-gray-400 pt-1.5 mt-12">
-                <p className="text-xs text-gray-500">{role}</p>
+              <div className="w-36 border-t border-[var(--sand-2)] pt-1.5 mt-12">
+                <p className="text-xs text-[var(--ink-3)]">{role}</p>
               </div>
             </div>
           ))}

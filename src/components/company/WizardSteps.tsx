@@ -31,22 +31,22 @@ export function WizardSteps({ steps, currentStep }: WizardStepsProps) {
             
             {/* Step Node */}
             <div className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-full border-[2.5px] transition-all duration-500 ease-out
-              ${isActive ? 'border-blue-600 bg-white shadow-[0_0_0_6px_rgba(23,69,127,0.12)] scale-110'
-                : isPast ? 'border-blue-600 bg-blue-600 scale-100' 
+              ${isActive ? 'border-[var(--navy)] bg-white shadow-[0_0_0_6px_rgba(23,69,127,0.12)] scale-110'
+                : isPast ? 'border-[var(--navy)] bg-[var(--navy)] scale-100' 
                 : 'border-slate-200 bg-white scale-100'}`}
             >
                {isPast ? (
                  <Check className="w-4 h-4 text-white" strokeWidth={3} />
                ) : (
                  <div className={`w-2.5 h-2.5 rounded-full transition-all duration-500 ease-out
-                   ${isActive ? 'bg-blue-600 scale-100 opacity-100' : 'bg-slate-200 scale-50 opacity-0'}`} 
+                   ${isActive ? 'bg-[var(--navy)] scale-100 opacity-100' : 'bg-slate-200 scale-50 opacity-0'}`} 
                  />
                )}
             </div>
             
             {/* Step Label */}
             <span className={`absolute top-11 text-[11px] font-bold tracking-widest uppercase transition-all duration-300
-              ${isActive ? 'text-blue-600 translate-y-0 opacity-100' 
+              ${isActive ? 'text-[var(--navy)] translate-y-0 opacity-100' 
                 : isPast ? 'text-slate-600 translate-y-0 opacity-100' 
                 : 'text-slate-400 translate-y-1 opacity-70'}`}
             >

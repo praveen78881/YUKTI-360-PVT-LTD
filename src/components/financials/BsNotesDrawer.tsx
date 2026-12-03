@@ -63,15 +63,15 @@ export function BsNotesDrawer({ companyId, label, groups, entries, onClose, sect
       <div className="relative bg-white w-full max-w-[420px] h-full flex flex-col shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-start justify-between px-5 py-4 border-b border-gray-200 shrink-0">
+        <div className="flex items-start justify-between px-5 py-4 border-b border-[var(--sand)] shrink-0">
           <div>
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{sectionLabel} · Notes</p>
-            <h3 className="font-bold text-gray-900 text-sm mt-0.5">{label}</h3>
-            <p className="text-[11px] text-gray-400 mt-0.5">Click an account to open its ledger</p>
+            <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">{sectionLabel} · Notes</p>
+            <h3 className="font-bold text-[var(--ink)] text-sm mt-0.5">{label}</h3>
+            <p className="text-[11px] text-[var(--ink-3)] mt-0.5">Click an account to open its ledger</p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -80,20 +80,20 @@ export function BsNotesDrawer({ companyId, label, groups, entries, onClose, sect
         {/* Account table */}
         <div className="flex-1 overflow-y-auto">
           {isEmpty ? (
-            <div className="flex flex-col items-center justify-center h-40 text-gray-400 px-6 text-center">
+            <div className="flex flex-col items-center justify-center h-40 text-[var(--ink-3)] px-6 text-center">
               <p className="text-sm">No accounts posted under this head yet.</p>
-              <p className="text-[11px] mt-1 text-gray-300">
+              <p className="text-[11px] mt-1 text-[var(--sand-2)]">
                 Groups: {groups.join(' · ')}
               </p>
             </div>
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-4 py-2.5 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider">
                     Account Name
                   </th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider w-44">
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider w-44">
                     Balance (₹)
                   </th>
                 </tr>
@@ -102,7 +102,7 @@ export function BsNotesDrawer({ companyId, label, groups, entries, onClose, sect
                 {accounts.map(b => (
                   <tr
                     key={b.account_name}
-                    className="border-b border-gray-100 hover:bg-blue-50/40 transition-colors group"
+                    className="border-b border-[var(--cream)] hover:bg-[var(--cream)]/40 transition-colors group"
                   >
                     <td className="px-4 py-3">
                       <button
@@ -112,42 +112,42 @@ export function BsNotesDrawer({ companyId, label, groups, entries, onClose, sect
                             `/company/${companyId}/ledger?account=${encodeURIComponent(b.account_name)}&view=running`
                           );
                         }}
-                        className="text-blue-600 hover:text-blue-800 text-left font-medium flex items-center gap-1.5 group-hover:underline"
+                        className="text-[var(--navy)] hover:text-[var(--navy-2)] text-left font-medium flex items-center gap-1.5 group-hover:underline"
                       >
                         {b.account_name}
                         <MoveRight className="h-3 w-3 opacity-0 group-hover:opacity-60 transition-opacity shrink-0" />
                       </button>
-                      <p className="text-[10px] text-gray-400 mt-0.5">{b.account_group}</p>
+                      <p className="text-[10px] text-[var(--ink-3)] mt-0.5">{b.account_group}</p>
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums">
-                      <span className={b.balance_type === 'Dr' ? 'text-blue-700' : 'text-emerald-700'}>
+                      <span className={b.balance_type === 'Dr' ? 'text-[var(--navy-2)]' : 'text-emerald-700'}>
                         {formatIndianCurrency(b.balance)}
                       </span>
-                      <span className="text-[10px] text-gray-400 ml-1">{b.balance_type}</span>
+                      <span className="text-[10px] text-[var(--ink-3)] ml-1">{b.balance_type}</span>
                     </td>
                   </tr>
                 ))}
                 {extraRows.map((r) => (
-                  <tr key={r.name} className="border-b border-gray-100">
+                  <tr key={r.name} className="border-b border-[var(--cream)]">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-gray-800">{r.name}</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5">Derived — not a ledger account</p>
+                      <p className="font-medium text-[var(--ink)]">{r.name}</p>
+                      <p className="text-[10px] text-[var(--ink-3)] mt-0.5">Derived — not a ledger account</p>
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums">
-                      <span className={r.amount >= 0 ? 'text-emerald-700' : 'text-blue-700'}>
+                      <span className={r.amount >= 0 ? 'text-emerald-700' : 'text-[var(--navy-2)]'}>
                         {formatIndianCurrency(Math.abs(r.amount))}
                       </span>
-                      <span className="text-[10px] text-gray-400 ml-1">{r.amount >= 0 ? 'Cr' : 'Dr'}</span>
+                      <span className="text-[10px] text-[var(--ink-3)] ml-1">{r.amount >= 0 ? 'Cr' : 'Dr'}</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-gray-300 bg-gray-50">
-                  <td className="px-4 py-3 font-semibold text-gray-900 text-[13px]">
+                <tr className="border-t-2 border-[var(--sand-2)] bg-[var(--cream-2)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--ink)] text-[13px]">
                     Total — {label}
                   </td>
-                  <td className="px-4 py-3 text-right font-mono font-bold text-[13px] tabular-nums text-gray-900">
+                  <td className="px-4 py-3 text-right font-mono font-bold text-[13px] tabular-nums text-[var(--ink)]">
                     {total < 0
                       ? `(${formatIndianCurrency(Math.abs(total))})`
                       : formatIndianCurrency(total)}

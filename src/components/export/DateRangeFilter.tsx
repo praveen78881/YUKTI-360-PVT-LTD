@@ -87,21 +87,20 @@ export function DateRangeFilter({ fromDate, toDate, onDateChange, allRange }: Da
       <button
         type="button"
         onClick={() => setIsOpen(v => !v)}
-        className={`inline-flex items-center justify-center h-7 px-2.5 gap-1.5 border rounded-lg transition-colors text-xs font-medium ${
+        className={`inline-flex items-center justify-center h-[34px] px-3 gap-1.5 border rounded-[10px] transition-colors text-[13px] font-semibold ${
           isOpen || hasActiveFilter
-            ? 'border-blue-500 bg-blue-50 text-blue-600'
-            : 'border-gray-200 text-gray-500 hover:text-gray-700 hover:border-gray-300 bg-white'
+            ? 'border-[rgba(23,69,127,0.45)] bg-[rgba(23,69,127,0.10)] text-[var(--navy,#17457F)]'
+            : 'border-[rgba(23,69,127,0.25)] text-[var(--navy,#17457F)] hover:border-[rgba(23,69,127,0.45)] hover:bg-[rgba(23,69,127,0.10)] bg-[rgba(23,69,127,0.06)]'
         }`}
         title="Date Filters"
       >
-        <Calendar className="h-3.5 w-3.5" />
-        {hasActiveFilter ? 'Date Filtered' : 'Date Range'}
+        <Calendar className="h-4 w-4" />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1 w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-4 space-y-4">
+        <div className="absolute right-0 mt-1 w-80 bg-white border border-[var(--sand)] rounded-xl shadow-xl z-50 p-4 space-y-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-semibold text-gray-700">Date Range</span>
+            <span className="text-xs font-semibold text-[var(--ink-2)]">Date Range</span>
             {hasActiveFilter && (
               <button
                 type="button"
@@ -109,7 +108,7 @@ export function DateRangeFilter({ fromDate, toDate, onDateChange, allRange }: Da
                   onDateChange(fy.start, fy.end);
                   setIsOpen(false);
                 }}
-                className="text-[11px] text-blue-600 hover:underline"
+                className="text-[11px] text-[var(--navy)] hover:underline"
               >
                 Reset
               </button>
@@ -118,40 +117,25 @@ export function DateRangeFilter({ fromDate, toDate, onDateChange, allRange }: Da
 
           <div className="grid grid-cols-2 gap-3">
             <label>
-              <span className="mb-1 block text-[11px] font-semibold text-gray-500">From</span>
+              <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">From</span>
               <input
                 type="date"
                 value={fromDate}
                 onChange={e => onDateChange(e.target.value, toDate)}
-                className="h-8 w-full px-2 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                className="h-8 w-full px-2 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:border-[var(--navy)]"
               />
             </label>
             <label>
-              <span className="mb-1 block text-[11px] font-semibold text-gray-500">To</span>
+              <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">To</span>
               <input
                 type="date"
                 value={toDate}
                 onChange={e => onDateChange(fromDate, e.target.value)}
-                className="h-8 w-full px-2 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                className="h-8 w-full px-2 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:border-[var(--navy)]"
               />
             </label>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {presets.map(preset => (
-              <button
-                key={preset.label}
-                onClick={() => { 
-                  const { from, to } = preset.getRange(); 
-                  onDateChange(from, to); 
-                  setIsOpen(false);
-                }}
-                className="h-7 px-2.5 text-xs font-medium text-gray-600 border border-gray-200 hover:border-blue-300 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
-              >
-                {preset.label}
-              </button>
-            ))}
-          </div>
         </div>
       )}
     </div>

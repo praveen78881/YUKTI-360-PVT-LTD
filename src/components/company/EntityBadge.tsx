@@ -4,7 +4,7 @@ import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
 import type { EntityType } from '@/types/company';
 
 const colorMap: Record<string, string> = {
-  blue:   'bg-blue-50 text-blue-700 border-blue-100',
+  blue:   'bg-[var(--cream)] text-[var(--navy-2)] border-[var(--sand)]',
   green:  'bg-emerald-50 text-emerald-700 border-emerald-100',
   purple: 'bg-violet-50 text-violet-700 border-violet-100',
   indigo: 'bg-indigo-50 text-indigo-700 border-indigo-100',
@@ -21,7 +21,7 @@ const colorMap: Record<string, string> = {
 export function EntityBadge({ entityType }: { entityType: EntityType | string }) {
   const config = ENTITY_TYPES[entityType as EntityType];
   if (!config) return null;
-  const cls = colorMap[config.color] || 'bg-gray-100 text-gray-600 border-gray-200';
+  const cls = colorMap[config.color] || 'bg-[var(--cream)] text-[var(--ink-2)] border-[var(--sand)]';
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cls}`}>
       {config.shortLabel}

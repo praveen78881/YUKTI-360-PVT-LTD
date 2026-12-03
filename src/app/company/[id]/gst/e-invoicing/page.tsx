@@ -4,7 +4,6 @@ import { useState, useMemo } from 'react';
 import { toast } from 'sonner';
 import { ReceiptText, FileCheck2, Ban } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { EInvoiceGenerator } from '@/components/gst/EInvoiceGenerator';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { sandboxClient } from '@/lib/gst/sandbox/client';
@@ -23,7 +22,7 @@ function EInvoicingPageUnlocked() {
   const generated = useMemo(() => (companyId ? listEInvoices(companyId) : []), [companyId, tick]);
 
   if (loading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
   const gstin = (company.gst_details?.gstin || '').trim();
 
@@ -47,11 +46,9 @@ function EInvoicingPageUnlocked() {
 
   return (
     <div>
-      <PageHeader title="e-Invoicing" description="Generate IRN-registered e-Invoices via the IRP and track them" />
-
-      <div className="mb-4 flex w-fit gap-1 rounded-lg bg-gray-100 p-1">
-        <button type="button" onClick={() => setTab('generate')} className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'generate' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}><FileCheck2 className="h-4 w-4" /> Generate</button>
-        <button type="button" onClick={() => setTab('register')} className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'register' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}><ReceiptText className="h-4 w-4" /> Register ({generated.length})</button>
+      <div className="mb-4 flex w-fit gap-1 rounded-lg bg-[var(--cream)] p-1">
+        <button type="button" onClick={() => setTab('generate')} className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'generate' ? 'bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'}`}><FileCheck2 className="h-4 w-4" /> Generate</button>
+        <button type="button" onClick={() => setTab('register')} className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${tab === 'register' ? 'bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--ink-3)] hover:text-[var(--ink)]'}`}><ReceiptText className="h-4 w-4" /> Register ({generated.length})</button>
       </div>
 
       {tab === 'generate' && (
@@ -60,15 +57,15 @@ function EInvoicingPageUnlocked() {
 
       {tab === 'register' && (
         generated.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-gray-200 bg-white p-8 text-center text-sm text-gray-400">
-            No e-Invoices generated yet. Use the <button type="button" onClick={() => setTab('generate')} className="font-semibold text-blue-600 hover:underline">Generate</button> tab to create one.
+          <div className="rounded-xl border border-dashed border-[var(--sand)] bg-white p-8 text-center text-sm text-[var(--ink-3)]">
+            No e-Invoices generated yet. Use the <button type="button" onClick={() => setTab('generate')} className="font-semibold text-[var(--navy)] hover:underline">Generate</button> tab to create one.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+          <div className="overflow-hidden rounded-xl border border-[var(--sand)] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] text-sm">
-                <thead className="bg-gray-50">
-                  <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wider text-gray-500">
+                <thead className="bg-[var(--cream-2)]">
+                  <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
                     <th className="px-3 py-2.5 text-left font-semibold">IRN</th>
                     <th className="px-3 py-2.5 text-left font-semibold">Ack No.</th>
                     <th className="px-3 py-2.5 text-left font-semibold">Doc No.</th>
@@ -80,19 +77,19 @@ function EInvoicingPageUnlocked() {
                 </thead>
                 <tbody>
                   {generated.map((b) => (
-                    <tr key={b.irn} className="border-b border-gray-100 hover:bg-gray-50">
-                      <td className="px-3 py-2 max-w-[220px] truncate font-mono text-[11px] text-gray-700" title={b.irn}>{b.irn}</td>
-                      <td className="px-3 py-2 font-mono text-xs text-gray-500">{b.ackNo || '—'}</td>
+                    <tr key={b.irn} className="border-b border-[var(--cream)] hover:bg-[var(--cream-2)]">
+                      <td className="px-3 py-2 max-w-[220px] truncate font-mono text-[11px] text-[var(--ink-2)]" title={b.irn}>{b.irn}</td>
+                      <td className="px-3 py-2 font-mono text-xs text-[var(--ink-3)]">{b.ackNo || '—'}</td>
                       <td className="px-3 py-2">{b.docNo}</td>
                       <td className="px-3 py-2 max-w-[180px] truncate" title={`${b.buyerName} · ${b.buyerGstin}`}>{b.buyerName || b.buyerGstin}</td>
                       <td className="px-3 py-2 text-right font-mono tabular-nums">{formatIndianCurrency(b.totInvVal)}</td>
                       <td className="px-3 py-2 text-center">
-                        <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${b.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-500'}`}>{b.status === 'active' ? 'Active' : 'Cancelled'}</span>
+                        <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ${b.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-[var(--sand)] text-[var(--ink-3)]'}`}>{b.status === 'active' ? 'Active' : 'Cancelled'}</span>
                       </td>
                       <td className="px-3 py-2 text-center">
                         {b.status === 'active' ? (
                           <button type="button" onClick={() => cancelInvoice(b)} className="inline-flex items-center gap-1 rounded border border-red-200 bg-white px-2 py-0.5 text-[11px] font-medium text-red-500 hover:bg-red-50"><Ban className="h-3 w-3" /> Cancel</button>
-                        ) : <span className="text-[11px] text-gray-300">—</span>}
+                        ) : <span className="text-[11px] text-[var(--sand-2)]">—</span>}
                       </td>
                     </tr>
                   ))}

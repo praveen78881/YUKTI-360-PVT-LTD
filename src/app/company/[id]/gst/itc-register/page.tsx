@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
@@ -84,7 +83,7 @@ export default function ITCRegisterPage() {
   const itcRows = useMemo(() => computeITCFromPurchases(purchases), [purchases]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -142,60 +141,58 @@ export default function ITCRegisterPage() {
       value={val}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="h-7 w-full rounded border border-gray-300 px-2 text-xs focus:border-blue-400 focus:outline-none"
+      className="h-7 w-full rounded border border-[var(--sand-2)] px-2 text-xs focus:border-[var(--navy)] focus:outline-none"
     />
   );
 
   return (
     <div>
-      <PageHeader title="ITC Register" description="Input Tax Credit register — all GST credits from purchases">
-        <div className="flex items-center gap-2">
-          <select value={selMonth} onChange={(e) => setSelMonth(Number(e.target.value))}
-            className="rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-            {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
-          </select>
-          <select value={selYear} onChange={(e) => setSelYear(Number(e.target.value))}
-            className="rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
-            {Array.from({ length: 6 }, (_, i) => now.getFullYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-          <ExportButtons title="ITC Register" companyName={company.name} entityType={entityLabel} dateRange={`${MONTHS[selMonth]} ${selYear}`} columns={columns} data={data} />
-        </div>
-      </PageHeader>
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <select value={selMonth} onChange={(e) => setSelMonth(Number(e.target.value))}
+          className="rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+          {MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}
+        </select>
+        <select value={selYear} onChange={(e) => setSelYear(Number(e.target.value))}
+          className="rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
+          {Array.from({ length: 6 }, (_, i) => now.getFullYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+        <ExportButtons title="ITC Register" companyName={company.name} entityType={entityLabel} dateRange={`${MONTHS[selMonth]} ${selYear}`} columns={columns} data={data} />
+      </div>
 
       {itcRows.length > 0 && (
-        <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-lg border border-gray-200 bg-white px-4 py-2">
+        <div className="mb-3 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-lg border border-[var(--sand)] bg-white px-4 py-2">
           {[
             { l: 'CGST', v: totalCGST }, { l: 'SGST', v: totalSGST }, { l: 'IGST', v: totalIGST },
           ].map((c) => (
             <span key={c.l} className="inline-flex items-baseline gap-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">{c.l}</span>
-              <span className="font-mono text-sm text-gray-700">{formatIndianCurrency(c.v)}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{c.l}</span>
+              <span className="font-mono text-sm text-[var(--ink-2)]">{formatIndianCurrency(c.v)}</span>
             </span>
           ))}
           <span className="ml-auto inline-flex items-baseline gap-1.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Total ITC</span>
-            <span className="font-mono text-sm font-bold text-gray-900">{formatIndianCurrency(totalITC)}</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Total ITC</span>
+            <span className="font-mono text-sm font-bold text-[var(--ink)]">{formatIndianCurrency(totalITC)}</span>
           </span>
         </div>
       )}
 
       {purchases.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No ITC records found. Create purchase invoices in the GST Invoice Portal with ITC-eligible status.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No ITC records found. Create purchase invoices in the GST Invoice Portal with ITC-eligible status.</p>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">{company.name} | GSTIN: {company.gst_details?.gstin || '—'}</p>
-            <h3 className="text-sm font-bold text-gray-900">Input Tax Credit (ITC) Register</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{MONTHS[selMonth]} {selYear}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 font-semibold uppercase tracking-wider">{company.name} | GSTIN: {company.gst_details?.gstin || '—'}</p>
+            <h3 className="text-sm font-bold text-white">Input Tax Credit (ITC) Register</h3>
+            <p className="text-xs text-white/60 mt-0.5">{MONTHS[selMonth]} {selYear}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0">
-                <tr className="bg-gray-50 border-b border-gray-200">
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                   {columns.map((col) => (
-                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
+                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
                   ))}
                 </tr>
               </thead>
@@ -210,10 +207,10 @@ export default function ITCRegisterPage() {
                   const isEditing = editingId === p.id;
                   return (
                     <>
-                      <tr key={p.id} onContextMenu={(e) => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, p }); }} className={`cursor-context-menu border-b border-gray-100 ${isEditing ? 'bg-green-50' : 'hover:bg-gray-50'}`}>
-                        <td className="px-3 py-2 text-xs text-gray-400">{i + 1}</td>
+                      <tr key={p.id} onContextMenu={(e) => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, p }); }} className={`cursor-context-menu border-b border-[var(--cream)] ${isEditing ? 'bg-green-50' : 'hover:bg-[var(--cream-2)]'}`}>
+                        <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{i + 1}</td>
                         <td className="px-3 py-1.5 whitespace-nowrap text-sm">{p.invoice_date}</td>
-                        <td className="px-3 py-2 font-medium text-gray-900 text-sm">{p.vendor_name || '—'}</td>
+                        <td className="px-3 py-2 font-medium text-[var(--ink)] text-sm">{p.vendor_name || '—'}</td>
                         <td className="px-3 py-2 font-mono text-xs">{p.vendor_gstin || '—'}</td>
                         <td className="px-3 py-2 text-sm">{invoiceNo}</td>
                         <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{cgst > 0 ? formatIndianCurrency(cgst) : '—'}</td>
@@ -236,35 +233,35 @@ export default function ITCRegisterPage() {
                             <div className="border border-dashed border-green-300 rounded-xl p-4">
                               <div className="flex items-center justify-between mb-3">
                                 <span className="text-xs font-semibold text-green-700">Edit Purchase Invoice</span>
-                                <span className="text-[10px] text-gray-400">Journal entries are not affected</span>
+                                <span className="text-[10px] text-[var(--ink-3)]">Journal entries are not affected</span>
                               </div>
                               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Supplier Name</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Supplier Name</label>
                                   {inp(editForm.vendor_name, (v) => setEditForm({ ...editForm, vendor_name: v }), 'ABC Pvt Ltd')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Supplier GSTIN</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Supplier GSTIN</label>
                                   {inp(editForm.vendor_gstin, (v) => setEditForm({ ...editForm, vendor_gstin: v.toUpperCase() }), '29AAAAA0000A1Z5')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Invoice No. (Supplier's)</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Invoice No. (Supplier's)</label>
                                   {inp(editForm.vendor_invoice_no, (v) => setEditForm({ ...editForm, vendor_invoice_no: v }), 'INV-001')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Invoice Date</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Invoice Date</label>
                                   {inp(editForm.invoice_date, (v) => setEditForm({ ...editForm, invoice_date: v }), 'YYYY-MM-DD', 'date')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Place of Supply</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Place of Supply</label>
                                   {inp(editForm.place_of_supply_state, (v) => setEditForm({ ...editForm, place_of_supply_state: v }), '29 – Karnataka')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Supply Type</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Supply Type</label>
                                   <select
                                     value={editForm.supply_type}
                                     onChange={(e) => setEditForm({ ...editForm, supply_type: e.target.value })}
-                                    className="h-7 w-full rounded border border-gray-300 px-2 text-xs focus:border-blue-400 focus:outline-none"
+                                    className="h-7 w-full rounded border border-[var(--sand-2)] px-2 text-xs focus:border-[var(--navy)] focus:outline-none"
                                   >
                                     <option value="INTRA">INTRA (CGST + SGST)</option>
                                     <option value="INTER">INTER (IGST)</option>
@@ -275,11 +272,11 @@ export default function ITCRegisterPage() {
                                   </select>
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">Taxable Value (₹)</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">Taxable Value (₹)</label>
                                   {inp(editForm.taxable_value, (v) => setEditForm({ ...editForm, taxable_value: v }), '0', 'number')}
                                 </div>
                                 <div>
-                                  <label className="block text-[11px] text-gray-500 mb-0.5">GST Rate (%)</label>
+                                  <label className="block text-[11px] text-[var(--ink-3)] mb-0.5">GST Rate (%)</label>
                                   {inp(editForm.gst_rate, (v) => setEditForm({ ...editForm, gst_rate: v }), '18', 'number')}
                                 </div>
                               </div>
@@ -291,9 +288,9 @@ export default function ITCRegisterPage() {
                                     onChange={(e) => setEditForm({ ...editForm, itc_eligible: e.target.checked })}
                                     className="rounded"
                                   />
-                                  <span className="text-xs font-medium text-gray-700">ITC Eligible</span>
+                                  <span className="text-xs font-medium text-[var(--ink-2)]">ITC Eligible</span>
                                 </label>
-                                <p className="text-[10px] text-gray-400">Uncheck to mark as blocked u/s 17(5)</p>
+                                <p className="text-[10px] text-[var(--ink-3)]">Uncheck to mark as blocked u/s 17(5)</p>
                               </div>
                               <div className="mt-3 flex gap-2">
                                 <button
@@ -306,7 +303,7 @@ export default function ITCRegisterPage() {
                                 <button
                                   type="button"
                                   onClick={() => { setEditingId(null); setEditForm(null); }}
-                                  className="px-4 py-1.5 bg-white text-gray-600 text-xs font-medium rounded-lg border border-gray-200 hover:bg-gray-50"
+                                  className="px-4 py-1.5 bg-white text-[var(--ink-2)] text-xs font-medium rounded-lg border border-[var(--sand)] hover:bg-[var(--cream-2)]"
                                 >
                                   Cancel
                                 </button>
@@ -320,7 +317,7 @@ export default function ITCRegisterPage() {
                 })}
               </tbody>
               <tfoot>
-                <tr className="bg-gray-50 border-t-2 border-gray-300 font-bold">
+                <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)] font-bold">
                   <td className="px-3 py-2" colSpan={5}>Total</td>
                   <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(totalCGST)}</td>
                   <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(totalSGST)}</td>
@@ -335,8 +332,8 @@ export default function ITCRegisterPage() {
       )}
 
       {ctx && (
-        <div className="fixed z-50 min-w-[140px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
-          <button type="button" onClick={() => { handleEdit(ctx.p); setCtx(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-medium text-gray-700 hover:bg-gray-50">✎ Edit</button>
+        <div className="fixed z-50 min-w-[140px] rounded-lg border border-[var(--sand)] bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
+          <button type="button" onClick={() => { handleEdit(ctx.p); setCtx(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--cream-2)]">✎ Edit</button>
           <button type="button" onClick={() => { handleDelete(ctx.p); setCtx(null); }} className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-medium text-red-600 hover:bg-red-50">× Delete</button>
         </div>
       )}

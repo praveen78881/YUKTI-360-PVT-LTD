@@ -43,7 +43,7 @@ const blankItem = (): Item => ({ productName: '', hsnCode: '', quantity: '1', qt
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="mb-0.5 block text-[11px] font-medium text-gray-500">{label}</label>
+      <label className="mb-0.5 block text-[11px] font-medium text-[var(--ink-3)]">{label}</label>
       {children}
     </div>
   );
@@ -51,13 +51,13 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function In({ value, onChange, placeholder, right, readOnly }: { value: string; onChange: (v: string) => void; placeholder?: string; right?: boolean; readOnly?: boolean }) {
   return (
     <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} readOnly={readOnly}
-      className={`w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 ${right ? 'text-right font-mono' : ''} ${readOnly ? 'bg-gray-50 text-gray-500' : ''}`} />
+      className={`w-full rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)] ${right ? 'text-right font-mono' : ''} ${readOnly ? 'bg-[var(--cream-2)] text-[var(--ink-3)]' : ''}`} />
   );
 }
 function Sel({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { v: string; l: string }[] }) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none">
+      className="w-full rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none">
       {options.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
     </select>
   );
@@ -241,8 +241,8 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
   }
   if (connecting && !connected) {
     return (
-      <div className="flex items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white py-12 text-sm text-gray-500">
-        <Loader2 className="h-5 w-5 animate-spin text-blue-600" /> Preparing the e-Way Bill portal…
+      <div className="flex items-center justify-center gap-3 rounded-xl border border-[var(--sand)] bg-white py-12 text-sm text-[var(--ink-3)]">
+        <Loader2 className="h-5 w-5 animate-spin text-[var(--navy)]" /> Preparing the e-Way Bill portal…
       </div>
     );
   }
@@ -252,10 +252,10 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
         <div className="flex items-center gap-2 text-sm font-semibold text-red-800"><AlertTriangle className="h-4 w-4" /> e-Way Bill portal unavailable</div>
         <p className="mt-1 text-xs text-red-700">{connError || 'Could not connect. Check your e-Way Bill credentials in Settings.'}</p>
         <div className="mt-3 flex gap-2">
-          <button type="button" onClick={doConnect} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">
+          <button type="button" onClick={doConnect} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--navy-2)]">
             <RefreshCw className="h-3.5 w-3.5" /> Retry
           </button>
-          <Link to={settingsPath} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50">
+          <Link to={settingsPath} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">
             <Settings className="h-3.5 w-3.5" /> Open Settings
           </Link>
         </div>
@@ -289,7 +289,7 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
           <div className="flex gap-1.5">
             <In value={toGstin} onChange={(v) => setToGstin(v.toUpperCase())} placeholder="33ABKCS2033B1ZW" />
             <button type="button" onClick={lookupRecipient} disabled={lookingUp} title="Look up recipient"
-              className="shrink-0 rounded-lg border border-gray-200 px-2 text-gray-500 hover:bg-gray-50 disabled:opacity-50">
+              className="shrink-0 rounded-lg border border-[var(--sand)] px-2 text-[var(--ink-3)] hover:bg-[var(--cream-2)] disabled:opacity-50">
               {lookingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
             </button>
           </div>
@@ -304,15 +304,15 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
       </Section>
 
       {/* Items */}
-      <div className="rounded-xl border border-gray-200 bg-white p-4">
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
         <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Items {interState ? '· Inter-state (IGST)' : '· Intra-state (CGST+SGST)'}</p>
-          <button type="button" onClick={addItem} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"><Plus className="h-3.5 w-3.5" /> Add item</button>
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-3)]">Items {interState ? '· Inter-state (IGST)' : '· Intra-state (CGST+SGST)'}</p>
+          <button type="button" onClick={addItem} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--navy)] hover:text-[var(--navy-2)]"><Plus className="h-3.5 w-3.5" /> Add item</button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
             <thead>
-              <tr className="text-[10px] uppercase tracking-wider text-gray-400">
+              <tr className="text-[10px] uppercase tracking-wider text-[var(--ink-3)]">
                 <th className="px-1 py-1 text-left font-semibold">Product</th>
                 <th className="px-1 py-1 text-left font-semibold">HSN</th>
                 <th className="px-1 py-1 text-right font-semibold">Qty</th>
@@ -332,7 +332,7 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
                   <td className="px-1 py-1 w-28"><In value={it.taxableAmount} onChange={(v) => setItem(i, { taxableAmount: v })} right /></td>
                   <td className="px-1 py-1 w-16"><In value={it.rate} onChange={(v) => setItem(i, { rate: v })} right /></td>
                   <td className="px-1 py-1 w-8 text-center">
-                    <button type="button" onClick={() => removeItem(i)} className="text-gray-300 hover:text-red-500"><Trash2 className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => removeItem(i)} className="text-[var(--sand-2)] hover:text-red-500"><Trash2 className="h-4 w-4" /></button>
                   </td>
                 </tr>
               ))}
@@ -344,9 +344,9 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
             { l: 'Taxable', v: totals.taxable }, { l: 'IGST', v: totals.igst }, { l: 'CGST', v: totals.cgst },
             { l: 'SGST', v: totals.sgst }, { l: 'Cess', v: totals.cess }, { l: 'Invoice total', v: totals.totInv },
           ].map((c) => (
-            <div key={c.l} className="rounded-lg bg-gray-50 px-2.5 py-1.5">
-              <p className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">{c.l}</p>
-              <p className="font-mono text-xs font-bold text-gray-800">{formatIndianCurrency(c.v)}</p>
+            <div key={c.l} className="rounded-lg bg-[var(--cream-2)] px-2.5 py-1.5">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{c.l}</p>
+              <p className="font-mono text-xs font-bold text-[var(--ink)]">{formatIndianCurrency(c.v)}</p>
             </div>
           ))}
         </div>
@@ -365,7 +365,7 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
           className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
           {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileCheck2 className="h-4 w-4" />} Generate e-Way Bill
         </button>
-        <span className="text-xs text-gray-400">Invoice total {formatIndianCurrency(totals.totInv)}</span>
+        <span className="text-xs text-[var(--ink-3)]">Invoice total {formatIndianCurrency(totals.totInv)}</span>
       </div>
 
       {result && (
@@ -373,9 +373,9 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
           <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
             <div className="flex items-center gap-2 text-sm font-bold text-emerald-800"><FileCheck2 className="h-5 w-5" /> e-Way Bill generated</div>
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">EWB Number</p><p className="font-mono text-lg font-bold text-gray-900">{result.ewbNo}</p></div>
-              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Generated</p><p className="text-sm text-gray-800">{result.ewbDate || '—'}</p></div>
-              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">Valid upto</p><p className="text-sm text-gray-800">{result.validUpto || '—'}</p></div>
+              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">EWB Number</p><p className="font-mono text-lg font-bold text-[var(--ink)]">{result.ewbNo}</p></div>
+              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Generated</p><p className="text-sm text-[var(--ink)]">{result.ewbDate || '—'}</p></div>
+              <div><p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Valid upto</p><p className="text-sm text-[var(--ink)]">{result.validUpto || '—'}</p></div>
             </div>
             <p className="mt-2 text-xs text-emerald-700">Saved to the Register tab.</p>
           </div>
@@ -392,8 +392,8 @@ export function EwayBillGenerator({ onGenerated }: { onGenerated?: () => void })
 
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
-      <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500">{icon}{title}</p>
+    <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
+      <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--ink-3)]">{icon}{title}</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{children}</div>
     </div>
   );
@@ -401,13 +401,13 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 
 function SetupCard({ title, body, to }: { title: string; body: string; to: string }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-8 text-center">
-      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+    <div className="rounded-xl border border-[var(--sand)] bg-white p-8 text-center">
+      <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--cream)] text-[var(--navy)]">
         <Settings className="h-5 w-5" />
       </div>
-      <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-      <p className="mx-auto mt-1 max-w-md text-xs text-gray-500">{body}</p>
-      <Link to={to} className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+      <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
+      <p className="mx-auto mt-1 max-w-md text-xs text-[var(--ink-3)]">{body}</p>
+      <Link to={to} className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)]">
         <Settings className="h-4 w-4" /> Open Settings
       </Link>
     </div>

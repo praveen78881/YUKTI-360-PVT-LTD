@@ -26,11 +26,11 @@ export function GstConnectButton({ className = '' }: { className?: string }) {
   const dot =
     st.state === 'active' ? (expiringSoon ? 'bg-amber-500' : 'bg-emerald-500')
     : st.state === 'expired' ? 'bg-red-500'
-    : 'bg-gray-300';
+    : 'bg-[var(--sand)]';
   const pillText =
     st.state === 'active' ? (expiringSoon ? 'text-amber-700' : 'text-emerald-700')
     : st.state === 'expired' ? 'text-red-600'
-    : 'text-gray-500';
+    : 'text-[var(--ink-3)]';
 
   const onConnect = async () => {
     setWorking(true);
@@ -46,7 +46,7 @@ export function GstConnectButton({ className = '' }: { className?: string }) {
       {/* Environment indicator — sits with the session state */}
       <GstEnvBadge />
       {/* Status pill */}
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-semibold shadow-sm">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sand)] bg-white px-2.5 py-1 text-[11px] font-semibold shadow-sm">
         <span className={`h-2 w-2 rounded-full ${dot} ${st.state === 'active' ? 'animate-pulse' : ''}`} />
         <span className={pillText}>
           {st.state === 'active' ? `${st.label}${expiringSoon ? ' · expiring soon' : ''}`
@@ -61,7 +61,7 @@ export function GstConnectButton({ className = '' }: { className?: string }) {
           type="button"
           onClick={onLogout}
           disabled={working}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-50 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] transition-colors hover:bg-[var(--cream-2)] disabled:opacity-60"
         >
           {working ? 'Working…' : 'Logout'}
         </button>
@@ -70,7 +70,7 @@ export function GstConnectButton({ className = '' }: { className?: string }) {
           type="button"
           onClick={onConnect}
           disabled={working}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[var(--navy-2)] hover:shadow disabled:opacity-60"
         >
           {working ? (
             <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />

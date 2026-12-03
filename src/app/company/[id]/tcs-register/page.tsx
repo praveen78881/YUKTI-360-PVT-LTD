@@ -4,7 +4,6 @@ import { useState, useMemo } from 'react';
 import { Plus } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { ManualEntryDialog } from '@/components/entries/ManualEntryDialog';
@@ -31,7 +30,7 @@ export default function TCSRegisterPage() {
   const tcsRows = useMemo(() => computeTCSRegister(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -59,66 +58,64 @@ export default function TCSRegisterPage() {
 
   return (
     <div>
-      <PageHeader title="TCS Register" description="Tax Collected at Source — register of all TCS collections">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <div className="flex items-center gap-2">
-            <button onClick={() => setShowNewEntry(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-              <Plus className="h-3.5 w-3.5" /> New Entry
-            </button>
-            <ExportButtons title="TCS Register" companyName={company!.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
-          </div>
         </div>
-      </PageHeader>
+        <button onClick={() => setShowNewEntry(true)} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors">
+          <Plus className="h-3.5 w-3.5" /> New Entry
+        </button>
+        <ExportButtons title="TCS Register" companyName={company!.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
+      </div>
 
       {!loading && tcsRows.length > 0 && (
         <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Total TCS Collected</p>
-            <p className="text-lg font-bold font-mono text-blue-700">{formatIndianCurrency(totalTCS)}</p>
-            <p className="text-xs text-gray-500 mt-1">on {formatIndianCurrency(totalSales)} sales</p>
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Total TCS Collected</p>
+            <p className="text-lg font-bold font-mono text-[var(--navy-2)]">{formatIndianCurrency(totalTCS)}</p>
+            <p className="text-xs text-[var(--ink-3)] mt-1">on {formatIndianCurrency(totalSales)} sales</p>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">TCS Deposited</p>
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">TCS Deposited</p>
             <p className="text-lg font-bold font-mono text-green-700">{formatIndianCurrency(totalDeposited)}</p>
-            <p className="text-xs text-gray-500 mt-1">{deposited.length} transaction{deposited.length !== 1 ? 's' : ''}</p>
+            <p className="text-xs text-[var(--ink-3)] mt-1">{deposited.length} transaction{deposited.length !== 1 ? 's' : ''}</p>
           </div>
           <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">TCS Pending Deposit</p>
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">TCS Pending Deposit</p>
             <p className="text-lg font-bold font-mono text-yellow-700">{formatIndianCurrency(totalPending)}</p>
-            <p className="text-xs text-gray-500 mt-1">{pending.length} transaction{pending.length !== 1 ? 's' : ''}</p>
+            <p className="text-xs text-[var(--ink-3)] mt-1">{pending.length} transaction{pending.length !== 1 ? 's' : ''}</p>
           </div>
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : tcsRows.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No TCS collections found. Create journal entries with TCS payable accounts (under Duties & Taxes) to populate this register.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No TCS collections found. Create journal entries with TCS payable accounts (under Duties & Taxes) to populate this register.</p>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company!.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">TCS Register</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company!.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">TCS Register</h3>
+            <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0">
-                <tr className="bg-gray-50 border-b border-gray-200">
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                   {columns.map(col => (
-                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
+                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider whitespace-nowrap ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {tcsRows.map((r, i) => (
-                  <tr key={`${r.date}-${r.buyerName}-${i}`} className="border-b border-gray-100">
-                    <td className="px-3 py-2 text-xs text-gray-400">{i + 1}</td>
+                  <tr key={`${r.date}-${r.buyerName}-${i}`} className="border-b border-[var(--cream)]">
+                    <td className="px-3 py-2 text-xs text-[var(--ink-3)]">{i + 1}</td>
                     <td className="px-3 py-1.5 whitespace-nowrap">{r.date}</td>
-                    <td className="px-3 py-2 font-medium text-gray-900">{r.buyerName || '—'}</td>
+                    <td className="px-3 py-2 font-medium text-[var(--ink)]">{r.buyerName || '—'}</td>
                     <td className="px-3 py-2 font-mono text-xs">{r.pan || '—'}</td>
                     <td className="px-3 py-2">{r.section || '—'}</td>
                     <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{formatIndianCurrency(r.saleAmount)}</td>
@@ -127,7 +124,7 @@ export default function TCSRegisterPage() {
                     <td className="px-3 py-2">
                       <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${
                         r.status === 'deposited' ? 'bg-green-100 text-green-700' :
-                        r.status === 'collected' ? 'bg-blue-100 text-blue-700' :
+                        r.status === 'collected' ? 'bg-[var(--cream)] text-[var(--navy-2)]' :
                         'bg-yellow-100 text-yellow-700'
                       }`}>
                         {r.status.charAt(0).toUpperCase() + r.status.slice(1)}
@@ -137,7 +134,7 @@ export default function TCSRegisterPage() {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="bg-gray-50 border-t-2 border-gray-300 font-bold">
+                <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)] font-bold">
                   <td className="px-3 py-2" colSpan={5}>Total</td>
                   <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(totalSales)}</td>
                   <td className="px-3 py-2" />

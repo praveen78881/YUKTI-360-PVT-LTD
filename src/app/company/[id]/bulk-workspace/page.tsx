@@ -51,14 +51,14 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white rounded-t-2xl z-10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--cream)] sticky top-0 bg-white rounded-t-2xl z-10">
           <div className="flex items-center gap-2">
-            <Info className="h-4 w-4 text-blue-600" />
-            <span className="text-sm font-bold text-gray-900">How to Import Your Bank Statement</span>
+            <Info className="h-4 w-4 text-[var(--navy)]" />
+            <span className="text-sm font-bold text-[var(--ink)]">How to Import Your Bank Statement</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -67,13 +67,13 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
         {/* Body */}
         <div className="px-6 py-5 space-y-5">
           {/* Direct upload note */}
-          <div className="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3">
-            <p className="text-sm font-semibold text-blue-900 mb-1">📂 Direct Upload — Works for most banks</p>
-            <p className="text-sm text-blue-800 leading-relaxed">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-sm font-semibold text-[var(--navy-2)] mb-1">📂 Direct Upload — Works for most banks</p>
+            <p className="text-sm text-[var(--navy-2)] leading-relaxed">
               Our software recognises <strong>every type of Excel / CSV bank statement</strong> automatically.
               Simply download your statement from net banking and upload it directly — no changes needed!
             </p>
-            <p className="text-sm text-blue-700 mt-2 leading-relaxed">
+            <p className="text-sm text-[var(--navy-2)] mt-2 leading-relaxed">
               Even if the file has extra bank details at the top or footnotes at the bottom —
               <strong> that&apos;s fine, we auto-detect and skip them.</strong>
             </p>
@@ -81,7 +81,7 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
 
           {/* Cleanup steps */}
           <div>
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">
+            <p className="text-xs font-bold text-[var(--ink-3)] uppercase tracking-wider mb-3">
               If your file is not being accepted, clean it up:
             </p>
             <ol className="space-y-2.5">
@@ -92,23 +92,23 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
                 { n: 4, text: <>Save and upload — only the transaction rows should remain below the header row.</> },
               ].map(({ n, text }) => (
                 <li key={n} className="flex gap-3">
-                  <span className="shrink-0 w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
-                  <span className="text-sm text-gray-700">{text}</span>
+                  <span className="shrink-0 w-5 h-5 rounded-full bg-[var(--navy)] text-white text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
+                  <span className="text-sm text-[var(--ink-2)]">{text}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           {/* Sample downloads */}
-          <div className="border-t border-gray-100 pt-4">
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+          <div className="border-t border-[var(--cream)] pt-4">
+            <p className="text-xs font-bold text-[var(--ink-3)] uppercase tracking-wider mb-2">
               Still not working? Use one of our sample templates:
             </p>
             <div className="flex flex-wrap gap-2">
               <a
                 href="/sample-bank-statement-1.csv"
                 download="Yukti360-Sample-Bank-Statement.csv"
-                className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-blue-300 text-blue-700 rounded-lg hover:bg-blue-50 font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-[var(--sand-2)] text-[var(--navy-2)] rounded-lg hover:bg-[var(--cream)] font-medium transition-colors shadow-sm"
               >
                 <Download className="h-3.5 w-3.5" />
                 Sample Format 1 (.csv)
@@ -122,7 +122,7 @@ function HowToImportModal({ onClose }: { onClose: () => void }) {
                 Sample Format 2 (.xls)
               </a>
             </div>
-            <p className="text-[11px] text-gray-400 mt-1.5">
+            <p className="text-[11px] text-[var(--ink-3)] mt-1.5">
               Fill in your transactions following the same column structure, then upload.
             </p>
           </div>
@@ -233,23 +233,23 @@ export default function BulkWorkspacePage() {
   const isEmpty = transactions.length === 0;
 
   return (
-    <div className="flex flex-col h-full min-h-0 bg-gray-50">
+    <div className="flex flex-col h-full min-h-0 bg-[var(--cream-2)]">
       {/* How to import modal */}
       {showHowTo && <HowToImportModal onClose={() => setShowHowTo(false)} />}
 
       {/* Header */}
       {isEmpty ? (
-        <div className="bg-white border-b border-gray-200 px-6 py-4 shrink-0">
+        <div className="bg-white border-b border-[var(--sand)] px-6 py-4 shrink-0">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-lg font-bold text-gray-900">Bulk Workspace</h1>
-              <p className="text-sm text-gray-500 mt-0.5">
+              <h1 className="text-lg font-bold text-[var(--ink)]">Bulk Workspace</h1>
+              <p className="text-sm text-[var(--ink-3)] mt-0.5">
                 {company.name} · FY {fy} · Bank statement importer
               </p>
             </div>
             <button
               onClick={() => setShowHowTo(true)}
-              className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-1.5 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 text-xs font-semibold text-[var(--navy)] hover:text-[var(--navy-2)] bg-[var(--cream)] hover:bg-[var(--cream)] border border-[var(--sand)] px-3 py-1.5 rounded-lg transition-colors"
             >
               <HelpCircle className="h-3.5 w-3.5" />
               How to import?
@@ -257,11 +257,11 @@ export default function BulkWorkspacePage() {
           </div>
         </div>
       ) : (
-        <div className="bg-white border-b border-gray-200 px-4 py-2 shrink-0">
+        <div className="bg-white border-b border-[var(--sand)] px-4 py-2 shrink-0">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-sm font-bold text-gray-900">Bulk Importer</h1>
-              <div className="h-4 w-px bg-gray-300" />
+              <h1 className="text-sm font-bold text-[var(--ink)]">Bulk Importer</h1>
+              <div className="h-4 w-px bg-[var(--sand)]" />
               <div className="flex-1 min-w-[200px] max-w-[300px]">
                 <BulkProgressBar progress={progress} compact />
               </div>
@@ -278,21 +278,21 @@ export default function BulkWorkspacePage() {
               )}
               <button
                 onClick={() => setShowHowTo(true)}
-                className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded transition-colors"
+                className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--navy)] hover:text-[var(--navy-2)] bg-[var(--cream)] hover:bg-[var(--cream)] border border-[var(--sand)] px-2.5 py-1.5 rounded transition-colors"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
                 How to import?
               </button>
               <button
                 onClick={refresh}
-                className="p-1.5 text-gray-500 hover:bg-gray-100 rounded transition-colors"
+                className="p-1.5 text-[var(--ink-3)] hover:bg-[var(--cream)] rounded transition-colors"
                 title="Refresh"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => setModal('import')}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors font-medium"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] bg-[var(--navy)] text-white rounded hover:bg-[var(--navy-2)] transition-colors font-medium"
               >
                 <Upload className="h-3.5 w-3.5" />
                 Import CSV
@@ -306,40 +306,40 @@ export default function BulkWorkspacePage() {
       {isEmpty ? (
         <div className="flex-1 flex items-center justify-center py-12">
           <div className="text-center max-w-lg w-full px-4">
-            <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Upload className="h-8 w-8 text-blue-600" />
+            <div className="w-16 h-16 bg-[var(--cream)] rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Upload className="h-8 w-8 text-[var(--navy)]" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">
+            <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
               Start with a Bank Statement
             </h2>
-            <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+            <p className="text-[var(--ink-3)] text-sm mb-6 leading-relaxed">
               Upload your client&apos;s bank statement (CSV or Excel). The system automatically
               parses every row into suspense, then you classify them into ledger accounts —
               manually or using the AI assistant.
             </p>
             <button
               onClick={() => setModal('import')}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium mb-6"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[var(--navy)] rounded-lg hover:bg-white/90 transition-colors font-medium mb-6"
             >
               <Upload className="h-4 w-4" />
               Import Bank Statement
             </button>
 
             {/* Quick instructions card */}
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-left mb-4">
-              <p className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">Before you upload</p>
-              <ul className="space-y-1.5 text-sm text-blue-700">
-                <li className="flex gap-2"><span className="text-blue-400 mt-0.5">•</span><span>Our software recognises <strong>every bank&apos;s Excel/CSV format</strong> automatically.</span></li>
-                <li className="flex gap-2"><span className="text-blue-400 mt-0.5">•</span><span>If not accepted: ensure <strong>Row 1 has column headers</strong> (Date, Description, Debit, Credit).</span></li>
-                <li className="flex gap-2"><span className="text-blue-400 mt-0.5">•</span><span>Remove unnecessary bank info at the top and footnotes at the bottom.</span></li>
+            <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl p-4 text-left mb-4">
+              <p className="text-xs font-bold text-[var(--navy-2)] uppercase tracking-wider mb-2">Before you upload</p>
+              <ul className="space-y-1.5 text-sm text-[var(--navy-2)]">
+                <li className="flex gap-2"><span className="text-[var(--slate-blue)] mt-0.5">•</span><span>Our software recognises <strong>every bank&apos;s Excel/CSV format</strong> automatically.</span></li>
+                <li className="flex gap-2"><span className="text-[var(--slate-blue)] mt-0.5">•</span><span>If not accepted: ensure <strong>Row 1 has column headers</strong> (Date, Description, Debit, Credit).</span></li>
+                <li className="flex gap-2"><span className="text-[var(--slate-blue)] mt-0.5">•</span><span>Remove unnecessary bank info at the top and footnotes at the bottom.</span></li>
               </ul>
-              <div className="mt-3 pt-3 border-t border-blue-100">
-                <p className="text-xs text-blue-600 font-semibold mb-2">Still not working? Download a sample template:</p>
+              <div className="mt-3 pt-3 border-t border-[var(--sand)]">
+                <p className="text-xs text-[var(--navy)] font-semibold mb-2">Still not working? Download a sample template:</p>
                 <div className="flex flex-wrap gap-2">
                   <a
                     href="/sample-bank-statement-1.csv"
                     download="Yukti360-Sample-Bank-Statement.csv"
-                    className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-blue-300 text-blue-700 rounded-lg hover:bg-blue-100 font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-white border border-[var(--sand-2)] text-[var(--navy-2)] rounded-lg hover:bg-[var(--cream)] font-medium transition-colors"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Sample Format 1 (.csv)
@@ -358,7 +358,7 @@ export default function BulkWorkspacePage() {
 
             <button
               onClick={() => setShowHowTo(true)}
-              className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-800 font-semibold"
+              className="inline-flex items-center gap-1.5 text-xs text-[var(--navy)] hover:text-[var(--navy-2)] font-semibold"
             >
               <HelpCircle className="h-3.5 w-3.5" />
               View detailed import guide
@@ -366,7 +366,7 @@ export default function BulkWorkspacePage() {
           </div>
         </div>
       ) : (
-        <div className="flex-1 min-h-0 mx-6 mb-4 bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-0 mx-6 mb-4 bg-white rounded-xl border border-[var(--sand)] overflow-hidden flex flex-col">
           <BulkDataGrid
             transactions={transactions}
             ledgerAccounts={ledgerAccounts}

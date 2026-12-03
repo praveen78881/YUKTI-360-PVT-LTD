@@ -42,19 +42,19 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
   const current = useMemo(() => sections.find((s) => s.key === active), [sections, active]);
 
   if (loading) {
-    return <div className="flex items-center justify-center gap-2 py-8 text-xs text-gray-500"><Loader2 className="h-4 w-4 animate-spin text-blue-600" /> Loading invoices…</div>;
+    return <div className="flex items-center justify-center gap-2 py-8 text-xs text-[var(--ink-3)]"><Loader2 className="h-4 w-4 animate-spin text-[var(--navy)]" /> Loading invoices…</div>;
   }
   if (error) return <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700">{error}</div>;
-  if (!sections.length) return <div className="px-3 py-4 text-center text-xs text-gray-400">No invoice-level detail available for this period.</div>;
+  if (!sections.length) return <div className="px-3 py-4 text-center text-xs text-[var(--ink-3)]">No invoice-level detail available for this period.</div>;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
+    <div className="rounded-lg border border-[var(--sand)] bg-white">
       {/* Section tabs */}
-      <div className="flex flex-wrap gap-1 border-b border-gray-100 p-2">
+      <div className="flex flex-wrap gap-1 border-b border-[var(--cream)] p-2">
         {sections.map((s) => (
           <button key={s.key} type="button" onClick={() => setActive(s.key)}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${s.key === active ? 'bg-blue-600 text-white' : 'text-gray-500 hover:bg-gray-100'}`}>
-            {s.label} <span className={s.key === active ? 'text-blue-100' : 'text-gray-400'}>· {s.rows.length}</span>
+            className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${s.key === active ? 'bg-[var(--navy)] text-white' : 'text-[var(--ink-3)] hover:bg-[var(--cream)]'}`}>
+            {s.label} <span className={s.key === active ? 'text-[var(--cream)]' : 'text-[var(--ink-3)]'}>· {s.rows.length}</span>
           </button>
         ))}
       </div>
@@ -62,8 +62,8 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
       <div className="max-h-[440px] overflow-auto">
         {current?.kind === 'hsn' ? (
           <table className="w-full text-[13px]">
-            <thead className="sticky top-0 bg-gray-50">
-              <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wide text-gray-500">
+            <thead className="sticky top-0 bg-[var(--cream-2)]">
+              <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wide text-[var(--ink-3)]">
                 <th className="px-2 py-1.5 text-left font-semibold">HSN/SAC</th>
                 <th className="px-2 py-1.5 text-left font-semibold">Description</th>
                 <th className="px-2 py-1.5 text-left font-semibold">UQC</th>
@@ -78,10 +78,10 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
             </thead>
             <tbody>
               {current.rows.map((r, i) => (
-                <tr key={i} className="border-b border-gray-50 hover:bg-blue-50/30">
+                <tr key={i} className="border-b border-[var(--cream-2)] hover:bg-[var(--cream)]/30">
                   <td className="px-2 py-1 font-mono text-[12px]">{r.hsn}</td>
-                  <td className="px-2 py-1 max-w-[240px] truncate text-gray-600" title={r.desc}>{r.desc}</td>
-                  <td className="px-2 py-1 text-gray-500">{r.uqc}</td>
+                  <td className="px-2 py-1 max-w-[240px] truncate text-[var(--ink-2)]" title={r.desc}>{r.desc}</td>
+                  <td className="px-2 py-1 text-[var(--ink-3)]">{r.uqc}</td>
                   <td className="px-2 py-1 text-right font-mono">{r.qty ?? '—'}</td>
                   <td className="px-2 py-1 text-right">{r.rate != null ? `${r.rate}%` : '—'}</td>
                   <td className="px-2 py-1 text-right font-mono">{money(r.taxable)}</td>
@@ -95,8 +95,8 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
           </table>
         ) : (
           <table className="w-full text-[13px]">
-            <thead className="sticky top-0 bg-gray-50">
-              <tr className="border-b border-gray-200 text-[10px] uppercase tracking-wide text-gray-500">
+            <thead className="sticky top-0 bg-[var(--cream-2)]">
+              <tr className="border-b border-[var(--sand)] text-[10px] uppercase tracking-wide text-[var(--ink-3)]">
                 <th className="px-2 py-1.5 text-left font-semibold">GSTIN / Party</th>
                 <th className="px-2 py-1.5 text-left font-semibold">Doc No.</th>
                 <th className="px-2 py-1.5 text-left font-semibold">Date</th>
@@ -113,13 +113,13 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
             </thead>
             <tbody>
               {current?.rows.map((r, i) => (
-                <tr key={i} className="border-b border-gray-50 hover:bg-blue-50/30">
+                <tr key={i} className="border-b border-[var(--cream-2)] hover:bg-[var(--cream)]/30">
                   <td className="px-2 py-1 max-w-[220px]">
                     {r.party ? (
                       <>
-                        <div className="font-mono text-[11px] text-gray-500">{r.party}</div>
+                        <div className="font-mono text-[11px] text-[var(--ink-3)]">{r.party}</div>
                         {resolvePartyName(partyNames, r.party) && (
-                          <div className="truncate font-medium text-gray-800" title={resolvePartyName(partyNames, r.party)}>
+                          <div className="truncate font-medium text-[var(--ink)]" title={resolvePartyName(partyNames, r.party)}>
                             {resolvePartyName(partyNames, r.party)}
                           </div>
                         )}
@@ -127,9 +127,9 @@ export function Gstr1MonthPreview({ gstin, year, month, secNames }: { gstin: str
                     ) : '—'}
                   </td>
                   <td className="px-2 py-1 font-medium">{r.doc || '—'}</td>
-                  <td className="px-2 py-1 whitespace-nowrap text-gray-500">{r.date || '—'}</td>
-                  <td className="px-2 py-1 text-gray-500">{r.type || '—'}</td>
-                  <td className="px-2 py-1 text-gray-500">{r.pos || '—'}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-[var(--ink-3)]">{r.date || '—'}</td>
+                  <td className="px-2 py-1 text-[var(--ink-3)]">{r.type || '—'}</td>
+                  <td className="px-2 py-1 text-[var(--ink-3)]">{r.pos || '—'}</td>
                   <td className="px-2 py-1 text-right">{r.rate != null ? `${r.rate}%` : '—'}</td>
                   <td className="px-2 py-1 text-right font-mono">{money(r.taxable)}</td>
                   <td className="px-2 py-1 text-right font-mono">{money(r.igst)}</td>

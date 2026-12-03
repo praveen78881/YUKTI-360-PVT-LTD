@@ -81,22 +81,22 @@ function InventoryPopup({ subLines, onClose }: { subLines: InventorySubLine[]; o
   return (
     <div className="fixed inset-0 bg-black/40 z-[70] flex items-center justify-center p-4" onClick={onClose}>
       <div className="ca-modal-panel bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[80vh] flex flex-col" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200">
+        <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--sand)]">
           <div className="flex items-center gap-1.5">
-            <Package className="h-3.5 w-3.5 text-blue-600" />
-            <h3 className="text-xs md:text-sm font-bold text-gray-900">Inventory Items</h3>
-            <span className="text-[10px] md:text-xs text-gray-400">{subLines.length} item{subLines.length !== 1 ? 's' : ''}</span>
+            <Package className="h-3.5 w-3.5 text-[var(--navy)]" />
+            <h3 className="text-xs md:text-sm font-bold text-[var(--ink)]">Inventory Items</h3>
+            <span className="text-[10px] md:text-xs text-[var(--ink-3)]">{subLines.length} item{subLines.length !== 1 ? 's' : ''}</span>
           </div>
-          <button onClick={onClose} className="p-0.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+          <button onClick={onClose} className="p-0.5 rounded text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors">
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
         <div className="flex-1 overflow-auto">
           <table className="w-full text-[10px] md:text-xs">
-            <thead className="sticky top-0 bg-gray-50 border-b border-gray-200">
+            <thead className="sticky top-0 bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
               <tr>
                 {['Item / Description', 'HSN / SAC', 'Unit', 'Qty', 'Rate (₹)', 'Disc %', 'CGST %', 'SGST %', 'IGST %', 'Amount (₹)', 'Tax (₹)', 'Total (₹)'].map(h => (
-                  <th key={h} className={`px-1.5 py-1 text-[8px] md:text-[10px] font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap ${h.endsWith('(₹)') || h === 'Qty' || h.endsWith('%') ? 'text-right' : 'text-left'}`}>{h}</th>
+                  <th key={h} className={`px-1.5 py-1 text-[8px] md:text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-wider whitespace-nowrap ${h.endsWith('(₹)') || h === 'Qty' || h.endsWith('%') ? 'text-right' : 'text-left'}`}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -105,31 +105,31 @@ function InventoryPopup({ subLines, onClose }: { subLines: InventorySubLine[]; o
                 const c = computeInventorySubLine(sub);
                 const taxTotal = c.cgst_amount + c.sgst_amount + c.igst_amount;
                 return (
-                  <tr key={i} className={`border-b border-gray-100 ${i % 2 === 1 ? 'bg-gray-50/40' : ''}`}>
-                    <td className="px-1.5 py-1 font-medium text-gray-900">{sub.inventory_name || '—'}</td>
-                    <td className="px-1.5 py-1 font-mono text-gray-600 uppercase">{sub.hsn_sac || '—'}</td>
-                    <td className="px-1.5 py-1 text-gray-600">{sub.unit || '—'}</td>
+                  <tr key={i} className={`border-b border-[var(--cream)] ${i % 2 === 1 ? 'bg-[var(--cream-2)]/40' : ''}`}>
+                    <td className="px-1.5 py-1 font-medium text-[var(--ink)]">{sub.inventory_name || '—'}</td>
+                    <td className="px-1.5 py-1 font-mono text-[var(--ink-2)] uppercase">{sub.hsn_sac || '—'}</td>
+                    <td className="px-1.5 py-1 text-[var(--ink-2)]">{sub.unit || '—'}</td>
                     <td className="px-1.5 py-1 text-right font-mono tabular-nums">{sub.qty}</td>
                     <td className="px-1.5 py-1 text-right font-mono tabular-nums">{formatIndianCurrency(sub.rate)}</td>
-                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-gray-500">{sub.discount_percent ? `${sub.discount_percent}%` : '—'}</td>
-                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-gray-500">{sub.cgst_percent ? `${sub.cgst_percent}%` : '—'}</td>
-                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-gray-500">{sub.sgst_percent ? `${sub.sgst_percent}%` : '—'}</td>
-                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-gray-500">{sub.igst_percent ? `${sub.igst_percent}%` : '—'}</td>
+                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-[var(--ink-3)]">{sub.discount_percent ? `${sub.discount_percent}%` : '—'}</td>
+                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-[var(--ink-3)]">{sub.cgst_percent ? `${sub.cgst_percent}%` : '—'}</td>
+                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-[var(--ink-3)]">{sub.sgst_percent ? `${sub.sgst_percent}%` : '—'}</td>
+                    <td className="px-1.5 py-1 text-right font-mono tabular-nums text-[var(--ink-3)]">{sub.igst_percent ? `${sub.igst_percent}%` : '—'}</td>
                     <td className="px-1.5 py-1 text-right font-mono tabular-nums">{formatIndianCurrency(c.amount)}</td>
                     <td className="px-1.5 py-1 text-right font-mono tabular-nums text-amber-600">{taxTotal > 0 ? formatIndianCurrency(taxTotal) : '—'}</td>
-                    <td className="px-1.5 py-1 text-right font-mono tabular-nums font-semibold text-gray-900">{formatIndianCurrency(c.final_amount)}</td>
+                    <td className="px-1.5 py-1 text-right font-mono tabular-nums font-semibold text-[var(--ink)]">{formatIndianCurrency(c.final_amount)}</td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-gray-300 bg-gray-50">
-                <td colSpan={9} className="px-1.5 py-1 text-[10px] md:text-xs font-semibold text-gray-600">Totals</td>
+              <tr className="border-t-2 border-[var(--sand-2)] bg-[var(--cream-2)]">
+                <td colSpan={9} className="px-1.5 py-1 text-[10px] md:text-xs font-semibold text-[var(--ink-2)]">Totals</td>
                 <td className="px-1.5 py-1 text-right font-mono font-semibold tabular-nums">{formatIndianCurrency(summary.taxableTotal)}</td>
                 <td className="px-1.5 py-1 text-right font-mono font-semibold tabular-nums text-amber-600">
                   {formatIndianCurrency(summary.cgstTotal + summary.sgstTotal + summary.igstTotal)}
                 </td>
-                <td className="px-1.5 py-1 text-right font-mono font-bold tabular-nums text-gray-900">{formatIndianCurrency(summary.finalTotal)}</td>
+                <td className="px-1.5 py-1 text-right font-mono font-bold tabular-nums text-[var(--ink)]">{formatIndianCurrency(summary.finalTotal)}</td>
               </tr>
             </tfoot>
           </table>
@@ -276,8 +276,8 @@ export function JournalFormat({
 
   if (entries.length === 0) {
     return (
-      <div className="bg-white border border-gray-200 rounded-xl p-10 text-center">
-        <p className="text-xs md:text-sm text-gray-400">{emptyMessage}</p>
+      <div className="bg-white border border-[var(--sand)] rounded-xl p-10 text-center">
+        <p className="text-xs md:text-sm text-[var(--ink-3)]">{emptyMessage}</p>
       </div>
     );
   }
@@ -288,20 +288,19 @@ export function JournalFormat({
   }
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden" onContextMenu={(e) => openMenu(e, null)}>
+    <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden" onContextMenu={(e) => openMenu(e, null)}>
       {/* Header */}
-      <div className="text-center py-2 border-b border-gray-200 bg-gray-50/50">
-        <p className="text-[10px] text-gray-400 uppercase tracking-wide">{companyName}</p>
-        <h3 className="text-sm font-bold text-gray-900 mt-px">JOURNAL</h3>
-        <p className="text-[10px] text-gray-400 mt-px">{period}</p>
+      <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+        <h3 className="text-sm font-bold text-white uppercase tracking-wide">JOURNAL</h3>
+        <p className="text-[10px] text-white/60 mt-px">{period}</p>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-xs md:text-[13px] min-w-[800px]">
           <thead>
-          <tr className="bg-gray-50 border-b border-gray-200">
+          <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
             {showSelection && (
-              <th className="px-2 py-1.5 w-8 border-r border-gray-100 text-center">
+              <th className="px-2 py-1.5 w-8 border-r border-[var(--cream)] text-center">
                 <input
                   ref={selectAllRef}
                   type="checkbox"
@@ -312,11 +311,11 @@ export function JournalFormat({
                 />
               </th>
             )}
-            <th className="px-2 py-1.5 text-left text-[9px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-20 border-r border-gray-100">Date</th>
-            <th className="px-2 py-1.5 text-left text-[9px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wider border-r border-gray-100">Particulars</th>
-            <th className="px-2 py-1.5 text-center text-[9px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-8 border-r border-gray-100">LF</th>
-            <th className="px-2 py-1.5 text-right text-[9px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-28 border-r border-gray-100">Debit (₹)</th>
-            <th className="px-2 py-1.5 text-right text-[9px] md:text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-28">Credit (₹)</th>
+            <th className="px-2 py-1.5 text-left text-[9px] md:text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-20 border-r border-[rgba(23,69,127,0.10)]">Date</th>
+            <th className="px-2 py-1.5 text-left text-[9px] md:text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider border-r border-[rgba(23,69,127,0.10)]">Particulars</th>
+            <th className="px-2 py-1.5 text-center text-[9px] md:text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-8 border-r border-[rgba(23,69,127,0.10)]">LF</th>
+            <th className="px-2 py-1.5 text-right text-[9px] md:text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-28 border-r border-[rgba(23,69,127,0.10)]">Debit (₹)</th>
+            <th className="px-2 py-1.5 text-right text-[9px] md:text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-28">Credit (₹)</th>
           </tr>
         </thead>
         <tbody>
@@ -330,12 +329,12 @@ export function JournalFormat({
                   <tr
                     key={`${ei}-${li}`}
                     ref={isHighlighted && li === 0 ? scrollToRef : undefined}
-                    className={`border-b border-gray-100 ${hlClass} hover:bg-blue-50/20 transition-colors`}
+                    className={`border-b border-[var(--cream)] ${hlClass} hover:bg-[var(--cream)]/20 transition-colors`}
                     onContextMenu={(e) => openMenu(e, entry.entryCode)}
                   >
                     {li === 0 && showSelection && (
                       <td
-                        className="px-2 py-1 align-top border-r border-gray-100 text-center"
+                        className="px-2 py-1 align-top border-r border-[var(--cream)] text-center"
                         rowSpan={entry.lines.length + 1}
                       >
                         <input
@@ -351,23 +350,23 @@ export function JournalFormat({
                       /* Focusable so the keyboard menu key / Shift+F10 opens the entry menu. */
                       <td
                         tabIndex={0}
-                        className="px-2 py-1 align-top border-r border-gray-100"
+                        className="px-2 py-1 align-top border-r border-[var(--cream)]"
                         rowSpan={entry.lines.length + 1}
                         title={`${VTYPE_LABEL[entry.voucherType] ?? entry.voucherType} · ${entry.entryCode}`}
                       >
-                        <div className="font-mono tabular-nums text-[10.5px] md:text-[11.5px] text-gray-500 whitespace-nowrap">{entry.date}</div>
+                        <div className="font-mono tabular-nums text-[10.5px] md:text-[11.5px] text-[var(--ink-3)] whitespace-nowrap">{entry.date}</div>
                         <div className="mt-1">
                           <span className="code-pill !px-2 !py-px !text-[10.5px]">{formatVoucherNo(entry.entryCode)}</span>
                         </div>
                       </td>
                     )}
-                    <td className={`px-2 py-1 border-r border-gray-100 ${!line.isDebit ? 'pl-6' : ''}`}>
+                    <td className={`px-2 py-1 border-r border-[var(--cream)] ${!line.isDebit ? 'pl-6' : ''}`}>
                       <div className="flex items-center gap-1 flex-wrap">
                         {/* Inventory items button */}
                         {line.inventorySubLines && line.inventorySubLines.length > 0 && (
                           <button
                             onClick={() => setInventoryPopup(line.inventorySubLines!)}
-                            className="inline-flex items-center gap-0.5 h-4 px-1.5 text-[8px] md:text-[9px] font-semibold rounded-full border border-blue-300 text-blue-600 bg-blue-50 hover:bg-blue-100 transition-colors shrink-0"
+                            className="inline-flex items-center gap-0.5 h-4 px-1.5 text-[8px] md:text-[9px] font-semibold rounded-full border border-[var(--sand-2)] text-[var(--navy)] bg-[var(--cream)] hover:bg-[var(--cream)] transition-colors shrink-0"
                             title="View inventory items"
                           >
                             <Package className="h-2.5 w-2.5" />
@@ -387,21 +386,21 @@ export function JournalFormat({
                           </span>
                         )}
                         {line.isDebit ? (
-                          <span className="font-medium text-gray-900">
+                          <span className="font-medium text-[var(--ink)]">
                             {/a\/c\.?$/i.test(line.accountName.trim()) ? line.accountName : `${line.accountName} A/c`}
-                            <span className="ml-1 text-[9px] md:text-[10px] font-normal text-gray-400">Dr.</span>
+                            <span className="ml-1 text-[9px] md:text-[10px] font-normal text-[var(--ink-3)]">Dr.</span>
                           </span>
                         ) : (
-                          <span className="text-gray-600">
+                          <span className="text-[var(--ink-2)]">
                             To {/a\/c\.?$/i.test(line.accountName.trim()) ? line.accountName : `${line.accountName} A/c`}
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="px-2 py-1 text-center text-[9px] md:text-[10px] text-gray-400 border-r border-gray-100">
+                    <td className="px-2 py-1 text-center text-[9px] md:text-[10px] text-[var(--ink-3)] border-r border-[var(--cream)]">
                       {folioMap.get(line.accountName) ?? ''}
                     </td>
-                    <td className="px-2 py-1 text-right font-mono text-xs md:text-[13px] tabular-nums border-r border-gray-100 text-dr">
+                    <td className="px-2 py-1 text-right font-mono text-xs md:text-[13px] tabular-nums border-r border-[var(--cream)] text-dr">
                       {line.isDebit ? formatIndianCurrency(line.amount) : ''}
                     </td>
                     <td className="px-2 py-1 text-right font-mono text-xs md:text-[13px] tabular-nums text-cr">
@@ -410,8 +409,8 @@ export function JournalFormat({
                   </tr>
                 ))}
                 {/* Narration row */}
-                <tr className={`border-b-2 border-gray-200 ${hlClass}`} onContextMenu={(e) => openMenu(e, entry.entryCode)}>
-                  <td className="px-2 py-1.5 pl-6 text-[10px] md:text-xs text-gray-400 italic border-r border-gray-100" colSpan={4}>
+                <tr className={`border-b-2 border-[var(--sand)] ${hlClass}`} onContextMenu={(e) => openMenu(e, entry.entryCode)}>
+                  <td className="px-2 py-1.5 pl-6 text-[10px] md:text-xs text-[var(--ink-3)] italic border-r border-[var(--cream)]" colSpan={4}>
                     ({entry.narration || 'No narration'})
                   </td>
                 </tr>
@@ -420,12 +419,12 @@ export function JournalFormat({
           })}
         </tbody>
         <tfoot>
-          <tr className="bg-gray-50 border-t-2 border-gray-300">
-            {showSelection && <td className="px-2 py-1.5 border-r border-gray-100" />}
-            <td className="px-2 py-1.5 border-r border-gray-100" />
-            <td className="px-2 py-1.5 font-bold text-gray-900 text-xs md:text-[13px] border-r border-gray-100">Total</td>
-            <td className="px-2 py-1.5 border-r border-gray-100" />
-            <td className="px-2 py-1.5 text-right font-mono font-bold text-xs md:text-[13px] text-dr border-r border-gray-100">
+          <tr className="bg-[var(--cream-2)] border-t-2 border-[var(--sand-2)]">
+            {showSelection && <td className="px-2 py-1.5 border-r border-[var(--cream)]" />}
+            <td className="px-2 py-1.5 border-r border-[var(--cream)]" />
+            <td className="px-2 py-1.5 font-bold text-[var(--ink)] text-xs md:text-[13px] border-r border-[var(--cream)]">Total</td>
+            <td className="px-2 py-1.5 border-r border-[var(--cream)]" />
+            <td className="px-2 py-1.5 text-right font-mono font-bold text-xs md:text-[13px] text-dr border-r border-[var(--cream)]">
               {formatIndianCurrency(totalDebit)}
             </td>
             <td className="px-2 py-1.5 text-right font-mono font-bold text-xs md:text-[13px] text-cr">

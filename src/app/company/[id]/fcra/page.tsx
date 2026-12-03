@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { RegisterFormat } from '@/components/formats/RegisterFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -49,7 +48,7 @@ export default function FCRAPage() {
     ), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -82,32 +81,32 @@ export default function FCRAPage() {
 
   return (
     <div>
-      <PageHeader title="FCRA Register" description="Foreign Contribution (Regulation) Act register">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="FCRA Register" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
         </div>
-      </PageHeader>
+        <ExportButtons title="FCRA Register" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={data} />
+      </div>
 
       {!loading && fcraAccounts.length > 0 && (
         <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Total Foreign Contribution Received</p>
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Total Foreign Contribution Received</p>
             <p className="text-lg font-bold font-mono text-green-700">{formatIndianCurrency(totalForeignReceived)}</p>
           </div>
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
-            <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">Total Utilization</p>
-            <p className="text-lg font-bold font-mono text-blue-700">{formatIndianCurrency(totalForeignUtilized)}</p>
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3">
+            <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">Total Utilization</p>
+            <p className="text-lg font-bold font-mono text-[var(--navy-2)]">{formatIndianCurrency(totalForeignUtilized)}</p>
           </div>
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : fcraAccounts.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No FCRA accounts found. Create journal entries with FCRA/Foreign Contribution accounts to see this register.</p>
-          <p className="text-xs text-gray-400 mt-2">FCRA applies to organizations receiving foreign contributions. Separate bank account and books must be maintained.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No FCRA accounts found. Create journal entries with FCRA/Foreign Contribution accounts to see this register.</p>
+          <p className="text-xs text-[var(--ink-3)] mt-2">FCRA applies to organizations receiving foreign contributions. Separate bank account and books must be maintained.</p>
         </div>
       ) : (
         <RegisterFormat

@@ -224,11 +224,11 @@ function OtpModal({
 }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30 p-4" onClick={onCancel}>
-      <div className="ca-modal-panel w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <h3 className="text-sm font-bold text-gray-900">GST portal OTP</h3>
-        <p className="mt-1 text-xs text-gray-500">
+      <div className="ca-modal-panel w-full max-w-sm rounded-xl border border-[var(--sand)] bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <h3 className="text-sm font-bold text-[var(--ink)]">GST portal OTP</h3>
+        <p className="mt-1 text-xs text-[var(--ink-3)]">
           An OTP was sent to the mobile/email registered against{' '}
-          <span className="font-mono text-gray-700">{gstin}</span>. Enter it to open a ~6h session —
+          <span className="font-mono text-[var(--ink-2)]">{gstin}</span>. Enter it to open a ~6h session —
           reused by every GST module, no repeat OTP.
         </p>
         <input
@@ -240,13 +240,13 @@ function OtpModal({
           inputMode="numeric"
           maxLength={8}
           disabled={busy}
-          className="mt-3 w-full rounded-lg border border-gray-300 px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-blue-500 focus:outline-none disabled:opacity-60"
+          className="mt-3 w-full rounded-lg border border-[var(--sand-2)] px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-[var(--navy)] focus:outline-none disabled:opacity-60"
         />
         <div className="mt-4 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} disabled={busy} className="rounded-lg px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-60">
+          <button type="button" onClick={onCancel} disabled={busy} className="rounded-lg px-3 py-1.5 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] disabled:opacity-60">
             Cancel
           </button>
-          <button type="button" onClick={onVerify} disabled={busy} className="rounded-lg bg-blue-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+          <button type="button" onClick={onVerify} disabled={busy} className="rounded-lg bg-[var(--navy)] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-60">
             {busy ? 'Verifying…' : 'Verify'}
           </button>
         </div>

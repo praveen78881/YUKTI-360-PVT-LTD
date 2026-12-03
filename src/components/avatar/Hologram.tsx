@@ -19,7 +19,7 @@ const CSS = `
 .yk-holo{position:relative;height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
   background:linear-gradient(180deg,rgba(7,30,38,.88),rgba(4,17,24,.92));
   border:1px solid rgba(56,239,220,.42);
-  box-shadow:inset 0 0 0 1px rgba(56,239,220,.1),inset 0 0 38px rgba(56,239,220,.1),0 0 28px rgba(56,239,220,.28),0 26px 48px -24px rgba(24,44,70,.42);
+  box-shadow:inset 0 0 0 1px rgba(56,239,220,.1),inset 0 0 38px rgba(56,239,220,.1),0 0 28px rgba(56,239,220,.28),0 26px 48px -24px rgba(70,50,24,.42);
   backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
   animation:yk-holo-flicker 620ms steps(1,end) both, yk-holo-rise 420ms cubic-bezier(.2,.8,.3,1) both}
 .yk-holo::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
@@ -28,8 +28,8 @@ const CSS = `
   background:linear-gradient(180deg,transparent,rgba(56,239,220,.09),transparent);animation:yk-holo-sweep 4.6s linear infinite}
 .yk-holo-head{position:relative;z-index:4;display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;
   border-bottom:1px solid rgba(56,239,220,.22);background:linear-gradient(180deg,rgba(56,239,220,.1),transparent)}
-.yk-holo-title{font-family:var(--font-display);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FF7EC;text-shadow:0 0 10px rgba(56,239,220,.6);white-space:nowrap}
-.yk-holo-tab{font-family:var(--font-display);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;height:26px;padding:0 11px;border-radius:999px;
+.yk-holo-title{font-family:var(--font-sans);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FF7EC;text-shadow:0 0 10px rgba(56,239,220,.6);white-space:nowrap}
+.yk-holo-tab{font-family:var(--font-sans);font-weight:600;font-size:10px;letter-spacing:.12em;text-transform:uppercase;height:26px;padding:0 11px;border-radius:999px;
   color:rgba(143,247,236,.72);border:1px solid rgba(56,239,220,.25);background:transparent;transition:background-color 160ms ease,color 160ms ease;white-space:nowrap}
 .yk-holo-tab:hover{color:#CFFCF7;background:rgba(56,239,220,.1)}
 .yk-holo-tab[aria-selected=true]{color:#041318;background:#38EFDC;border-color:#38EFDC;box-shadow:0 0 14px rgba(56,239,220,.55)}

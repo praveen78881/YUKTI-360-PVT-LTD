@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { RegisterFormat } from '@/components/formats/RegisterFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -27,7 +26,7 @@ export default function PettyCashPage() {
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -72,27 +71,27 @@ export default function PettyCashPage() {
 
   return (
     <div>
-      <PageHeader title="Petty Cash Book" description="Imprest system petty cash transactions">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(from, to) => { setFromDate(from); setToDate(to); }}
           />
-          <ExportButtons
-            title="Petty Cash Book"
-            companyName={company.name}
-            entityType={entityLabel}
-            dateRange={`${fromDate} to ${toDate}`}
-            columns={columns}
-            data={tableData}
-          />
         </div>
-      </PageHeader>
+        <ExportButtons
+          title="Petty Cash Book"
+          companyName={company.name}
+          entityType={entityLabel}
+          dateRange={`${fromDate} to ${toDate}`}
+          columns={columns}
+          data={tableData}
+        />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <RegisterFormat

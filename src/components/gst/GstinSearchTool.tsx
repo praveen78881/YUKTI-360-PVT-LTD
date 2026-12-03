@@ -25,8 +25,8 @@ function Field({ label, value, mono }: { label: string; value?: string; mono?: b
   if (!value) return null;
   return (
     <div>
-      <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">{label}</p>
-      <p className={`mt-0.5 text-sm text-gray-800 ${mono ? 'font-mono' : ''}`}>{value}</p>
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">{label}</p>
+      <p className={`mt-0.5 text-sm text-[var(--ink)] ${mono ? 'font-mono' : ''}`}>{value}</p>
     </div>
   );
 }
@@ -36,14 +36,14 @@ function DetailsPanel({ rec, onCopy, onExport }: { rec: GstinSearchRecord; onCop
   const d: any = rec.details;
   const isActive = String(d?.sts || '').toLowerCase() === 'active';
   return (
-    <div className="border-t border-gray-100 bg-gray-50/40 px-4 py-3">
+    <div className="border-t border-[var(--cream)] bg-[var(--cream-2)]/40 px-4 py-3">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600'}`}>
+        <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-[var(--sand)] text-[var(--ink-2)]'}`}>
           {isActive ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}{d?.sts || 'Unknown'}
         </span>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onCopy} title="Copy JSON" className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><Copy className="h-3.5 w-3.5" /> Copy</button>
-          <button type="button" onClick={onExport} title="Download JSON" className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><Download className="h-3.5 w-3.5" /> Export</button>
+          <button type="button" onClick={onCopy} title="Copy JSON" className="inline-flex items-center gap-1 rounded-lg border border-[var(--sand)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"><Copy className="h-3.5 w-3.5" /> Copy</button>
+          <button type="button" onClick={onExport} title="Download JSON" className="inline-flex items-center gap-1 rounded-lg border border-[var(--sand)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]"><Download className="h-3.5 w-3.5" /> Export</button>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -59,14 +59,14 @@ function DetailsPanel({ rec, onCopy, onExport }: { rec: GstinSearchRecord; onCop
         <Field label="Last updated" value={d?.lstupdt} />
         {d?.nba?.length ? (
           <div className="col-span-2 sm:col-span-3 lg:col-span-4">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Nature of business</p>
-            <div className="mt-1 flex flex-wrap gap-1.5">{d.nba.map((n: string) => <span key={n} className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-600">{n}</span>)}</div>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Nature of business</p>
+            <div className="mt-1 flex flex-wrap gap-1.5">{d.nba.map((n: string) => <span key={n} className="rounded-full bg-[var(--cream)] px-2 py-0.5 text-[11px] text-[var(--ink-2)]">{n}</span>)}</div>
           </div>
         ) : null}
         {composeAddress(d?.pradr?.addr) ? (
           <div className="col-span-2 sm:col-span-3 lg:col-span-4">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">Principal place of business</p>
-            <p className="mt-0.5 text-sm text-gray-700">{composeAddress(d?.pradr?.addr)}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Principal place of business</p>
+            <p className="mt-0.5 text-sm text-[var(--ink-2)]">{composeAddress(d?.pradr?.addr)}</p>
           </div>
         ) : null}
       </div>
@@ -146,9 +146,9 @@ export function GstinSearchTool({ defaultGstin = '' }: { defaultGstin?: string }
   return (
     <div className="space-y-4">
       {/* Search bar */}
-      <div className="rounded-xl border border-gray-200 bg-white p-4">
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
         <div className="mb-2 flex items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Search GSTIN — live company data</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Search GSTIN — live company data</span>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">Live</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -158,10 +158,10 @@ export function GstinSearchTool({ defaultGstin = '' }: { defaultGstin?: string }
             onKeyDown={(e) => { if (e.key === 'Enter' && valid) search(); }}
             placeholder="29ABCDE1234F1Z5"
             maxLength={15}
-            className="min-w-[220px] flex-1 rounded-lg border border-gray-200 px-3 py-2 font-mono text-sm tracking-wide focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="min-w-[220px] flex-1 rounded-lg border border-[var(--sand)] px-3 py-2 font-mono text-sm tracking-wide focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]"
           />
           <button type="button" onClick={search} disabled={loading || !valid}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />} Search
           </button>
         </div>
@@ -169,16 +169,16 @@ export function GstinSearchTool({ defaultGstin = '' }: { defaultGstin?: string }
       </div>
 
       {/* Saved searches — click a row to open, click again to collapse */}
-      <div className="rounded-xl border border-gray-200 bg-white">
-        <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-2.5">
-          <Database className="h-3.5 w-3.5 text-gray-400" />
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Saved searches ({history.length})</span>
-          <span className="text-[11px] text-gray-400">· click to open · right-click to delete</span>
+      <div className="rounded-xl border border-[var(--sand)] bg-white">
+        <div className="flex items-center gap-2 border-b border-[var(--cream)] px-4 py-2.5">
+          <Database className="h-3.5 w-3.5 text-[var(--ink-3)]" />
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">Saved searches ({history.length})</span>
+          <span className="text-[11px] text-[var(--ink-3)]">· click to open · right-click to delete</span>
         </div>
         {history.length === 0 ? (
-          <p className="px-4 py-6 text-center text-xs text-gray-400">No saved searches yet. Search a GSTIN above — it's downloaded once and kept here.</p>
+          <p className="px-4 py-6 text-center text-xs text-[var(--ink-3)]">No saved searches yet. Search a GSTIN above — it's downloaded once and kept here.</p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-[var(--cream)]">
             {history.map((h) => {
               const open = expanded === h.gstin;
               return (
@@ -186,18 +186,18 @@ export function GstinSearchTool({ defaultGstin = '' }: { defaultGstin?: string }
                   <div
                     onClick={() => setExpanded(open ? null : h.gstin)}
                     onContextMenu={(e) => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, gstin: h.gstin }); }}
-                    className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 hover:bg-blue-50/40 ${open ? 'bg-blue-50/60' : ''}`}>
+                    className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--cream)]/40 ${open ? 'bg-[var(--cream)]/60' : ''}`}>
                     <div className="flex min-w-0 items-center gap-3">
-                      <ChevronDown className={`h-4 w-4 shrink-0 text-gray-300 transition-transform ${open ? 'rotate-180 text-blue-500' : ''}`} />
-                      <span className={`h-2 w-2 shrink-0 rounded-full ${h.status.toLowerCase() === 'active' ? 'bg-emerald-500' : 'bg-gray-300'}`} />
+                      <ChevronDown className={`h-4 w-4 shrink-0 text-[var(--sand-2)] transition-transform ${open ? 'rotate-180 text-[var(--navy)]' : ''}`} />
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${h.status.toLowerCase() === 'active' ? 'bg-emerald-500' : 'bg-[var(--sand)]'}`} />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-gray-800">{h.tradeName || h.legalName || h.gstin}</p>
-                        <p className="font-mono text-[11px] text-gray-400">{h.gstin}</p>
+                        <p className="truncate text-sm font-semibold text-[var(--ink)]">{h.tradeName || h.legalName || h.gstin}</p>
+                        <p className="font-mono text-[11px] text-[var(--ink-3)]">{h.gstin}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 text-[11px] text-gray-400">
+                    <div className="flex items-center gap-3 text-[11px] text-[var(--ink-3)]">
                       <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" />{new Date(h.searchedAt).toLocaleDateString()}</span>
-                      <button type="button" onClick={(e) => { e.stopPropagation(); remove(h.gstin); }} title="Delete" className="rounded p-1 text-gray-300 hover:bg-red-50 hover:text-red-500"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={(e) => { e.stopPropagation(); remove(h.gstin); }} title="Delete" className="rounded p-1 text-[var(--sand-2)] hover:bg-red-50 hover:text-red-500"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
                   {open && <DetailsPanel rec={h} onCopy={() => copy(h)} onExport={() => exportJson(h)} />}
@@ -210,7 +210,7 @@ export function GstinSearchTool({ defaultGstin = '' }: { defaultGstin?: string }
 
       {/* Right-click context menu */}
       {ctx && (
-        <div className="fixed z-50 min-w-[140px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
+        <div className="fixed z-50 min-w-[140px] rounded-lg border border-[var(--sand)] bg-white py-1 shadow-lg" style={{ left: ctx.x, top: ctx.y }} onClick={(e) => e.stopPropagation()}>
           <button type="button" onClick={() => remove(ctx.gstin)} className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs font-medium text-red-600 hover:bg-red-50">
             <Trash2 className="h-3.5 w-3.5" /> Delete &amp; allow re-download
           </button>

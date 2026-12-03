@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
 import { getEntityConfig } from '@/lib/entityConfig';
 import { getEntityData, upsertEntityData, getCustomAccounts, deleteCustomAccount, renameCustomAccount, updateAccountGroupInAllEntries } from '@/lib/offlineDb';
@@ -71,7 +70,7 @@ function EditGroupDialog({ accountName, companyId, onClose }: { accountName: str
           <div className="flex gap-2 flex-wrap mb-4 bg-slate-50 p-1.5 rounded-2xl border border-slate-100">
             {PG_ORDER.map(pg => (
               <button key={pg} type="button" onClick={() => { setActivePG(pg); setSelectedGroupId(''); }}
-                className={`h-8 px-4 rounded-xl text-xs font-bold transition-all duration-200 ${activePG === pg ? 'bg-blue-600 text-white shadow-md shadow-blue-500/10' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}>
+                className={`h-8 px-4 rounded-xl text-xs font-bold transition-all duration-200 ${activePG === pg ? 'bg-[var(--navy)] text-white shadow-md shadow-blue-500/10' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}>
                 {pg}
               </button>
             ))}
@@ -81,10 +80,10 @@ function EditGroupDialog({ accountName, companyId, onClose }: { accountName: str
               <button key={group.id} type="button" onClick={() => setSelectedGroupId(group.id)}
                 className={`text-left p-4 rounded-2xl border-2 transition-all duration-300 relative overflow-hidden group/item
                   ${selectedGroupId === group.id 
-                    ? 'border-blue-600 bg-blue-50/40 shadow-sm shadow-blue-500/10' 
-                    : 'border-slate-100 bg-slate-50/30 hover:border-blue-300 hover:bg-blue-50/10'}`}>
-                {selectedGroupId === group.id && <div className="absolute top-0 right-0 w-8 h-8 bg-blue-500/10 rounded-bl-full" />}
-                <p className={`text-xs font-bold transition-colors ${selectedGroupId === group.id ? 'text-blue-900' : 'text-slate-700'}`}>{group.label}</p>
+                    ? 'border-[var(--navy)] bg-[var(--cream)]/40 shadow-sm shadow-blue-500/10' 
+                    : 'border-slate-100 bg-slate-50/30 hover:border-[var(--sand-2)] hover:bg-[var(--cream)]/10'}`}>
+                {selectedGroupId === group.id && <div className="absolute top-0 right-0 w-8 h-8 bg-[var(--cream)]0/10 rounded-bl-full" />}
+                <p className={`text-xs font-bold transition-colors ${selectedGroupId === group.id ? 'text-[var(--navy-2)]' : 'text-slate-700'}`}>{group.label}</p>
                 <p className="text-[10.5px] text-slate-400 mt-1 leading-snug group-hover/item:text-slate-550">{group.description}</p>
               </button>
             ))}
@@ -94,7 +93,7 @@ function EditGroupDialog({ accountName, companyId, onClose }: { accountName: str
         {/* Footer */}
         <div className="flex gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/50">
           <button onClick={onClose} className="flex-1 h-11 text-sm font-bold text-slate-600 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 transition-colors shadow-sm">Cancel</button>
-          <button onClick={handleSave} disabled={!selectedGroupId} className="flex-1 h-11 text-sm font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-40 transition-colors shadow-md shadow-blue-500/10">Save Group</button>
+          <button onClick={handleSave} disabled={!selectedGroupId} className="flex-1 h-11 text-sm font-bold bg-[var(--navy)] text-white rounded-xl hover:bg-[var(--navy-2)] disabled:opacity-40 transition-colors shadow-md shadow-blue-500/10">Save Group</button>
         </div>
       </div>
     </div>
@@ -194,7 +193,7 @@ function COATab({ companyId }: { companyId: string }) {
                     <input type="checkbox" checked={allCustomSelected} onChange={() => {
                       if (allCustomSelected) setSelectedIds(new Set());
                       else setSelectedIds(new Set(custom.map(a => a.id)));
-                    }} className="h-4 w-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500" />
+                    }} className="h-4 w-4 rounded text-[var(--navy)] border-slate-300 focus:ring-[var(--navy)]" />
                   </th>
                   <th className="p-3 font-bold text-slate-500 uppercase tracking-wider text-[10.5px]">Account Name</th>
                   <th className="p-3 font-bold text-slate-500 uppercase tracking-wider text-[10.5px]">Group</th>
@@ -205,11 +204,11 @@ function COATab({ companyId }: { companyId: string }) {
               <tbody className="divide-y divide-slate-100 text-xs text-slate-700 bg-white">
                 {custom.map(acc => (
                   <tr key={acc.id}
-                    className={`hover:bg-blue-50/30 transition-colors ${selectedIds.has(acc.id) ? 'bg-blue-50/20' : ''}`}
+                    className={`hover:bg-[var(--cream)]/30 transition-colors ${selectedIds.has(acc.id) ? 'bg-[var(--cream)]/20' : ''}`}
                     onContextMenu={(e) => { e.preventDefault(); setCtxMenu({ x: e.clientX, y: e.clientY, acc }); }}
                   >
                     <td className="p-3 text-center">
-                      <input type="checkbox" checked={selectedIds.has(acc.id)} onChange={() => toggleSelect(acc.id)} className="h-4 w-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500" />
+                      <input type="checkbox" checked={selectedIds.has(acc.id)} onChange={() => toggleSelect(acc.id)} className="h-4 w-4 rounded text-[var(--navy)] border-slate-300 focus:ring-[var(--navy)]" />
                     </td>
                     <td className="p-3 font-bold text-slate-900">
                       {renamingId === acc.id ? (
@@ -219,24 +218,24 @@ function COATab({ companyId }: { companyId: string }) {
                           onChange={e => setRenameVal(e.target.value)}
                           onBlur={commitRename}
                           onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') setRenamingId(null); }}
-                          className="h-8 w-full rounded-lg border border-blue-400 px-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="h-8 w-full rounded-lg border border-[var(--navy)] px-3 text-xs focus:outline-none focus:ring-2 focus:ring-[var(--navy)]"
                         />
                       ) : (
-                        <span className="cursor-pointer hover:text-blue-600 hover:underline" onDoubleClick={() => startRename(acc)}>{acc.name}</span>
+                        <span className="cursor-pointer hover:text-[var(--navy)] hover:underline" onDoubleClick={() => startRename(acc)}>{acc.name}</span>
                       )}
                     </td>
                     <td className="p-3 text-slate-600 font-medium">{acc.account_group || '—'}</td>
                     <td className="p-3">
                       <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold capitalize shadow-sm border
                         ${acc.nature === 'asset' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' :
-                          acc.nature === 'liability' ? 'bg-blue-50 border-blue-100 text-blue-700' :
+                          acc.nature === 'liability' ? 'bg-[var(--cream)] border-[var(--sand)] text-[var(--navy-2)]' :
                           acc.nature === 'income' ? 'bg-indigo-50 border-indigo-100 text-indigo-700' :
                           'bg-amber-50 border-amber-100 text-amber-700'}`}>
                         {acc.nature || '—'}
                       </span>
                     </td>
                     <td className="p-3 text-right">
-                      <button onClick={() => startRename(acc)} className="text-[10.5px] font-bold text-blue-600 hover:text-blue-800 px-2 py-1 rounded-lg hover:bg-blue-50/50 transition-colors">Rename</button>
+                      <button onClick={() => startRename(acc)} className="text-[10.5px] font-bold text-[var(--navy)] hover:text-[var(--navy-2)] px-2 py-1 rounded-lg hover:bg-[var(--cream)]/50 transition-colors">Rename</button>
                     </td>
                   </tr>
                 ))}
@@ -266,7 +265,7 @@ function COATab({ companyId }: { companyId: string }) {
               value={defSearch}
               onChange={e => setDefSearch(e.target.value)}
               placeholder="Search registry..."
-              className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50/50 border border-slate-200 rounded-xl focus:outline-none focus:ring-[3px] focus:ring-blue-600/15 focus:border-blue-600"
+              className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50/50 border border-slate-200 rounded-xl focus:outline-none focus:ring-[3px] focus:ring-[var(--navy)]/15 focus:border-[var(--navy)]"
             />
           </div>
         </div>
@@ -288,7 +287,7 @@ function COATab({ companyId }: { companyId: string }) {
                   <td className="p-3">
                     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold border shadow-sm
                       ${d.group.primaryGroup === 'Assets' ? 'bg-emerald-50 border-emerald-100 text-emerald-700' :
-                        d.group.primaryGroup === 'Capital & Liabilities' ? 'bg-blue-50 border-blue-100 text-blue-700' :
+                        d.group.primaryGroup === 'Capital & Liabilities' ? 'bg-[var(--cream)] border-[var(--sand)] text-[var(--navy-2)]' :
                         d.group.primaryGroup === 'Income' ? 'bg-indigo-50 border-indigo-100 text-indigo-700' :
                         'bg-amber-50 border-amber-100 text-amber-700'}`}>
                       {d.group.primaryGroup}
@@ -314,12 +313,12 @@ function COATab({ companyId }: { companyId: string }) {
           <div className="px-4 py-2 border-b border-slate-100 mb-1.5">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate max-w-[160px]">{ctxMenu.acc.name}</p>
           </div>
-          <button className="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-blue-50/50 hover:text-blue-700 font-bold transition-colors flex items-center gap-2.5"
+          <button className="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-[var(--cream)]/50 hover:text-[var(--navy-2)] font-bold transition-colors flex items-center gap-2.5"
             onClick={() => { startRename(ctxMenu.acc); setCtxMenu(null); }}>
             <svg className="h-4 w-4 text-slate-450" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" /></svg>
             Rename Account
           </button>
-          <button className="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-blue-50/50 hover:text-blue-700 font-bold transition-colors flex items-center gap-2.5"
+          <button className="w-full text-left px-4 py-2.5 text-xs text-slate-700 hover:bg-[var(--cream)]/50 hover:text-[var(--navy-2)] font-bold transition-colors flex items-center gap-2.5"
             onClick={() => { setEditGroupFor(ctxMenu.acc.name); setCtxMenu(null); }}>
             <svg className="h-4 w-4 text-slate-450" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg>
             Edit Group Mapping
@@ -355,7 +354,7 @@ const Field = ({ label, error, children, span2 }: { label: string; error?: strin
   </div>
 );
 
-const inp = "w-full h-11 px-3.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 ease-in-out focus:outline-none focus:ring-[3px] focus:ring-blue-600/15 focus:border-blue-600 focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm shadow-slate-100/50";
+const inp = "w-full h-11 px-3.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 ease-in-out focus:outline-none focus:ring-[3px] focus:ring-[var(--navy)]/15 focus:border-[var(--navy)] focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm shadow-slate-100/50";
 
 export default function SettingsPage() {
   const { company, companyId, loading: companyLoading, updateCompany } = useCompany();
@@ -547,7 +546,7 @@ export default function SettingsPage() {
   }, [companyId, exportFormat, showJECodes, companyLogo]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -574,7 +573,6 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Settings" description={`${entityLabel} — configure parameters, statutory preferences, and ledger registries`} />
 
       <div className="flex flex-col md:flex-row gap-8 items-start mt-6">
         
@@ -588,10 +586,10 @@ export default function SettingsPage() {
               <button key={tab.key} onClick={() => setActiveTab(tab.key)} 
                 className={`w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl border transition-all duration-300 relative overflow-hidden group text-left
                   ${active 
-                    ? 'border-blue-600 bg-blue-50/40 text-blue-900 font-bold shadow-sm ring-1 ring-blue-100/50' 
+                    ? 'border-[var(--navy)] bg-[var(--cream)]/40 text-[var(--navy-2)] font-bold shadow-sm ring-1 ring-[var(--sand)]/50' 
                     : 'border-transparent hover:border-slate-200 bg-white hover:bg-slate-50/50 text-slate-600 hover:text-slate-800'}`}>
-                {active && <div className="absolute top-0 right-0 w-12 h-12 bg-blue-500/10 rounded-bl-full -z-10" />}
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${active ? 'bg-blue-600 text-white shadow-inner shadow-black/10' : 'bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600'}`}>
+                {active && <div className="absolute top-0 right-0 w-12 h-12 bg-[var(--cream)]0/10 rounded-bl-full -z-10" />}
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${active ? 'bg-[var(--navy)] text-white shadow-inner shadow-black/10' : 'bg-slate-100 text-slate-500 group-hover:bg-[var(--cream)] group-hover:text-[var(--navy)]'}`}>
                   <Icon className="h-4.5 w-4.5" strokeWidth={active ? 2 : 1.5} />
                 </div>
                 <span className="text-sm font-bold pr-6">{tab.label}</span>
@@ -614,7 +612,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
               
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <Settings className="h-4 w-4" />
                 </div>
                 <div>
@@ -631,7 +629,7 @@ export default function SettingsPage() {
                   <input type="text" value={entityLabel} readOnly className="w-full h-11 px-3.5 text-sm border border-slate-200 rounded-xl bg-slate-50 text-slate-450 cursor-not-allowed" />
                 </Field>
                 <Field label="Address" span2>
-                  <textarea value={address} onChange={e => setAddress(e.target.value)} rows={2} className="w-full py-3 px-3.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 focus:outline-none focus:ring-[3px] focus:ring-blue-600/15 focus:border-blue-600 focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm shadow-slate-100/50 resize-y" />
+                  <textarea value={address} onChange={e => setAddress(e.target.value)} rows={2} className="w-full py-3 px-3.5 text-sm bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 transition-all duration-200 focus:outline-none focus:ring-[3px] focus:ring-[var(--navy)]/15 focus:border-[var(--navy)] focus:bg-white placeholder:text-slate-400 hover:border-slate-300 shadow-sm shadow-slate-100/50 resize-y" />
                 </Field>
                 <Field label="PAN">
                   <input type="text" value={pan} onChange={e => setPan(e.target.value.toUpperCase())} placeholder="AAAAA0000A" maxLength={10} className={`${inp} font-mono uppercase`} />
@@ -653,8 +651,8 @@ export default function SettingsPage() {
                     { label: 'BS Format', val: entityConfig.nav.balanceSheetFormat, Icon: BookOpen }
                   ].filter(({ label }) => !isIndividual || label === 'ITR Form').map(({ label, val, Icon }) => {
                     return (
-                      <div key={label} className="bg-slate-50/40 border border-slate-200/60 rounded-2xl p-4 flex flex-col items-start shadow-sm hover:border-blue-200 hover:bg-blue-50/10 transition-colors">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-2.5">
+                      <div key={label} className="bg-slate-50/40 border border-slate-200/60 rounded-2xl p-4 flex flex-col items-start shadow-sm hover:border-[var(--sand)] hover:bg-[var(--cream)]/10 transition-colors">
+                        <div className="w-8 h-8 rounded-lg bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center mb-2.5">
                           <Icon className="h-4 w-4" />
                         </div>
                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{label}</span>
@@ -691,7 +689,7 @@ export default function SettingsPage() {
                 {showDisclosureLevel && (
                   <div className="mt-6 bg-slate-50/30 border border-slate-200/60 rounded-2xl p-5">
                     <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2">ICAI disclosure level (non-corporate)</label>
-                    <select value={disclosureLevel} onChange={e => setDisclosureLevel(e.target.value as any)} className="w-full max-w-sm h-11 px-3.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-[3px] focus:ring-blue-600/15 focus:border-blue-600 focus:bg-white shadow-sm shadow-slate-100/50">
+                    <select value={disclosureLevel} onChange={e => setDisclosureLevel(e.target.value as any)} className="w-full max-w-sm h-11 px-3.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-[3px] focus:ring-[var(--navy)]/15 focus:border-[var(--navy)] focus:bg-white shadow-sm shadow-slate-100/50">
                       <option value="">— Not set —</option>
                       <option value="I">Level I (Turnover &gt; ₹50cr / Borrowings &gt; ₹10cr)</option>
                       <option value="II">Level II</option>
@@ -728,7 +726,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
 
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <FileCheck className="h-4 w-4" />
                 </div>
                 <div>
@@ -776,7 +774,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
               
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <Calendar className="h-4 w-4" />
                 </div>
                 <div>
@@ -799,11 +797,11 @@ export default function SettingsPage() {
                 </Field>
               </div>
 
-              <div className="bg-blue-50/40 border border-blue-150 rounded-2xl p-5 text-sm text-blue-800 flex items-start gap-3 mt-6">
-                <Info className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+              <div className="bg-[var(--cream)]/40 border border-[var(--sand)] rounded-2xl p-5 text-sm text-[var(--navy-2)] flex items-start gap-3 mt-6">
+                <Info className="h-5 w-5 text-[var(--navy)] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold">India Statutory Format Notice</p>
-                  <p className="text-xs text-blue-700/95 mt-1 leading-relaxed">In India, the standard financial year runs from April 1 to March 31. Modifying the start month alters calendar calculations, ledger periods, and tax schedules across all worksheets.</p>
+                  <p className="text-xs text-[var(--navy-2)]/95 mt-1 leading-relaxed">In India, the standard financial year runs from April 1 to March 31. Modifying the start month alters calendar calculations, ledger periods, and tax schedules across all worksheets.</p>
                 </div>
               </div>
             </div>
@@ -820,7 +818,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
               
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <Lock className="h-4 w-4" />
                 </div>
                 <div>
@@ -873,7 +871,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
               
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <Printer className="h-4 w-4" />
                 </div>
                 <div>
@@ -891,7 +889,7 @@ export default function SettingsPage() {
                         key={fmt} 
                         onClick={() => setExportFormat(fmt)} 
                         className={`px-5 py-2 text-xs font-bold rounded-lg uppercase transition-all duration-200
-                          ${exportFormat === fmt ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}
+                          ${exportFormat === fmt ? 'bg-[var(--navy)] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}`}
                       >
                         {fmt}
                       </button>
@@ -936,7 +934,7 @@ export default function SettingsPage() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500 opacity-20" />
               
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-100">
+                <div className="w-8 h-8 rounded-xl bg-[var(--cream)] text-[var(--navy)] flex items-center justify-center font-bold text-sm shadow-sm border border-[var(--sand)]">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div>
@@ -945,9 +943,9 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <div className="bg-blue-50/40 border border-blue-150 rounded-2xl p-5 text-sm text-blue-805">
-                <p className="font-bold flex items-center gap-1.5 mb-2"><Sparkles className="h-4 w-4 text-blue-600 animate-pulse" /> Custom Directive Examples</p>
-                <ul className="text-xs text-blue-700/95 space-y-1 list-disc list-inside leading-relaxed">
+              <div className="bg-[var(--cream)]/40 border border-[var(--sand)] rounded-2xl p-5 text-sm text-[var(--navy-2)]">
+                <p className="font-bold flex items-center gap-1.5 mb-2"><Sparkles className="h-4 w-4 text-[var(--navy)] animate-pulse" /> Custom Directive Examples</p>
+                <ul className="text-xs text-[var(--navy-2)]/95 space-y-1 list-disc list-inside leading-relaxed">
                   <li>TDS on professional fees is Section 194J at 10%.</li>
                   <li>Use WDV depreciation method for all computer assets.</li>
                   <li>GST rate for IT service code 998311 is 18%.</li>
@@ -963,7 +961,7 @@ export default function SettingsPage() {
                   onChange={e => setAiRules(e.target.value)}
                   rows={8}
                   placeholder="Enter custom directives here (one per line)..."
-                  className="w-full px-4 py-3.5 text-sm border border-slate-200 rounded-2xl bg-white text-slate-700 font-mono resize-y shadow-inner leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400"
+                  className="w-full px-4 py-3.5 text-sm border border-slate-200 rounded-2xl bg-white text-slate-700 font-mono resize-y shadow-inner leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/40 focus:border-[var(--navy)]"
                 />
                 <p className="text-[10px] text-slate-400 mt-1.5 leading-snug">These directives are injected into the CARP AI's instructions for this workspace, so the assistant follows your firm's conventions when posting entries.</p>
               </div>

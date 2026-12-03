@@ -14,7 +14,7 @@ import { BrandLogo } from '@/components/layout/BrandLogo';
 import { prefetchRoute } from '@/lib/routePrefetch';
 
 const ENTITY_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  sole_proprietorship: { bg: 'bg-blue-50',   text: 'text-blue-700',   border: 'border-blue-100' },
+  sole_proprietorship: { bg: 'bg-[var(--cream)]',   text: 'text-[var(--navy-2)]',   border: 'border-[var(--sand)]' },
   partnership:        { bg: 'bg-violet-50',  text: 'text-violet-700', border: 'border-violet-100' },
   llp:                { bg: 'bg-indigo-50',  text: 'text-indigo-700', border: 'border-indigo-100' },
   opc:                { bg: 'bg-sky-50',     text: 'text-sky-700',    border: 'border-sky-100' },
@@ -456,7 +456,7 @@ export default function CompaniesPage() {
       <main className="px-4 sm:px-6 py-8">
         {loading ? (
           <div className="flex items-center justify-center py-24">
-            <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+            <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
           </div>
 
         ) : companies.length === 0 ? (
@@ -465,8 +465,8 @@ export default function CompaniesPage() {
             <div className="icon-badge mb-5" style={{ width: '4rem', height: '4rem' }}>
               <Building2 className="h-8 w-8" />
             </div>
-            <h2 className="text-lg font-bold text-gray-900 mb-2">No companies yet</h2>
-            <p className="text-sm text-gray-500 mb-6 max-w-xs">
+            <h2 className="text-lg font-bold text-[var(--ink)] mb-2">No companies yet</h2>
+            <p className="text-sm text-[var(--ink-3)] mb-6 max-w-xs">
               Create your first company to start managing journal entries and financial statements.
             </p>
             <Link to="/companies/create" className="btn-pill-primary">
@@ -480,18 +480,18 @@ export default function CompaniesPage() {
             {/* ── Toolbar ── */}
             <div className="flex items-center justify-between mb-5">
               <div>
-                <p className="text-sm font-semibold text-gray-800">
+                <p className="text-sm font-semibold text-[var(--ink)]">
                   {filtered.length} {filtered.length === 1 ? 'Company' : 'Companies'}
                 </p>
               </div>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--ink-3)]" />
                 <input
                   type="text"
                   placeholder="Search by name, entity type, PAN…"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="pl-9 pr-4 py-2 text-sm bg-white border border-gray-200 rounded-full w-72 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-gray-400 shadow-sm"
+                  className="pl-9 pr-4 py-2 text-sm bg-white border border-[var(--sand)] rounded-full w-72 focus:outline-none focus:ring-2 focus:ring-[var(--navy)] focus:border-transparent placeholder:text-[var(--ink-3)] shadow-sm"
                 />
               </div>
             </div>
@@ -500,7 +500,7 @@ export default function CompaniesPage() {
             <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))]">
               {filtered.map(company => {
                 const meta   = ENTITY_TYPES[company.entity_type as EntityType];
-                const colors = ENTITY_COLORS[company.entity_type] ?? { bg: 'bg-gray-50', text: 'text-gray-600', border: 'border-gray-200' };
+                const colors = ENTITY_COLORS[company.entity_type] ?? { bg: 'bg-[var(--cream-2)]', text: 'text-[var(--ink-2)]', border: 'border-[var(--sand)]' };
                 return (
                   <Link
                     key={company.id}
@@ -509,13 +509,13 @@ export default function CompaniesPage() {
                     onKeyDown={(e) => onCardKeyDown(e, company)}
                     onMouseEnter={() => prefetchRoute(`/company/${company.id}`)}
                     onFocus={() => prefetchRoute(`/company/${company.id}`)}
-                    className="group stat-card hover:border-blue-200 !p-5 block"
+                    className="group stat-card hover:border-[var(--sand)] !p-5 block"
                   >
                     <div className="flex items-start mb-3">
                       <div className="flex items-start gap-3 min-w-0">
                         <span className="icon-badge icon-badge-sm mt-0.5 shrink-0"><Building2 className="h-4 w-4" /></span>
                         <div className="min-w-0">
-                          <h3 className="font-bold text-gray-900 line-clamp-2 group-hover:text-blue-700 transition-colors text-sm" title={company.name}>
+                          <h3 className="font-bold text-[var(--ink)] line-clamp-2 group-hover:text-[var(--navy-2)] transition-colors text-sm" title={company.name}>
                             {company.name}
                           </h3>
                           <span className={`inline-flex items-center mt-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${colors.bg} ${colors.text} ${colors.border}`}>
@@ -525,28 +525,28 @@ export default function CompaniesPage() {
                       </div>
                     </div>
 
-                    <div className="space-y-1 text-xs text-gray-500">
+                    <div className="space-y-1 text-xs text-[var(--ink-3)]">
                       {company.entity_details?.pan && (
                         <div className="flex items-center gap-1.5">
-                          <span className="text-gray-400 w-12 shrink-0">PAN</span>
-                          <span className="font-mono font-medium text-gray-700 truncate">{company.entity_details.pan}</span>
+                          <span className="text-[var(--ink-3)] w-12 shrink-0">PAN</span>
+                          <span className="font-mono font-medium text-[var(--ink-2)] truncate">{company.entity_details.pan}</span>
                         </div>
                       )}
                       {company.gst_status !== 'unregistered' && company.gst_details?.gstin && (
                         <div className="flex items-center gap-1.5">
-                          <span className="text-gray-400 w-12 shrink-0">GSTIN</span>
-                          <span className="font-mono font-medium text-gray-700 truncate">{company.gst_details.gstin}</span>
+                          <span className="text-[var(--ink-3)] w-12 shrink-0">GSTIN</span>
+                          <span className="font-mono font-medium text-[var(--ink-2)] truncate">{company.gst_details.gstin}</span>
                         </div>
                       )}
                       <div className="flex items-center gap-1.5">
-                        <span className="text-gray-400 w-12 shrink-0">Method</span>
+                        <span className="text-[var(--ink-3)] w-12 shrink-0">Method</span>
                         <span>{company.accounting_method === 'mercantile' ? 'Accrual (Mercantile)' : 'Cash Basis'}</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-                      <span className="text-[11px] text-gray-400">{fmtDate(company.created_at)}</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-gray-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all" />
+                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-[var(--cream)]">
+                      <span className="text-[11px] text-[var(--ink-3)]">{fmtDate(company.created_at)}</span>
+                      <ChevronRight className="h-3.5 w-3.5 text-[var(--sand-2)] group-hover:text-[var(--navy)] group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </Link>
                 );
@@ -605,7 +605,7 @@ export default function CompaniesPage() {
                   <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Areas of Expertise</span>
                   <div className="flex flex-wrap gap-1.5">
                     {registrationData.expertise.map(exp => (
-                      <span key={exp} className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-100 rounded-full text-xs font-bold text-blue-700">
+                      <span key={exp} className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--cream)] border border-[var(--sand)] rounded-full text-xs font-bold text-[var(--navy-2)]">
                         <Award className="h-3 w-3 shrink-0" />
                         {exp}
                       </span>

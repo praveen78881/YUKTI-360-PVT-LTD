@@ -71,8 +71,8 @@ function NoteRow({ note, data, isOpen, onToggle, companyId, onNavigate }: NoteRo
           isOpen
             ? isIncome
               ? 'border-emerald-400 bg-emerald-50/30'
-              : 'border-blue-400 bg-blue-50/20'
-            : 'border-transparent hover:border-gray-200 hover:bg-gray-50/50'
+              : 'border-[var(--navy)] bg-[var(--cream)]/20'
+            : 'border-transparent hover:border-[var(--sand)] hover:bg-[var(--cream-2)]'
         }`}
       >
         {/* Note number badge */}
@@ -81,47 +81,47 @@ function NoteRow({ note, data, isOpen, onToggle, companyId, onNavigate }: NoteRo
             isOpen
               ? isIncome
                 ? 'bg-emerald-100 text-emerald-700'
-                : 'bg-blue-100 text-blue-700'
-              : 'bg-gray-100 text-gray-500'
+                : 'bg-[var(--cream)] text-[var(--navy-2)]'
+              : 'bg-[var(--cream)] text-[var(--ink-3)]'
           }`}
         >
           {note.no}
         </span>
 
         {/* Title */}
-        <span className={`flex-1 text-[13px] font-medium transition-colors ${isOpen ? 'text-gray-900' : 'text-gray-600'}`}>
+        <span className={`flex-1 text-[13px] font-medium transition-colors ${isOpen ? 'text-[var(--ink)]' : 'text-[var(--ink-2)]'}`}>
           {note.title}
         </span>
 
         {/* Total */}
         <span className={`font-mono text-[13px] tabular-nums mr-2 font-semibold transition-colors ${
           isOpen
-            ? isIncome ? 'text-emerald-700' : 'text-blue-700'
-            : 'text-gray-700'
+            ? isIncome ? 'text-emerald-700' : 'text-[var(--navy-2)]'
+            : 'text-[var(--ink-2)]'
         }`}>
           {fmtAmt(data.total)}
         </span>
 
         {/* Chevron */}
         {isOpen
-          ? <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-colors ${isIncome ? 'text-emerald-400' : 'text-blue-400'}`} />
-          : <ChevronRight className="h-3.5 w-3.5 shrink-0 text-gray-300" />
+          ? <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-colors ${isIncome ? 'text-emerald-400' : 'text-[var(--slate-blue)]'}`} />
+          : <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--sand-2)]" />
         }
       </button>
 
       {/* Expanded breakdown table */}
       {isOpen && (
-        <div className={`mx-5 mb-4 rounded-xl overflow-hidden border ${isIncome ? 'border-emerald-100' : 'border-blue-100'}`}>
+        <div className={`mx-5 mb-4 rounded-xl overflow-hidden border ${isIncome ? 'border-emerald-100' : 'border-[var(--sand)]'}`}>
           <table className="w-full text-sm">
             <thead>
-              <tr className={`border-b ${isIncome ? 'border-emerald-100 bg-emerald-50/60' : 'border-blue-100 bg-blue-50/40'}`}>
-                <th className="px-4 py-2.5 text-left text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+              <tr className={`border-b ${isIncome ? 'border-emerald-100 bg-emerald-50/60' : 'border-[var(--sand)] bg-[var(--cream)]/40'}`}>
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider">
                   Particulars
                 </th>
-                <th className="px-4 py-2.5 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider w-44">
+                <th className="px-4 py-2.5 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider w-44">
                   Current Year (₹)
                 </th>
-                <th className="px-4 py-2.5 text-right text-[10px] font-semibold text-gray-500 uppercase tracking-wider w-40">
+                <th className="px-4 py-2.5 text-right text-[10px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">
                   Previous Year (₹)
                 </th>
               </tr>
@@ -129,7 +129,7 @@ function NoteRow({ note, data, isOpen, onToggle, companyId, onNavigate }: NoteRo
             <tbody>
               {data.rows.length === 0 ? (
                 <tr>
-                  <td colSpan={3} className="px-4 py-6 text-center text-[12px] text-gray-400">
+                  <td colSpan={3} className="px-4 py-6 text-center text-[12px] text-[var(--ink-3)]">
                     No accounts posted under this head yet.
                   </td>
                 </tr>
@@ -137,33 +137,33 @@ function NoteRow({ note, data, isOpen, onToggle, companyId, onNavigate }: NoteRo
                 data.rows.map((r, i) => (
                   <tr
                     key={i}
-                    className="border-b border-gray-100/80 group hover:bg-white/70 transition-colors"
+                    className="border-b border-[var(--cream)]/80 group hover:bg-white/70 transition-colors"
                   >
                     <td className="px-4 py-2.5">
                       <button
                         type="button"
                         onClick={() => onNavigate(r.name)}
-                        className="text-blue-600 hover:text-blue-800 text-left font-medium flex items-center gap-1.5 group-hover:underline text-[13px]"
+                        className="text-[var(--navy)] hover:text-[var(--navy-2)] text-left font-medium flex items-center gap-1.5 group-hover:underline text-[13px]"
                       >
                         {r.name}
                         <MoveRight className="h-3 w-3 opacity-0 group-hover:opacity-60 transition-opacity shrink-0" />
                       </button>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[13px] tabular-nums text-gray-800">
+                    <td className="px-4 py-2.5 text-right font-mono text-[13px] tabular-nums text-[var(--ink)]">
                       {fmtAmt(r.amount)}
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[13px] tabular-nums text-gray-400">—</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[13px] tabular-nums text-[var(--ink-3)]">—</td>
                   </tr>
                 ))
               )}
             </tbody>
             <tfoot>
-              <tr className={`border-t-2 ${isIncome ? 'border-emerald-200 bg-emerald-50/40' : 'border-blue-200 bg-blue-50/30'}`}>
-                <td className="px-4 py-3 font-semibold text-gray-900 text-[13px]">{data.totalLabel}</td>
-                <td className={`px-4 py-3 text-right font-mono font-bold text-[13px] tabular-nums ${isIncome ? 'text-emerald-800' : 'text-blue-800'}`}>
+              <tr className={`border-t-2 ${isIncome ? 'border-emerald-200 bg-emerald-50/40' : 'border-[var(--sand)] bg-[var(--cream)]/30'}`}>
+                <td className="px-4 py-3 font-semibold text-[var(--ink)] text-[13px]">{data.totalLabel}</td>
+                <td className={`px-4 py-3 text-right font-mono font-bold text-[13px] tabular-nums ${isIncome ? 'text-emerald-800' : 'text-[var(--navy-2)]'}`}>
                   {fmtAmt(data.total)}
                 </td>
-                <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums text-gray-400">—</td>
+                <td className="px-4 py-3 text-right font-mono text-[13px] tabular-nums text-[var(--ink-3)]">—</td>
               </tr>
             </tfoot>
           </table>
@@ -234,11 +234,11 @@ export function ProfitLossNotesStrip(props: ProfitLossNotesStripProps) {
   const renderGroup = (notes: NoteConfig[], label: string, colorClass: string, textClass: string) => (
     <div>
       {/* Group label */}
-      <div className={`px-5 py-2 ${colorClass} border-b border-gray-100`}>
+      <div className={`px-5 py-2 ${colorClass} border-b border-[var(--cream)]`}>
         <span className={`text-[10px] font-bold uppercase tracking-widest ${textClass}`}>{label}</span>
       </div>
       {notes.map((note, i) => (
-        <div key={note.no} className={i < notes.length - 1 ? 'border-b border-gray-100' : ''}>
+        <div key={note.no} className={i < notes.length - 1 ? 'border-b border-[var(--cream)]' : ''}>
           <NoteRow
             note={note}
             data={getBreakdown(note.no)}
@@ -253,26 +253,26 @@ export function ProfitLossNotesStrip(props: ProfitLossNotesStripProps) {
   );
 
   return (
-    <div className="mt-8 bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+    <div className="mt-8 bg-white border border-[var(--sand)] rounded-xl overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="flex items-start justify-between px-5 py-4 border-b border-gray-200 bg-gray-50/60">
+      <div className="flex items-start justify-between px-5 py-4 border-b border-[var(--sand)] bg-[var(--cream-2)]/60">
         <div>
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Annexure</p>
-          <h3 className="text-sm font-bold text-gray-900 mt-0.5">Notes to the Statement of Profit and Loss</h3>
-          <p className="text-[11px] text-gray-400 mt-0.5">{props.companyName} · {props.period}</p>
+          <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest">Annexure</p>
+          <h3 className="text-sm font-bold text-[var(--ink)] mt-0.5">Notes to the Statement of Profit and Loss</h3>
+          <p className="text-[11px] text-[var(--ink-3)] mt-0.5">{props.companyName} · {props.period}</p>
         </div>
         <div className="flex gap-1 mt-1">
           <button
             type="button"
             onClick={() => setOpenNotes(new Set([1, 2, 3, 4, 5, 6, 7, 8]))}
-            className="h-6 px-2.5 text-[10px] font-semibold text-gray-500 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            className="h-6 px-2.5 text-[10px] font-semibold text-[var(--ink-3)] bg-white border border-[var(--sand)] rounded-lg hover:bg-[var(--cream-2)] transition-colors"
           >
             Expand all
           </button>
           <button
             type="button"
             onClick={() => setOpenNotes(new Set())}
-            className="h-6 px-2.5 text-[10px] font-semibold text-gray-500 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            className="h-6 px-2.5 text-[10px] font-semibold text-[var(--ink-3)] bg-white border border-[var(--sand)] rounded-lg hover:bg-[var(--cream-2)] transition-colors"
           >
             Collapse
           </button>
@@ -283,14 +283,14 @@ export function ProfitLossNotesStrip(props: ProfitLossNotesStripProps) {
       {renderGroup(INCOME_NOTES, 'Income', 'bg-emerald-50/60', 'text-emerald-700')}
 
       {/* Divider */}
-      <div className="border-t border-gray-200" />
+      <div className="border-t border-[var(--sand)]" />
 
       {/* Expense notes */}
-      {renderGroup(EXPENSE_NOTES, 'Expenses', 'bg-blue-50/40', 'text-blue-700')}
+      {renderGroup(EXPENSE_NOTES, 'Expenses', 'bg-[var(--cream)]/40', 'text-[var(--navy-2)]')}
 
       {/* Footer hint */}
-      <div className="px-5 py-2.5 border-t border-gray-100 bg-gray-50/40">
-        <p className="text-[10px] text-gray-400">Click any account name to open its running ledger.</p>
+      <div className="px-5 py-2.5 border-t border-[var(--cream)] bg-[var(--cream-2)]/40">
+        <p className="text-[10px] text-[var(--ink-3)]">Click any account name to open its running ledger.</p>
       </div>
     </div>
   );

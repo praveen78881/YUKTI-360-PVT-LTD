@@ -40,20 +40,20 @@ function CsvTable({ content }: { content: string }) {
     });
   }, [content]);
 
-  if (!rows.length) return <p className="text-sm text-gray-400 italic">Empty CSV</p>;
+  if (!rows.length) return <p className="text-sm text-[var(--ink-3)] italic">Empty CSV</p>;
   const [headers, ...body] = rows;
   return (
     <div className="overflow-auto">
       <table className="min-w-full text-xs border-collapse">
         <thead>
-          <tr className="border-b-2 border-gray-300">
-            {headers.map((h, i) => <th key={i} className="text-left px-3 py-2 font-semibold text-gray-700">{h}</th>)}
+          <tr className="border-b-2 border-[var(--sand-2)]">
+            {headers.map((h, i) => <th key={i} className="text-left px-3 py-2 font-semibold text-[var(--ink-2)]">{h}</th>)}
           </tr>
         </thead>
         <tbody>
           {body.map((row, ri) => (
-            <tr key={ri} className="border-b border-gray-100">
-              {row.map((cell, ci) => <td key={ci} className="px-3 py-1.5 text-gray-600">{cell}</td>)}
+            <tr key={ri} className="border-b border-[var(--cream)]">
+              {row.map((cell, ci) => <td key={ci} className="px-3 py-1.5 text-[var(--ink-2)]">{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -195,9 +195,9 @@ export default function FoldersPage() {
     return (
       <div className="-m-4 sm:-m-6 flex items-center justify-center" style={{ minHeight: 'calc(100vh - 56px)', background: '#E7F0F9' }}>
         <div className="text-center">
-          <FolderOpen className="h-14 w-14 text-gray-300 mx-auto mb-4" />
-          <p className="text-sm font-medium text-gray-500 mb-1">No file open</p>
-          <p className="text-xs text-gray-400">
+          <FolderOpen className="h-14 w-14 text-[var(--sand-2)] mx-auto mb-4" />
+          <p className="text-sm font-medium text-[var(--ink-3)] mb-1">No file open</p>
+          <p className="text-xs text-[var(--ink-3)]">
             Right-click <strong>WORKSPACE</strong> in the sidebar to create a file,<br />
             or ask CARP to generate a report.
           </p>
@@ -211,15 +211,15 @@ export default function FoldersPage() {
   return (
     <div className="flex flex-col -m-4 sm:-m-6" style={{ minHeight: 'calc(100vh - 56px)', background: '#E7F0F9' }}>
       {/* Toolbar bar — slim, above the A4 canvas */}
-      <div className="flex items-center gap-2 px-4 py-2 bg-white border-b border-gray-200 shrink-0">
-        <FileText className="h-4 w-4 text-gray-400 shrink-0" />
-        <span className="text-sm font-semibold text-gray-800 truncate flex-1">{file.name}</span>
-        <span className="text-[11px] text-gray-400 hidden sm:block">{formatDate(file.created_at)}</span>
+      <div className="flex items-center gap-2 px-4 py-2 bg-white border-b border-[var(--sand)] shrink-0">
+        <FileText className="h-4 w-4 text-[var(--ink-3)] shrink-0" />
+        <span className="text-sm font-semibold text-[var(--ink)] truncate flex-1">{file.name}</span>
+        <span className="text-[11px] text-[var(--ink-3)] hidden sm:block">{formatDate(file.created_at)}</span>
 
         {/* Save status */}
         <span className={`text-[11px] font-medium transition-colors ${
           savedStatus === 'saved' ? 'text-green-500' :
-          savedStatus === 'saving' ? 'text-amber-500' : 'text-gray-400'
+          savedStatus === 'saving' ? 'text-amber-500' : 'text-[var(--ink-3)]'
         }`}>
           {savedStatus === 'saved' ? '✓ Saved' : savedStatus === 'saving' ? 'Saving…' : '● Unsaved'}
         </span>
@@ -229,13 +229,13 @@ export default function FoldersPage() {
           <button
             onClick={() => setShowRaw(!showRaw)}
             title={showRaw ? 'Preview' : 'Edit source'}
-            className="p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors"
           >
             {showRaw ? <Eye className="h-3.5 w-3.5" /> : <Code className="h-3.5 w-3.5" />}
           </button>
         )}
 
-        <button onClick={handleDownload} title="Download" className="p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+        <button onClick={handleDownload} title="Download" className="p-1.5 rounded text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors">
           <Download className="h-3.5 w-3.5" />
         </button>
         <button onClick={handleDelete} title="Delete file" className="p-1.5 rounded text-red-300 hover:text-red-600 hover:bg-red-50 transition-colors">

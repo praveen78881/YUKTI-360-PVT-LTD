@@ -1,7 +1,5 @@
-/* Company dashboard — the AI assistant is the screen.
- * The previous dashboard is preserved verbatim in ./_dashboard-legacy.tsx. */
-import { AssistantStage } from '@/components/avatar/AssistantStage';
+import { CompanyDashboard } from '@/components/dashboard/CompanyDashboard';
 
 export default function CompanyOverviewPage() {
-  return <AssistantStage />;
+  return <CompanyDashboard />;
 }

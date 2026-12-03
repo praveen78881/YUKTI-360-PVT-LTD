@@ -51,11 +51,11 @@ export function ScheduleIIIAgeingCard({
   const total = rows.reduce((s, r) => s + (r.scheduleIIIAgeing?.total || 0), 0);
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-100 px-4 py-2.5">
+    <div className="rounded-xl border border-[var(--sand)] bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--cream)] px-4 py-2.5">
         <div className="min-w-0">
-          <h3 className="text-sm font-bold text-gray-800">{title}</h3>
-          {onBasisChange && <p className="mt-0.5 text-[11px] text-gray-500">{AGEING_BASIS_CAPTION[basis]}</p>}
+          <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
+          {onBasisChange && <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{AGEING_BASIS_CAPTION[basis]}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {onBasisChange && (
@@ -64,24 +64,24 @@ export function ScheduleIIIAgeingCard({
               <SegmentedToggle label="Age by" options={AGEING_BASIS_OPTIONS} value={basis} onChange={onBasisChange} />
             </div>
           )}
-          <span className="text-[11px] text-gray-400">As at {asAt}</span>
+          <span className="text-[11px] text-[var(--ink-3)]">As at {asAt}</span>
         </div>
       </div>
       <div className="overflow-x-auto">
         <table className={`w-full text-xs ${basis === 'due' ? 'min-w-[800px]' : 'min-w-[700px]'}`}>
           <thead>
-            <tr className="border-b border-gray-100 bg-gray-50/80">
-              <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">{nameHeader}</th>
+            <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+              <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">{nameHeader}</th>
               {columns.map((c) => (
-                <th key={c.key} className="px-3 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">{c.label}</th>
+                <th key={c.key} className="px-3 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">{c.label}</th>
               ))}
-              <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Total</th>
+              <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Total</th>
             </tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={columns.length + 2} className="px-4 py-12 text-center text-xs text-gray-400">{emptyText}</td>
+                <td colSpan={columns.length + 2} className="px-4 py-12 text-center text-xs text-[var(--ink-3)]">{emptyText}</td>
               </tr>
             ) : (
               <>
@@ -95,23 +95,23 @@ export function ScheduleIIIAgeingCard({
                       onClick={onSelect ? () => onSelect(row.accountName) : undefined}
                       onKeyDown={onSelect ? (e) => { if (e.key === 'Enter') onSelect(row.accountName); } : undefined}
                       tabIndex={onSelect ? 0 : undefined}
-                      className={`border-t border-gray-50 transition-colors ${onSelect ? 'cursor-pointer' : ''} ${selected ? 'bg-blue-50/60' : 'hover:bg-gray-50/60'}`}
+                      className={`border-t border-[var(--cream-2)] transition-colors ${onSelect ? 'cursor-pointer' : ''} ${selected ? 'bg-[var(--cream)]/60' : 'hover:bg-[var(--cream-2)]/60'}`}
                     >
-                      <td className="px-4 py-2.5 text-[11px] font-semibold text-gray-800 max-w-[200px] truncate">{row.accountName}</td>
+                      <td className="px-4 py-2.5 text-[11px] font-semibold text-[var(--ink)] max-w-[200px] truncate">{row.accountName}</td>
                       {columns.map((c) => {
                         const v = s3[c.key];
-                        return <td key={c.key} className="px-3 py-2.5 text-right font-mono text-[11px] text-gray-700">{v ? inr(v) : '-'}</td>;
+                        return <td key={c.key} className="px-3 py-2.5 text-right font-mono text-[11px] text-[var(--ink-2)]">{v ? inr(v) : '-'}</td>;
                       })}
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-gray-900">{inr(s3.total)}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-[var(--ink)]">{inr(s3.total)}</td>
                     </tr>
                   );
                 })}
-                <tr className="border-t-2 border-gray-200 bg-gray-50/50 font-bold">
-                  <td className="px-4 py-2.5 text-[11px] text-gray-700">Total</td>
+                <tr className="border-t-2 border-[var(--sand)] bg-[var(--cream-2)] font-bold">
+                  <td className="px-4 py-2.5 text-[11px] text-[var(--ink-2)]">Total</td>
                   {columns.map((c) => (
-                    <td key={c.key} className="px-3 py-2.5 text-right font-mono text-[11px] text-gray-900">{inr(sum(c.key))}</td>
+                    <td key={c.key} className="px-3 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">{inr(sum(c.key))}</td>
                   ))}
-                  <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-900">{inr(total)}</td>
+                  <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink)]">{inr(total)}</td>
                 </tr>
               </>
             )}

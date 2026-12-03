@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -27,7 +26,7 @@ export default function TradingAccountPage() {
   const tradingAccount = useMemo(() => computeTradingAccount(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -61,26 +60,15 @@ export default function TradingAccountPage() {
 
   return (
     <div>
-      <PageHeader title="Trading Account" description="Gross Profit / Loss computation">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Trading Account" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
-
-      {/* Gross Profit/Loss indicator */}
-      {!loading && entries.length > 0 && (
-        <div className={
-          tradingAccount.grossProfit >= 0
-             ? "tally-ok" : "tally-err"}>
-          {tradingAccount.grossProfit >= 0
-            ? `Gross Profit: ${formatIndianCurrency(tradingAccount.grossProfit)}`
-            : `Gross Loss: ${formatIndianCurrency(Math.abs(tradingAccount.grossProfit))}`}
-        </div>
-      )}
+        <ExportButtons title="Trading Account" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : (
         <TAccountFormat
           title="Trading Account"

@@ -87,10 +87,10 @@ export function CashBookFormat({
 
   const tableClass = `w-full table-fixed ${
     colType === 'single' ? 'text-[13px]' : 'text-[11px]'
-  } [&_th]:border-r [&_th]:border-gray-200 [&_th:last-child]:border-r-0 [&_td]:border-r [&_td]:border-gray-200 [&_td:last-child]:border-r-0`;
+  } [&_th]:border-r [&_th]:border-[var(--sand)] [&_th:last-child]:border-r-0 [&_td]:border-r [&_td]:border-[var(--sand)] [&_td:last-child]:border-r-0`;
 
   const titleThClass =
-    'bg-gray-50 px-3 py-2 border-b border-gray-200 text-xs font-bold text-gray-500 uppercase tracking-wider text-center';
+    'bg-[rgba(23,69,127,0.07)] px-3 py-2 border-b border-[var(--sand)] text-xs font-bold text-[var(--navy)] uppercase tracking-wider text-center';
 
   const toMonthKey = (isoDate: string) => isoDate.slice(0, 7); // YYYY-MM
 
@@ -123,7 +123,7 @@ export function CashBookFormat({
   // `span` > 1 only when the OTHER side of this row is a multi-account entry: this
   // side's single line then spans all of that block's sub-rows and sits at the top.
   const sideCells = (m: CellModel, isPayment: boolean, span = 1) => {
-    const divider = isPayment ? 'border-l-2 border-gray-300' : '';
+    const divider = isPayment ? 'border-l-2 border-[var(--sand-2)]' : '';
     const tint = m.tint || '';
     const rs = span > 1 ? span : undefined;
     const top = span > 1 ? 'align-top' : '';
@@ -168,7 +168,7 @@ export function CashBookFormat({
         >
           {m.particulars ?? ''}
         </td>
-        <td rowSpan={rs} className={`${lfWidth} ${cellPad} ${smallText} text-center text-gray-400 ${top} ${tint}`}>{m.lf || ''}</td>
+        <td rowSpan={rs} className={`${lfWidth} ${cellPad} ${smallText} text-center text-[var(--ink-3)] ${top} ${tint}`}>{m.lf || ''}</td>
         {type === 'triple' && (
           <td
             rowSpan={rs}
@@ -200,11 +200,11 @@ export function CashBookFormat({
     return (
       <td
         rowSpan={rowSpan}
-        className={`${dateWidth} ${cellPad} ${smallText} text-gray-500 whitespace-nowrap align-top ${m.tint || ''} ${divider}`}
+        className={`${dateWidth} ${cellPad} ${smallText} text-[var(--ink-3)] whitespace-nowrap align-top ${m.tint || ''} ${divider}`}
       >
         {m.date ? <div>{m.date}</div> : null}
         {m.entryCode ? (
-          <div className="mt-1 text-[10px] font-mono font-semibold text-blue-600">{m.entryCode}</div>
+          <div className="mt-1 text-[10px] font-mono font-semibold text-[var(--navy)]">{m.entryCode}</div>
         ) : null}
       </td>
     );
@@ -225,7 +225,7 @@ export function CashBookFormat({
   const detailRows = (m: CellModel, isPayment: boolean, L: number): ReactNode[] => {
     const lines = m.details ?? [];
     const n = lines.length + 1; // + the posted line
-    const divider = isPayment ? 'border-l-2 border-gray-300' : '';
+    const divider = isPayment ? 'border-l-2 border-[var(--sand-2)]' : '';
     const reconcile = !!m.detailsReconcile;
     // Detail amounts go in the column the entry actually posted to.
     const col: 'cash' | 'bank' = (m.bank || 0) > 0 && !((m.cash || 0) > 0) ? 'bank' : 'cash';
@@ -244,21 +244,21 @@ export function CashBookFormat({
       const amount = reconcile
         ? d.signed < 0 ? `(${formatIndianNumber(d.amount)})` : formatIndianNumber(d.amount)
         : formatIndianNumber(d.amount);
-      const tone = reconcile ? 'text-gray-600' : 'text-gray-400';
+      const tone = reconcile ? 'text-[var(--ink-2)]' : 'text-[var(--ink-3)]';
       out[i] = (
         <>
           {i === 0 && dateCell(m, divider, L)}
-          <td className={`${particularsWidth} ${pad(i)} align-top break-words text-gray-700`}>
+          <td className={`${particularsWidth} ${pad(i)} align-top break-words text-[var(--ink-2)]`}>
             {reconcile ? (
               d.account
             ) : (
               <span className="flex items-baseline justify-between gap-2">
                 <span className="min-w-0">{d.account}</span>
-                <span className="shrink-0 text-[10px] font-semibold text-gray-400">{d.side}</span>
+                <span className="shrink-0 text-[10px] font-semibold text-[var(--ink-3)]">{d.side}</span>
               </span>
             )}
           </td>
-          <td className={`${lfWidth} ${pad(i)} ${smallText} text-center text-gray-400 align-top`}>{d.lf}</td>
+          <td className={`${lfWidth} ${pad(i)} ${smallText} text-center text-[var(--ink-3)] align-top`}>{d.lf}</td>
           {type === 'triple' && <td className={`${discountWidth} ${pad(i)}`} />}
           <td className={`${amountCls} ${pad(i)} ${tone}`}>{col === 'cash' ? amount : ''}</td>
           {hasBank && <td className={`${amountCls} ${pad(i)} ${tone}`}>{col === 'bank' ? amount : ''}</td>}
@@ -269,12 +269,12 @@ export function CashBookFormat({
     // Closing line: the posted figure — the one that feeds balances and totals.
     const last = n - 1;
     const posted = (v: number | undefined) => ((v || 0) > 0 ? formatIndianCurrency(v || 0) : '');
-    const rule = 'border-t border-gray-300';
+    const rule = 'border-t border-[var(--sand-2)]';
     out[last] = (
       <>
         <td className={`${particularsWidth} ${pad(last)} align-top`}>
           {!reconcile && (
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-3)]">
               {isPayment ? 'Paid' : 'Received'}
             </span>
           )}
@@ -307,39 +307,39 @@ export function CashBookFormat({
   };
 
   const headerCells = (isPayment: boolean) => {
-    const divider = isPayment ? 'border-l-2 border-gray-300' : '';
+    const divider = isPayment ? 'border-l-2 border-[var(--sand-2)]' : '';
     return (
       <>
         <th
-          className={`text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${dateWidth} ${thPad} ${divider}`}
+          className={`text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${dateWidth} ${thPad} ${divider}`}
         >
           Date
         </th>
         <th
-          className={`text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${particularsWidth} ${thPad}`}
+          className={`text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${particularsWidth} ${thPad}`}
         >
           Particulars
         </th>
         <th
-          className={`text-center text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${lfWidth} ${thPad}`}
+          className={`text-center text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${lfWidth} ${thPad}`}
         >
           LF
         </th>
         {type === 'triple' && (
           <th
-            className={`text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${discountWidth} px-1 py-1 text-[10px]`}
+            className={`text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${discountWidth} px-1 py-1 text-[10px]`}
           >
             Disc.
           </th>
         )}
         <th
-          className={`text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${amountWidth} ${amountThPad}`}
+          className={`text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${amountWidth} ${amountThPad}`}
         >
           Cash
         </th>
         {(type === 'double' || type === 'triple') && (
           <th
-            className={`text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${amountWidth} ${amountThPad}`}
+            className={`text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${amountWidth} ${amountThPad}`}
           >
             Bank
           </th>
@@ -349,11 +349,10 @@ export function CashBookFormat({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-      <div className="text-center py-3 border-b border-gray-200">
-        <p className="text-xs text-gray-500">{companyName}</p>
-        <h3 className="text-lg font-bold text-gray-900">Cash Book ({typeLabel})</h3>
-        <p className="text-sm text-gray-500">{period}</p>
+    <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+      <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+        <h3 className="text-base font-bold text-white uppercase tracking-wide">Cash Book ({typeLabel})</h3>
+        <p className="text-xs text-white/60 mt-0.5">{period}</p>
       </div>
 
       {/* Monthly divisions are mandatory (Month/Quarter/Year all show monthly splits) */}
@@ -382,22 +381,8 @@ export function CashBookFormat({
               const monthClosingCash = monthOpeningCash + receiptsCash - paymentsCash;
               const monthClosingBank = monthOpeningBank + receiptsBank - paymentsBank;
 
-              // Skip visually empty months (no receipts/payments and unchanged opening/closing)
-              // when viewing a multi-month range. For a single-month filter, still show the
-              // month with b/d and c/d.
-              const hasActivity =
-                receiptsCash !== 0 || receiptsBank !== 0 || paymentsCash !== 0 || paymentsBank !== 0;
-              if (
-                !isSingleMonthRange &&
-                !hasActivity &&
-                monthOpeningCash === monthClosingCash &&
-                monthOpeningBank === monthClosingBank
-              ) {
-                // Carry forward balances but do not render this month.
-                monthOpeningCash = monthClosingCash;
-                monthOpeningBank = monthClosingBank;
-                return null;
-              }
+              // Always render every month — even without transactions — so that the
+              // opening/closing balance and total row are always visible.
 
               const monthDiscountReceived =
                 type === 'triple' ? monthReceipts.reduce((s, r) => s + (r.discountAmount || 0), 0) : undefined;
@@ -420,7 +405,7 @@ export function CashBookFormat({
                   particulars: 'To Balance b/d',
                   cash: monthOpeningCash,
                   bank: monthOpeningBank,
-                  tint: 'bg-blue-50/30',
+                  tint: 'bg-[var(--cream)]/30',
                 },
                 ...monthReceipts.map<CellModel>((r) => ({
                   date: r.date,
@@ -459,7 +444,7 @@ export function CashBookFormat({
                 const L = Math.max(lineCount(rm), lineCount(pm));
                 if (L === 1) {
                   return (
-                    <tr key={`b-${r}`} className="border-b border-gray-100">
+                    <tr key={`b-${r}`} className="border-b border-[var(--cream)]">
                       {sideCells(rm, false)}
                       {sideCells(pm, true)}
                     </tr>
@@ -472,7 +457,7 @@ export function CashBookFormat({
                 const left = side(rm, false);
                 const right = side(pm, true);
                 return Array.from({ length: L }, (_, i) => (
-                  <tr key={`b-${r}-${i}`} className={i === L - 1 ? 'border-b border-gray-100' : ''}>
+                  <tr key={`b-${r}-${i}`} className={i === L - 1 ? 'border-b border-[var(--cream)]' : ''}>
                     {left[i]}
                     {right[i]}
                   </tr>
@@ -488,12 +473,12 @@ export function CashBookFormat({
                           <th colSpan={perSideCols} className={titleThClass}>
                             Receipts (Dr)
                           </th>
-                          <th colSpan={perSideCols} className={`${titleThClass} border-l-2 border-gray-300`}>
+                          <th colSpan={perSideCols} className={`${titleThClass} border-l-2 border-[var(--sand-2)]`}>
                             Payments (Cr)
                           </th>
                         </tr>
                       )}
-                      <tr className="bg-gray-50 border-b border-gray-200">
+                      <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                         {headerCells(false)}
                         {headerCells(true)}
                       </tr>
@@ -502,8 +487,8 @@ export function CashBookFormat({
                       {bodyRows}
                       {/* Closing balance: only the payments (Cr) side carries By Balance c/d;
                           the receipts side is blank but tinted to mirror it. */}
-                      <tr className="border-b border-gray-100">
-                        {sideCells({ empty: true, tint: 'bg-blue-50/30' }, false)}
+                      <tr className="border-b border-[var(--cream)]">
+                        {sideCells({ empty: true, tint: 'bg-[var(--cream)]/30' }, false)}
                         {sideCells(
                           {
                             balance: true,
@@ -512,13 +497,13 @@ export function CashBookFormat({
                             particulars: 'By Balance c/d',
                             cash: monthClosingCash,
                             bank: monthClosingBank,
-                            tint: 'bg-blue-50/30',
+                            tint: 'bg-[var(--cream)]/30',
                           },
                           true
                         )}
                       </tr>
                       {/* Total row — one <tr> spanning both sides, so Dr/Cr totals align. */}
-                      <tr className="bg-gray-100 font-semibold border-t border-gray-300">
+                      <tr className="bg-[var(--cream)] font-semibold border-t border-[var(--sand-2)]">
                         {sideCells(
                           {
                             total: true,

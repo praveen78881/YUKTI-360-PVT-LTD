@@ -26,8 +26,9 @@ function demoSeedRequested(): boolean {
     const flag = localStorage.getItem('yukti_seed_demo') === '1';
     // Review build: always seed so the link shows real-looking data.
     if (import.meta.env.VITE_ALLOW_DEMO_SEED === '1') return true;
-    // Dev: only behind the manual flag (unchanged behaviour).
-    return import.meta.env.DEV && flag;
+    // Dev: always seed so the developer sees populated screens.
+    if (import.meta.env.DEV) return true;
+    return flag;
   } catch { return false; }
 }
 if (demoSeedRequested()) {

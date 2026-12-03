@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -73,7 +72,7 @@ export default function BinCardPage() {
   const binCard = useMemo(() => selectedItem ? computeBinCard(entries, selectedItem) : [], [entries, selectedItem]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -88,27 +87,27 @@ export default function BinCardPage() {
 
   return (
     <div>
-      <PageHeader title="Bin Card" description="Quantity-wise stock movement for individual items">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          {binCard.length > 0 && (
-            <ExportButtons title={`Bin Card - ${selectedItem}`} companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={binCard} />
-          )}
         </div>
-      </PageHeader>
+        {binCard.length > 0 && (
+          <ExportButtons title={`Bin Card - ${selectedItem}`} companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={columns} data={binCard} />
+        )}
+      </div>
 
       {/* Item selector */}
-      <div className="mb-4 bg-white border border-gray-200 rounded-xl px-4 py-3">
-        <label className="text-sm font-medium text-gray-700 block mb-1">Select Item:</label>
+      <div className="mb-4 bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+        <label className="text-sm font-medium text-[var(--ink-2)] block mb-1">Select Item:</label>
         {loading ? (
-          <p className="text-sm text-gray-400">Loading items...</p>
+          <p className="text-sm text-[var(--ink-3)]">Loading items...</p>
         ) : stockItems.length === 0 ? (
-          <p className="text-sm text-gray-400">No stock items found. Create journal entries with Stock-in-Trade accounts.</p>
+          <p className="text-sm text-[var(--ink-3)]">No stock items found. Create journal entries with Stock-in-Trade accounts.</p>
         ) : (
           <select
             value={selectedItem}
             onChange={e => setSelectedItem(e.target.value)}
-            className="w-full max-w-md px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full max-w-md px-3 py-2 border border-[var(--sand)] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[var(--navy)]"
           >
             <option value="">— Select an item —</option>
             {stockItems.map(item => (
@@ -119,32 +118,32 @@ export default function BinCardPage() {
       </div>
 
       {selectedItem && binCard.length === 0 && !loading && (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No movements found for {selectedItem}.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No movements found for {selectedItem}.</p>
         </div>
       )}
 
       {selectedItem && binCard.length > 0 && (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Bin Card — {selectedItem}</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{fromDate} to {toDate}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Bin Card — {selectedItem}</h3>
+            <p className="text-xs text-white/60 mt-0.5">{fromDate} to {toDate}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0">
-                <tr className="bg-gray-50 border-b border-gray-200">
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                   {columns.map(col => (
-                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-semibold text-gray-500 uppercase tracking-wider ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
+                    <th key={col.key} className={`px-3 py-2.5 text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider ${col.align === 'right' ? 'text-right' : 'text-left'}`}>{col.header}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {binCard.map((r, i) => (
-                  <tr key={`${r.date}-${i}`} className="border-b border-gray-100">
+                  <tr key={`${r.date}-${i}`} className="border-b border-[var(--cream)]">
                     <td className="px-3 py-1.5 whitespace-nowrap">{r.date}</td>
-                    <td className="px-3 py-2 text-gray-700">{r.particulars}</td>
+                    <td className="px-3 py-2 text-[var(--ink-2)]">{r.particulars}</td>
                     <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{r.received > 0 ? formatIndianCurrency(r.received) : ''}</td>
                     <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">{r.issued > 0 ? formatIndianCurrency(r.issued) : ''}</td>
                     <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums font-semibold">{formatIndianCurrency(r.balance)}</td>

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
 import type { EntityType } from '@/types/company';
@@ -28,7 +27,7 @@ export default function AccountingPoliciesPage() {
   const [policies, setPolicies] = useState<Policy[]>(DEFAULT_POLICIES);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -49,41 +48,41 @@ export default function AccountingPoliciesPage() {
 
   return (
     <div>
-      <PageHeader title="Significant Accounting Policies" description="Notes to accounts — accounting policies disclosure">
+      <div className="flex items-center justify-end gap-2 mb-4">
         <ExportButtons title="Accounting Policies" companyName={company.name} entityType={entityLabel} dateRange="" columns={columns} data={data} />
-      </PageHeader>
+      </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Significant Accounting Policies</h3>
-            <p className="text-xs text-gray-400 mt-0.5">Notes forming part of the Financial Statements</p>
+      <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+        <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Significant Accounting Policies</h3>
+            <p className="text-xs text-white/60 mt-0.5">Notes forming part of the Financial Statements</p>
           </div>
         <div className="p-6 space-y-4">
           {policies.map((policy, i) => (
-            <div key={i} className="border border-gray-200 rounded-xl p-4">
+            <div key={i} className="border border-[var(--sand)] rounded-xl p-4">
               <div className="flex items-start gap-3">
-                <span className="text-sm font-bold text-gray-500 mt-1">{i + 1}.</span>
+                <span className="text-sm font-bold text-[var(--ink-3)] mt-1">{i + 1}.</span>
                 <div className="flex-1 space-y-2">
                   <input
                     type="text"
                     value={policy.heading}
                     onChange={e => updatePolicy(i, 'heading', e.target.value)}
-                    className="w-full px-2 py-1 text-sm font-bold border border-transparent hover:border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-2 py-1 text-sm font-bold border border-transparent hover:border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:border-transparent"
                   />
                   <textarea
                     value={policy.content}
                     onChange={e => updatePolicy(i, 'content', e.target.value)}
                     rows={3}
-                    className="w-full px-2 py-1 text-sm text-gray-700 border border-transparent hover:border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-transparent resize-y"
+                    className="w-full px-2 py-1 text-sm text-[var(--ink-2)] border border-transparent hover:border-[var(--sand)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:border-transparent resize-y"
                   />
                 </div>
               </div>
             </div>
           ))}
         </div>
-        <div className="px-6 py-3 border-t border-gray-200">
-          <button onClick={() => setPolicies([...policies, { heading: '', content: '' }])} className="text-xs text-blue-600 hover:underline">+ Add policy</button>
+        <div className="px-6 py-3 border-t border-[var(--sand)]">
+          <button onClick={() => setPolicies([...policies, { heading: '', content: '' }])} className="text-xs text-[var(--navy)] hover:underline">+ Add policy</button>
         </div>
       </div>
     </div>

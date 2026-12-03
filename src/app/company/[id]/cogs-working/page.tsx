@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
@@ -32,7 +31,7 @@ export default function CogsWorkingPage() {
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -61,11 +60,8 @@ export default function CogsWorkingPage() {
 
   return (
     <div>
-      <PageHeader
-        title="COGS Working"
-        description="Cost of Goods Sold working note derived from Trading Account"
-      >
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
@@ -74,74 +70,74 @@ export default function CogsWorkingPage() {
               setToDate(t);
             }}
           />
-          <ExportButtons
-            title="COGS Working"
-            companyName={company.name}
-            entityType={entityLabel}
-            dateRange={`${fromDate} to ${toDate}`}
-            columns={exportColumns}
-            data={exportData}
-          />
         </div>
-      </PageHeader>
+        <ExportButtons
+          title="COGS Working"
+          companyName={company.name}
+          entityType={entityLabel}
+          dateRange={`${fromDate} to ${toDate}`}
+          columns={exportColumns}
+          data={exportData}
+        />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">{company.name}</p>
-            <h3 className="text-base font-bold text-gray-900 mt-0.5">Cost of Goods Sold Working</h3>
-            <p className="text-xs text-gray-400 mt-0.5">{`For the period ${fromDate} to ${toDate}`}</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+            <p className="text-[11px] text-white/60 uppercase tracking-wide">{company.name}</p>
+            <h3 className="text-base font-bold text-white mt-0.5">Cost of Goods Sold Working</h3>
+            <p className="text-xs text-white/60 mt-0.5">{`For the period ${fromDate} to ${toDate}`}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-200">
-                  <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Particulars</th>
-                  <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-40">₹</th>
+                <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                  <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Particulars</th>
+                  <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-40">₹</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--sand)]">
                   <td className="px-3 py-2 font-semibold">Cost of Raw Materials Consumed (A)</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.rawMaterialsConsumed)}
                   </td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--sand)]">
                   <td className="px-3 py-2">Net WIP Adjustment (B)</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.netWipAdjustment)}
                   </td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--sand)]">
                   <td className="px-3 py-2">Total Manufacturing / Direct Expenses (C)</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.directManufacturingExpenses)}
                   </td>
                 </tr>
-                <tr className="border-b border-gray-200 bg-gray-50">
+                <tr className="border-b border-[var(--sand)] bg-[var(--cream-2)]">
                   <td className="px-3 py-2 font-semibold">Cost of Production (A + B + C)</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.costOfProduction)}
                   </td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--sand)]">
                   <td className="px-3 py-2">Add: Opening Stock of Finished Goods</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.openingFinishedGoods)}
                   </td>
                 </tr>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--sand)]">
                   <td className="px-3 py-2">Less: Closing Stock of Finished Goods</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums">
                     {formatIndianCurrency(cogsWorking.closingFinishedGoods)}
                   </td>
                 </tr>
-                <tr className="bg-gray-50">
+                <tr className="bg-[var(--cream-2)]">
                   <td className="px-3 py-2 font-bold">COST OF GOODS SOLD (COGS)</td>
                   <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums font-bold">
                     {formatIndianCurrency(cogsWorking.cogs)}

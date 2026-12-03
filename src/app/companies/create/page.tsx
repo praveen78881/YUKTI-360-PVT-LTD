@@ -73,10 +73,8 @@ const PAN_LETTER: Record<EntityType, string> = {
 };
 
 type StepKey = 'entity' | 'identity' | 'business' | 'partners' | 'contact' | 'tax' | 'review';
-function stepsFor(kind: Kind | null): StepKey[] {
-  if (kind === 'proprietor') return ['entity', 'identity', 'business', 'contact', 'tax', 'review'];
-  if (kind === 'firm') return ['entity', 'identity', 'partners', 'contact', 'tax', 'review'];
-  return ['entity', 'identity', 'contact', 'tax', 'review'];
+function stepsFor(_kind: Kind | null): StepKey[] {
+  return ['entity', 'identity', 'review'];
 }
 const STEP_LABEL: Record<StepKey, string> = {
   entity: 'Type', identity: 'Identity', business: 'Business', partners: 'Partners',
@@ -130,6 +128,12 @@ type WizardData = {
   /** "Do you deduct TDS?" — a TAN means yes. null until answered. */
   hasTan: boolean | null;
   tds_applicable: boolean; tcs_applicable: boolean;
+  uin: string;
+  gstPassword: string;
+  eInvoice: boolean;
+  eWaybill: boolean;
+  gstIssueDate: string;
+  district: string;
 };
 
 const defaultData: WizardData = {
@@ -142,6 +146,7 @@ const defaultData: WizardData = {
   businessNature: [], itrForm: '',
   gstChoice: null, gstScheme: 'regular', gstin: '', portalUsername: '',
   hasTan: null, tds_applicable: false, tcs_applicable: false,
+  uin: '', gstPassword: '', eInvoice: false, eWaybill: false, gstIssueDate: '', district: '',
 };
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
@@ -169,6 +174,8 @@ export default function CreateCompanyPage() {
   const [nameResults, setNameResults] = useState<{ cin: string; company_name: string }[] | null>(null);
   const [quotaBlock, setQuotaBlock] = useState<Exclude<QuotaCheck, { ok: true }> | null>(null);
   const [cooldownLeft, setCooldownLeft] = useState(0);
+  const [showGstModal, setShowGstModal] = useState(false);
+  const [showEinvoiceModal, setShowEinvoiceModal] = useState(false);
 
   // Tick the cooldown countdown; clear the block when it reaches zero.
   useEffect(() => {
@@ -235,9 +242,10 @@ export default function CreateCompanyPage() {
     }, 100);
   };
 
-  // ─── Per-step validation ────────────────────────────────────────────────────
+  // ─── Per-step validation (TESTING: disabled — accepts any input) ─────────
   const collectErrors = (key: StepKey, d: WizardData): Record<string, string> => {
     const e: Record<string, string> = {};
+    if (key !== 'entity') return e; // TESTING: skip validation on all steps except entity picker
     const k = d.entity_type ? kindOf(d.entity_type) : null;
     const isPersonal = k === 'individual' || k === 'proprietor';
 
@@ -322,17 +330,17 @@ export default function CreateCompanyPage() {
   const goBack = () => { setErrors({}); setStepIdx((s) => Math.max(s - 1, 0)); scrollTop(); };
   const goToStep = (i: number) => { if (i < stepIdx) { setErrors({}); setStepIdx(i); scrollTop(); } };
 
-  // Picking the entity marks the choice; Proceed moves on, as in the portal's own flow.
+  // Picking the entity marks the choice and auto-advances to identity.
   const pickEntity = (key: string) => {
     if (LOCKED_ENTITY_TYPES.has(key)) { setLockedClicked(lockedClicked === key ? null : key); return; }
     setLockedClicked(null);
     const forms = formsForEntity(key as EntityType);
     upd({
       entity_type: key,
-      // single-form entities never need a choice; a multi-form choice survives re-picking the same type
       itrForm: forms.length > 1 && data.entity_type === key ? data.itrForm : '',
     });
     setErrors({});
+    setTimeout(() => { setStepIdx((s) => Math.min(s + 1, steps.length - 1)); scrollTop(); }, 300);
   };
 
   // ─── Silent MCA auto-fill from CIN (no button / no result card) ─────────────
@@ -451,8 +459,8 @@ export default function CreateCompanyPage() {
       const k = kindOf(data.entity_type);
       const isFirm = k === 'firm';
       const fullAddress = [data.address.trim(), data.address2.trim()].filter(Boolean).join(', ');
-      const gstOn = k !== 'individual' && data.gstChoice === true;
-      const tanOn = k !== 'individual' && data.hasTan === true;
+      const gstOn = data.gstChoice === true;
+      const tanOn = !personal && data.hasTan === true;
 
       const entityDetails: Record<string, unknown> = {
         pan: data.pan, address: fullAddress, city: data.city,
@@ -468,7 +476,17 @@ export default function CreateCompanyPage() {
       // The chosen return — only when there was a real choice (single-form entities stay unset).
       if (itrForms.length > 1 && data.itrForm) entityDetails.itrForm = data.itrForm;
       if (isFirm) { entityDetails.partners = data.partners.filter((p) => p.name); entityDetails.capitalMethod = data.capitalMethod; entityDetails.llpin = data.llpin; }
-      if (k === 'company') { entityDetails.cin = data.cin; entityDetails.shareCapital = { authorizedCapital: data.authorizedCapital, paidUpCapital: data.paidUpCapital, faceValuePerShare: data.faceValuePerShare, totalShares: data.paidUpCapital / (data.faceValuePerShare || 10), issuedCapital: data.paidUpCapital, subscribedCapital: data.paidUpCapital }; }
+      if (data.uin) entityDetails.uin = data.uin;
+      if (data.district) entityDetails.district = data.district;
+      if (data.gstChoice) {
+        entityDetails.eInvoice = data.eInvoice;
+        entityDetails.eWaybill = data.eWaybill;
+        if (data.gstIssueDate) entityDetails.gstIssueDate = data.gstIssueDate;
+      }
+      if (k === 'company') {
+        entityDetails.cin = data.cin;
+        entityDetails.shareCapital = { authorizedCapital: data.authorizedCapital, paidUpCapital: data.paidUpCapital, faceValuePerShare: data.faceValuePerShare, totalShares: data.paidUpCapital / (data.faceValuePerShare || 10), issuedCapital: data.paidUpCapital, subscribedCapital: data.paidUpCapital };
+      }
       if (k === 'huf') entityDetails.kartaName = data.kartaName;
       if (k === 'trust') entityDetails.registrationNumber = data.registrationNumber;
 
@@ -519,15 +537,15 @@ export default function CreateCompanyPage() {
     identity: kind === 'company'
       ? { icon: Building2, title: 'The company', sub: 'Enter the CIN and the rest fills in from MCA.' }
       : kind === 'proprietor'
-        ? { icon: UserRound, title: 'The proprietor', sub: 'The return is filed in the owner’s name.' }
+        ? { icon: UserRound, title: 'The proprietor', sub: "The return is filed in the owner's name." }
         : kind === 'individual'
-          ? { icon: UserRound, title: 'About you', sub: 'Exactly as on the PAN card.' }
-          : { icon: ScrollText, title: 'Registration', sub: 'Name, PAN and when it was formed.' },
+          ? { icon: UserRound, title: '', sub: '' }
+          : { icon: ScrollText, title: 'Registration', sub: '' },
     business: { icon: Store, title: 'The business', sub: 'What it does and when it started.' },
     partners: { icon: Users, title: 'Partners', sub: 'Capital and profit share of each partner.' },
     contact: { icon: MapPin, title: personal ? 'Contact & address' : kind === 'company' ? 'Registered office' : 'Contact & address', sub: personal ? 'Where the department reaches you — used on the return.' : 'Office address and a point of contact.' },
     tax: { icon: Landmark, title: 'Tax', sub: kind === 'individual' ? 'Your return, and whether TDS or TCS applies.' : 'Income tax, GST and withholding — only what applies.' },
-    review: { icon: ClipboardCheck, title: 'Review', sub: 'One look before it’s created.' },
+    review: { icon: ClipboardCheck, title: 'Review', sub: "One look before it's created." },
   };
   const H = head[currentKey];
 
@@ -555,20 +573,21 @@ export default function CreateCompanyPage() {
           key={currentKey}
           noValidate
           onSubmit={(e) => { e.preventDefault(); if (currentKey === 'review') handleSave(); else goNext(); }}
+          onKeyDown={(e) => { if (e.key === 'Enter' && currentKey !== 'review' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) { e.preventDefault(); goNext(); } }}
           className="panel screen-enter"
         >
           {/* Header band: the brand mark, the portal eyebrow and the step's title;
               the step counter and a close back to Companies on the right. */}
           <div className="flex items-start justify-between gap-4 border-b border-[var(--sand)] bg-[linear-gradient(180deg,#F7FBFE_0%,#E9F1F9_100%)] px-5 pb-4 pt-5 sm:px-6">
             <div className="flex min-w-0 items-center gap-3.5">
-              <BrandLogo variant="mark" height={44} className="shrink-0" />
+              <BrandLogo variant="wordmark" height={36} className="shrink-0" />
               <div className="min-w-0">
                 <p className="eyebrow">Company creation portal</p>
                 <h1 className="mt-1 !text-[22px] !tracking-[0.04em]">{H.title}</h1>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="btn-pill-outline !h-7 !px-3 !text-[10px] !tracking-[0.16em]" aria-live="polite">
+              <span className="hidden" aria-live="polite">
                 Step {String(stepIdx + 1).padStart(2, '0')} of {String(steps.length).padStart(2, '0')}
               </span>
               <Link to="/companies" aria-label="Close" title="Back to Companies" className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] text-[var(--ink-3)] transition-colors duration-[160ms] hover:bg-white hover:text-[var(--ink)]">
@@ -580,12 +599,6 @@ export default function CreateCompanyPage() {
           <div className="space-y-5 px-5 pb-6 pt-5 sm:px-6">
             {/* The step in one line, then a word from Aleza */}
             <p className="text-[13px] text-[var(--ink-2)]">{H.sub}</p>
-            <div className="flex items-start gap-3.5 rounded-r-[12px] border-l-[3px] border-[var(--navy)] bg-[var(--cream-2)] px-4 py-3.5">
-              <span aria-hidden className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(158deg,var(--navy),var(--navy-2))] text-white shadow-[var(--shadow-navy)]">
-                <Sparkles className="h-5 w-5" />
-              </span>
-              <p className="text-[13px] leading-relaxed text-[var(--ink-2)]">{NOTE[currentKey]}</p>
-            </div>
 
             {/* ═════════ ENTITY ═════════ */}
             {currentKey === 'entity' && (
@@ -607,7 +620,6 @@ export default function CreateCompanyPage() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[14px] font-bold leading-tight text-[var(--ink)]">{config.label}</span>
-                          <span className="mt-0.5 block text-[12px] text-[var(--ink-3)]">Files {config.itrForm} · PAN 4th character {PAN_LETTER[key as EntityType]}</span>
                         </span>
                       </button>
                     );
@@ -623,106 +635,16 @@ export default function CreateCompanyPage() {
               </>
             )}
 
-            {/* ═════════ IDENTITY ═════════ */}
+            {/* ═════════ IDENTITY (all types - single page) ═════════ */}
             {currentKey === 'identity' && (
               <>
-                {kind === 'company' && (
-                  <Group title="Find on MCA">
-                    <div className="rounded-[12px] border border-[var(--sand)] bg-[var(--cream-2)]/70 p-3.5">
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                        <Segmented
-                          label="Search by"
-                          value={mcaMode}
-                          onChange={(m) => setMcaMode(m)}
-                          options={[{ value: 'cin', label: 'By CIN' }, { value: 'name', label: 'By name' }]}
-                        />
-                        {mcaFilled && !mcaFetching && (
-                          <span className="status-ok"><CheckCircle2 className="h-3 w-3" /> Filled from MCA</span>
-                        )}
-                      </div>
-
-                      {mcaMode === 'cin' ? (
-                        <div className="relative">
-                          <Hash className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-3)]" />
-                          <TextInput
-                            name="cin"
-                            autoFocus
-                            className={`${inp} ${mono} bg-white pl-8 pr-10 ${err('cin')}`}
-                            value={data.cin}
-                            onValueChange={(v) => { upd({ cin: v }); if (v.length === 21) autoFillFromCIN(v); else lastCin.current = ''; }}
-                            transform={toUpper}
-                            placeholder="U12345KA2024PTC123456"
-                            maxLength={21}
-                          />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2">
-                            {mcaFetching
-                              ? <Loader2 className="h-4 w-4 animate-spin text-[var(--navy)]" />
-                              : data.cin.length === 21 && !errors.cin ? <CheckCircle2 className="h-4 w-4 text-[var(--ok)]" /> : null}
-                          </span>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex gap-2">
-                            <input
-                              className={`${inp} bg-white`}
-                              value={nameQuery}
-                              autoFocus
-                              onChange={(e) => setNameQuery(e.target.value)}
-                              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchMcaByName(); } }}
-                              placeholder="Company name"
-                            />
-                            <button type="button" onClick={searchMcaByName} disabled={nameSearching} aria-label="Search MCA"
-                              className="inline-flex h-10 w-11 shrink-0 items-center justify-center rounded-[10px] bg-[var(--navy)] text-white transition-colors duration-[160ms] hover:bg-[var(--navy-2)] disabled:bg-[var(--sand)] disabled:text-[var(--ink-3)]">
-                              {nameSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
-                            </button>
-                          </div>
-                          {nameResults && (
-                            <div className="mt-2 max-h-64 divide-y divide-[var(--cream)] overflow-y-auto rounded-[10px] border border-[var(--sand)] bg-white">
-                              {nameResults.length === 0 && <p className="px-3.5 py-3 text-[12px] text-[var(--ink-3)]">No matching companies found.</p>}
-                              {nameResults.map((rec) => (
-                                <button key={rec.cin} type="button" onClick={() => pickNameResult(rec)}
-                                  className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-[160ms] hover:bg-[var(--cream-2)]">
-                                  <Building2 className="h-4 w-4 shrink-0 text-[var(--slate-blue)]" />
-                                  <span className="min-w-0 flex-1">
-                                    <span className="block truncate text-[13.5px] font-bold text-[var(--ink)]">{rec.company_name}</span>
-                                    <span className="block font-mono text-[11px] text-[var(--ink-3)]">{rec.cin}</span>
-                                  </span>
-                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--sand-2)]" />
-                                </button>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      )}
-
-                      {/* Usage guard feedback — countdown / next-day note only, no numbers */}
-                      {quotaBlock?.reason === 'cooldown' && cooldownLeft > 0 ? (
-                        <p className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-[var(--warn)]">
-                          <Clock className="h-3 w-3" /> Please wait {Math.floor(cooldownLeft / 60)}:{String(cooldownLeft % 60).padStart(2, '0')} before the next fetch.
-                        </p>
-                      ) : quotaBlock?.reason === 'daily' ? (
-                        <p className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-[var(--warn)]">
-                          <Clock className="h-3 w-3" /> Today’s data-import allowance is used up — it refreshes at 12:00 AM.
-                        </p>
-                      ) : errors.cin ? (
-                        <p className="mt-2 text-[11px] font-semibold text-[var(--bad)]">{errors.cin}</p>
-                      ) : (
-                        <p className="mt-2 flex items-center gap-1 text-[11px] text-[var(--ink-3)]">
-                          <Sparkles className="h-3 w-3 text-[var(--slate-blue)]" /> Name, incorporation date, address and capital fill in by themselves.
-                        </p>
-                      )}
-                    </div>
-                  </Group>
-                )}
-
-                <Group title={kind === 'company' ? 'Company' : 'As on PAN'}>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Group title={kind === 'company' ? 'Company details' : kind === 'firm' ? 'Firm details' : kind === 'proprietor' ? 'Proprietor details' : kind === 'huf' ? 'HUF details' : kind === 'trust' ? 'Trust details' : 'Details'}>
+                  <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
                     <Field label={nameLabel} error={errors.name} span2 icon={kind === 'company' || kind === 'firm' ? Building2 : UserRound}>
-                      <input name="name" autoFocus={kind !== 'company'} className={`${inp} ${err('name')}`} value={data.name}
+                      <input name="name" autoFocus className={`${inp} ${err('name')}`} value={data.name}
                         onChange={(e) => upd({ name: e.target.value })}
-                        placeholder={kind === 'individual' || kind === 'proprietor' ? 'e.g. Priya Sharma' : kind === 'company' ? 'e.g. Sharma Industries Private Limited' : kind === 'firm' ? 'e.g. Sharma & Associates' : 'Name'} />
+                        placeholder={kind === 'company' ? 'e.g. Sharma Industries Pvt Ltd' : kind === 'firm' ? 'e.g. Sharma & Associates' : personal ? 'e.g. Priya Sharma' : 'Name'} />
                     </Field>
-
                     <Field label="PAN" error={errors.pan} icon={CreditCard}>
                       <div className="relative">
                         <TextInput name="pan" className={`${inp} ${mono} pr-10 ${err('pan')}`} value={data.pan}
@@ -731,262 +653,142 @@ export default function CreateCompanyPage() {
                         {panFetching && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[var(--navy)]" />}
                       </div>
                     </Field>
-
-                    {personal ? (
-                      <Field label="Date of birth" error={errors.dob} icon={CalendarDays}>
-                        <input name="dob" type="date" max={maxPastDate} className={`${inp} ${err('dob')}`}
-                          value={data.dob} onChange={(e) => upd({ dob: e.target.value })} />
-                      </Field>
-                    ) : (
-                      <Field label={formedLabel} error={errors.dateOfIncorporation} icon={CalendarDays}>
-                        <input name="dateOfIncorporation" type="date" max={maxPastDate} className={`${inp} ${err('dateOfIncorporation')}`}
-                          value={data.dateOfIncorporation} onChange={(e) => upd({ dateOfIncorporation: e.target.value })} />
-                      </Field>
-                    )}
-
-                    {personal && (
-                      <Field label="Aadhaar" optional error={errors.aadhaar} icon={Fingerprint}>
-                        <TextInput name="aadhaar" inputMode="numeric" className={`${inp} font-mono tracking-[0.08em] ${err('aadhaar')}`}
-                          value={data.aadhaar} onValueChange={(v) => upd({ aadhaar: v })} transform={digitsOnly}
-                          placeholder="12 digits" maxLength={12} />
-                      </Field>
-                    )}
-
-                    {data.entity_type === 'llp' && (
-                      <Field label="LLPIN" optional icon={Hash}>
-                        <TextInput name="llpin" className={`${inp} ${mono}`} value={data.llpin}
-                          onValueChange={(v) => upd({ llpin: v })} transform={toUpper} placeholder="AAA-1234" />
-                      </Field>
-                    )}
-                    {kind === 'huf' && (
-                      <Field label="Karta" optional icon={UserRound}>
-                        <input className={inp} value={data.kartaName} onChange={(e) => upd({ kartaName: e.target.value })} placeholder="Karta’s full name" />
-                      </Field>
-                    )}
-                    {kind === 'trust' && (
-                      <Field label="Registration no." optional icon={Hash}>
-                        <input className={inp} value={data.registrationNumber} onChange={(e) => upd({ registrationNumber: e.target.value })} placeholder="Registration number" />
-                      </Field>
-                    )}
+                    <Field label="TAN" error={errors.tan} icon={Hash}>
+                      <TextInput name="tan" className={`${inp} ${mono} ${err('tan')}`} value={data.tan}
+                        onValueChange={(v) => upd({ tan: v, hasTan: v.length > 0 ? true : null })} transform={toUpper} placeholder="ABCD12345E" maxLength={10} />
+                    </Field>
+                    <Field label="Date of incorporation" error={errors.dateOfIncorporation} icon={CalendarDays}>
+                      <input name="dateOfIncorporation" type="date" max={maxPastDate} className={`${inp} ${err('dateOfIncorporation')}`}
+                        value={data.dateOfIncorporation} onChange={(e) => upd({ dateOfIncorporation: e.target.value })} />
+                    </Field>
+                    <Field label="UIN number" icon={Hash}>
+                      <TextInput name="uin" className={`${inp} ${mono}`} value={data.uin}
+                        onValueChange={(v) => upd({ uin: v })} transform={toUpper} placeholder="UIN" maxLength={21} />
+                    </Field>
                   </div>
+                </Group>
 
-                  {kind === 'company' && (data.authorizedCapital > 0 || data.paidUpCapital > 0) && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {data.authorizedCapital > 0 && <span className="code-pill">Authorised {inr(data.authorizedCapital)}</span>}
-                      {data.paidUpCapital > 0 && <span className="code-pill">Paid-up {inr(data.paidUpCapital)}</span>}
+                <Group title="GSTIN">
+                  <div className="flex items-center justify-between rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
+                    <span className="text-[13px] font-semibold text-[var(--ink)]">Is GST applicable?</span>
+                    <button type="button" role="switch" aria-checked={data.gstChoice === true}
+                      onClick={() => {
+                        const next = data.gstChoice === true ? false : true;
+                        upd({ gstChoice: next });
+                        if (next) setShowGstModal(true);
+                      }}
+                      className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-[160ms] ${data.gstChoice ? 'bg-[var(--navy)]' : 'bg-[var(--sand-2)]'}`}>
+                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-[0_1px_2px_rgba(24,44,70,0.25)] transition-transform duration-[160ms] ${data.gstChoice ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
+                    </button>
+                  </div>
+                  {data.gstChoice && data.gstin && (
+                    <div className="flex items-center gap-2 text-[12px] text-[var(--ok)]">
+                      <CheckCircle2 className="h-3 w-3" /> GSTIN: <span className="font-mono">{data.gstin}</span>
+                      <button type="button" onClick={() => setShowGstModal(true)} className="ml-auto text-[11px] font-semibold text-[var(--navy)] hover:underline">Edit</button>
                     </div>
                   )}
                 </Group>
-              </>
-            )}
 
-            {/* ═════════ BUSINESS (proprietor) ═════════ */}
-            {currentKey === 'business' && (
-              <>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field label="Business / trade name" error={errors.tradeName} span2 icon={Store}>
-                    <input name="tradeName" autoFocus className={`${inp} ${err('tradeName')}`} value={data.tradeName}
-                      onChange={(e) => upd({ tradeName: e.target.value })} placeholder="e.g. Sharma Traders" />
-                  </Field>
-                  <Field label="Business started on" error={errors.dateOfIncorporation} icon={CalendarDays}>
-                    <input name="dateOfIncorporation" type="date" max={maxPastDate} className={`${inp} ${err('dateOfIncorporation')}`}
-                      value={data.dateOfIncorporation} onChange={(e) => upd({ dateOfIncorporation: e.target.value })} />
-                  </Field>
-                </div>
-                <Group title="What does it do?">
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Nature of business">
-                    {BUSINESS_NATURE.map(({ value, icon }) => {
-                      const on = data.businessNature.includes(value);
-                      return (
-                        <Chip key={value} icon={icon} label={value} on={on}
-                          onClick={() => upd({ businessNature: on ? data.businessNature.filter((v) => v !== value) : [...data.businessNature, value] })} />
-                      );
-                    })}
+                <Group title="Address">
+                  <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
+                    <Field label="House / building no." icon={MapPin}>
+                      <input name="address" className={inp} value={data.address}
+                        onChange={(e) => upd({ address: e.target.value })} placeholder="e.g. 12, Lotus Apartments" />
+                    </Field>
+                    <Field label="Mobile" icon={Phone}>
+                      <TextInput name="phone" inputMode="numeric" className={`${inp} font-mono`} value={data.phone}
+                        onValueChange={(v) => upd({ phone: v })} transform={digitsOnly} placeholder="98765 43210" maxLength={10} />
+                    </Field>
+                    <Field label="State" icon={MapPin}>
+                      <select name="state" className={inp} value={data.state} onChange={(e) => upd({ state: e.target.value, district: '' })}>
+                        <option value="">Select state</option>
+                        {INDIAN_STATES.map((s) => <option key={s.code} value={s.name}>{s.name}</option>)}
+                      </select>
+                    </Field>
+                    <Field label="District" icon={MapPin}>
+                      <input name="district" className={inp} value={data.district}
+                        onChange={(e) => upd({ district: e.target.value })} placeholder="District" />
+                    </Field>
+                    <Field label="City" icon={MapPin}>
+                      <input name="city" className={inp} value={data.city} onChange={(e) => upd({ city: e.target.value })} placeholder="City" />
+                    </Field>
+                    <Field label="Pincode" icon={MapPin}>
+                      <TextInput name="pincode" inputMode="numeric" className={`${inp} font-mono`} value={data.pincode}
+                        onValueChange={(v) => upd({ pincode: v })} transform={digitsOnly} placeholder="560001" maxLength={6} />
+                    </Field>
                   </div>
                 </Group>
-              </>
-            )}
 
-            {/* ═════════ PARTNERS (firm / LLP) ═════════ */}
-            {currentKey === 'partners' && (
-              <>
-                <div className="space-y-2.5">
-                  <div className="hidden grid-cols-[1fr_120px_84px_110px_36px] gap-2 px-1 sm:grid">
-                    {['Partner', 'Capital ₹', 'Share %', 'Salary p.a.', ''].map((h) => (
-                      <span key={h} className="font-display text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-3)]">{h}</span>
-                    ))}
-                  </div>
-                  {data.partners.map((p, i) => {
-                    const setP = (patch: Partial<typeof p>) => { const ps = [...data.partners]; ps[i] = { ...ps[i], ...patch }; upd({ partners: ps }); };
-                    return (
-                      <div key={i} className="grid grid-cols-2 gap-2 rounded-[12px] border border-[var(--cream)] bg-[var(--cream-2)]/50 p-2 sm:grid-cols-[1fr_120px_84px_110px_36px] sm:border-0 sm:bg-transparent sm:p-0">
-                        <input className={`${inp} col-span-2 sm:col-span-1`} value={p.name} onChange={(e) => setP({ name: e.target.value })} placeholder={`Partner ${i + 1}`} />
-                        <input className={`${inp} font-mono text-right`} type="number" value={p.capitalAmount || ''} onChange={(e) => setP({ capitalAmount: +e.target.value })} placeholder="0" aria-label="Capital" />
-                        <input className={`${inp} font-mono text-right`} type="number" value={p.profitSharingRatio || ''} onChange={(e) => setP({ profitSharingRatio: +e.target.value })} placeholder="0" aria-label="Profit share %" />
-                        <input className={`${inp} font-mono text-right`} type="number" value={p.salary || ''} onChange={(e) => setP({ salary: +e.target.value })} placeholder="0" aria-label="Salary per year" />
-                        <button type="button" disabled={data.partners.length <= 2} aria-label="Remove partner"
-                          onClick={() => upd({ partners: data.partners.filter((_, j) => j !== i) })}
-                          className="inline-flex h-10 w-9 items-center justify-center rounded-[10px] text-[var(--ink-3)] transition-colors duration-[160ms] hover:bg-[var(--bad-soft)] hover:text-[var(--bad)] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[var(--ink-3)]">
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                {/* GST details popup */}
+                {showGstModal && (
+                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowGstModal(false)}>
+                    <div className="w-full max-w-md rounded-2xl border border-[var(--sand)] bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+                      <div className="mb-4 flex items-center justify-between">
+                        <h3 className="font-display text-[15px] font-bold text-[var(--ink)]">GST Details</h3>
+                        <button type="button" onClick={() => setShowGstModal(false)} className="rounded-full p-1 text-[var(--ink-3)] hover:bg-[var(--cream)]"><X className="h-4 w-4" /></button>
                       </div>
-                    );
-                  })}
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <button type="button" onClick={() => upd({ partners: [...data.partners, { name: '', capitalAmount: 0, profitSharingRatio: 0, salary: 0 }] })}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-dashed border-[var(--sand-2)] px-4 text-[13px] font-semibold text-[var(--navy)] transition-colors duration-[160ms] hover:bg-[var(--navy-soft)]">
-                    <Plus className="h-3.5 w-3.5" /> Add partner
-                  </button>
-                  <span className={partnerPsr === 100 ? 'status-ok' : 'status-warn'}>
-                    <Scale className="h-3 w-3" /> Shares total <span className="font-mono">{partnerPsr}%</span>
-                  </span>
-                </div>
-                <QuestionRow icon={Wallet} title="Capital accounts" hint="Fixed keeps current accounts separate.">
-                  <Segmented label="Capital method" value={data.capitalMethod} onChange={(m) => upd({ capitalMethod: m })}
-                    options={[{ value: 'fixed', label: 'Fixed' }, { value: 'fluctuating', label: 'Fluctuating' }]} />
-                </QuestionRow>
-              </>
-            )}
-
-            {/* ═════════ CONTACT & ADDRESS ═════════ */}
-            {currentKey === 'contact' && (
-              <>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field label="Mobile" error={errors.phone} optional={!personal} icon={Phone}>
-                    <TextInput name="phone" autoFocus inputMode="numeric" className={`${inp} font-mono ${err('phone')}`} value={data.phone}
-                      onValueChange={(v) => upd({ phone: v })} transform={digitsOnly} placeholder="98765 43210" maxLength={10} />
-                  </Field>
-                  <Field label="Email" error={errors.email} optional={!personal} icon={Mail}>
-                    <input name="email" type="email" className={`${inp} ${err('email')}`} value={data.email}
-                      onChange={(e) => upd({ email: e.target.value })} placeholder="name@example.com" />
-                  </Field>
-                </div>
-                <Group title={kind === 'company' ? 'Registered office' : kind === 'proprietor' ? 'Address' : 'Address'}>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
-                    <div className="sm:col-span-6">
-                      <Field label="Flat / house / building" error={errors.address} optional={!personal}>
-                        <input name="address" className={`${inp} ${err('address')}`} value={data.address}
-                          onChange={(e) => upd({ address: e.target.value })} placeholder="e.g. 12, Lotus Apartments" />
-                      </Field>
-                    </div>
-                    <div className="sm:col-span-6">
-                      <Field label="Road / area / locality" optional>
-                        <input className={inp} value={data.address2} onChange={(e) => upd({ address2: e.target.value })} placeholder="e.g. MG Road, Indiranagar" />
-                      </Field>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <Field label="City" error={errors.city} optional={!personal}>
-                        <input name="city" className={`${inp} ${err('city')}`} value={data.city} onChange={(e) => upd({ city: e.target.value })} placeholder="City" />
-                      </Field>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <Field label="State" error={errors.state} optional={!personal}>
-                        <select name="state" className={`${inp} ${err('state')}`} value={data.state} onChange={(e) => upd({ state: e.target.value })}>
-                          <option value="">Select</option>
-                          {INDIAN_STATES.map((s: any) => <option key={s.code ?? s} value={s.name ?? s}>{s.name ?? s}</option>)}
-                        </select>
-                      </Field>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <Field label="PIN" error={errors.pincode} optional={!personal}>
-                        <TextInput name="pincode" inputMode="numeric" className={`${inp} font-mono ${err('pincode')}`} value={data.pincode}
-                          onValueChange={(v) => upd({ pincode: v })} transform={digitsOnly} placeholder="560001" maxLength={6} />
-                      </Field>
+                      <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
+                        <Field label="GSTIN number" icon={Hash}>
+                          <TextInput name="gstin" autoFocus className={`${inp} ${mono}`} value={data.gstin}
+                            onValueChange={(v) => upd({ gstin: v })} transform={toUpper} placeholder="29ABCDE1234F1Z5" maxLength={15} />
+                        </Field>
+                        <Field label="GSTIN username" icon={KeyRound}>
+                          <input name="portalUsername" className={inp} value={data.portalUsername}
+                            onChange={(e) => upd({ portalUsername: e.target.value })} placeholder="Portal login" autoComplete="off" />
+                        </Field>
+                        <Field label="Password" optional icon={KeyRound}>
+                          <input name="gstPassword" type="password" className={inp} value={data.gstPassword}
+                            onChange={(e) => upd({ gstPassword: e.target.value })} placeholder="Portal password" autoComplete="off" />
+                        </Field>
+                      </div>
+                      <button type="button"
+                        onClick={() => { setShowGstModal(false); setShowEinvoiceModal(true); }}
+                        className="btn-pill-primary mt-4 w-full">
+                        Continue <ArrowRight className="h-4 w-4" />
+                      </button>
                     </div>
                   </div>
-                </Group>
-              </>
-            )}
+                )}
 
-            {/* ═════════ TAX ═════════ */}
-            {currentKey === 'tax' && (
-              <>
-                <Group title="Income tax">
-                  {itrForms.length > 1 ? (
-                    <>
-                      <div id="itrForm" role="radiogroup" aria-label="Income-tax return" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                        {itrForms.map((f) => (
-                          <ChoiceCard key={f} icon={ITR_ICON[f]} title={ITR_META[f].label.replace(/\s*\(.*\)$/, '')} tag={ITR_TAG[f]}
-                            caption={itrCaption(f, kind ?? 'individual')} selected={data.itrForm === f} onClick={() => upd({ itrForm: f })} />
-                        ))}
+                {/* E-invoice & E-waybill popup */}
+                {showEinvoiceModal && (
+                  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowEinvoiceModal(false)}>
+                    <div className="w-full max-w-md rounded-2xl border border-[var(--sand)] bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+                      <div className="mb-4 flex items-center justify-between">
+                        <h3 className="font-display text-[15px] font-bold text-[var(--ink)]">E-Invoice & E-Waybill</h3>
+                        <button type="button" onClick={() => setShowEinvoiceModal(false)} className="rounded-full p-1 text-[var(--ink-3)] hover:bg-[var(--cream)]"><X className="h-4 w-4" /></button>
                       </div>
-                      {errors.itrForm
-                        ? <p className="text-[11px] font-semibold text-[var(--bad)]">{errors.itrForm}</p>
-                        : <p className="text-[11px] text-[var(--ink-3)]">You can change this later in Settings.</p>}
-                    </>
-                  ) : itrForms.length === 1 ? (
-                    <QuestionRow icon={ITR_ICON[itrForms[0]]} title={`Files ${ITR_META[itrForms[0]].label}`} hint={ITR_META[itrForms[0]].note}>
-                      <span className="status-idle"><Check className="h-3 w-3" /> Set</span>
-                    </QuestionRow>
-                  ) : null}
-                </Group>
-
-                {kind === 'individual' ? (
-                  <Group title="Withholding">
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <SwitchRow icon={Receipt} title="TDS" caption="Tax deducted at source applies" on={data.tds_applicable}
-                        onChange={(v) => upd({ tds_applicable: v })} />
-                      <SwitchRow icon={Percent} title="TCS" caption="Tax collected at source applies" on={data.tcs_applicable}
-                        onChange={(v) => upd({ tcs_applicable: v })} />
-                    </div>
-                  </Group>
-                ) : (
-                  <>
-                    <Group title="GST">
-                      <QuestionRow icon={Landmark} title="Is GST applicable?" hint="Registered under GST" error={errors.gstChoice}>
-                        <YesNo name="gstChoice" value={data.gstChoice} onChange={(v) => upd({ gstChoice: v })} />
-                      </QuestionRow>
-                      {data.gstChoice && (
-                        <div className="reveal space-y-4 rounded-[12px] border border-[var(--sand)] bg-[var(--cream-2)]/70 p-3.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="label-caps">Scheme</span>
-                            <Segmented label="GST scheme" value={data.gstScheme} onChange={(v) => upd({ gstScheme: v })}
-                              options={[{ value: 'regular', label: 'Regular' }, { value: 'composition', label: 'Composition' }]} />
-                          </div>
-                          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <Field label="GSTIN" error={errors.gstin} icon={Hash}>
-                              <TextInput name="gstin" autoFocus className={`${inp} ${mono} bg-white ${err('gstin')}`} value={data.gstin}
-                                onValueChange={(v) => upd({ gstin: v })} transform={toUpper} placeholder="29ABCDE1234F1Z5" maxLength={15} />
-                            </Field>
-                            <Field label="GST portal username" optional icon={KeyRound} hint="Used once to connect to the GST portal.">
-                              <input name="portalUsername" className={`${inp} bg-white`} value={data.portalUsername}
-                                onChange={(e) => upd({ portalUsername: e.target.value })} placeholder="Portal login" autoComplete="off" />
-                            </Field>
-                          </div>
-                          {/* Sandbox test-first: fill the mock taxpayer's GSTIN (and its login),
-                              which the real checksum validator rejects but the Sandbox TEST API accepts. */}
-                          <button type="button"
-                            onClick={() => upd({ gstin: SANDBOX_TEST_GSTIN, portalUsername: data.portalUsername || 'acme.com' })}
-                            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--navy)] hover:underline">
-                            <Sparkles className="h-3 w-3" /> Use the Sandbox test taxpayer
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
+                          <span className="text-[13px] font-semibold text-[var(--ink)]">E-Invoice</span>
+                          <button type="button" role="switch" aria-checked={data.eInvoice}
+                            onClick={() => upd({ eInvoice: !data.eInvoice })}
+                            className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-[160ms] ${data.eInvoice ? 'bg-[var(--navy)]' : 'bg-[var(--sand-2)]'}`}>
+                            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-[0_1px_2px_rgba(24,44,70,0.25)] transition-transform duration-[160ms] ${data.eInvoice ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
                           </button>
-                          {isSandboxTestGstin(data.gstin) && (
-                            <p className="flex items-center gap-1 text-[11px] text-[var(--ok)]">
-                              <CheckCircle2 className="h-3 w-3" /> Test taxpayer — OTP <span className="font-mono">575757</span>
-                            </p>
-                          )}
                         </div>
-                      )}
-                    </Group>
-
-                    <Group title="TDS & TCS">
-                      <QuestionRow icon={Receipt} title="Do you deduct TDS?" hint="If yes, you’ll have a TAN." error={errors.hasTan}>
-                        <YesNo name="hasTan" value={data.hasTan} onChange={(v) => upd({ hasTan: v, ...(v ? {} : { tan: '' }) })} />
-                      </QuestionRow>
-                      {data.hasTan && (
-                        <div className="reveal grid grid-cols-1 items-end gap-4 sm:grid-cols-2">
-                          <Field label="TAN" error={errors.tan} icon={Hash}>
-                            <TextInput name="tan" autoFocus className={`${inp} ${mono} ${err('tan')}`} value={data.tan}
-                              onValueChange={(v) => upd({ tan: v })} transform={toUpper} placeholder="ABCD12345E" maxLength={10} />
+                        <div className="flex items-center justify-between rounded-xl border border-[var(--sand)] bg-white px-4 py-3">
+                          <span className="text-[13px] font-semibold text-[var(--ink)]">GST E-Waybill</span>
+                          <button type="button" role="switch" aria-checked={data.eWaybill}
+                            onClick={() => upd({ eWaybill: !data.eWaybill })}
+                            className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-[160ms] ${data.eWaybill ? 'bg-[var(--navy)]' : 'bg-[var(--sand-2)]'}`}>
+                            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-[0_1px_2px_rgba(24,44,70,0.25)] transition-transform duration-[160ms] ${data.eWaybill ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
+                          </button>
+                        </div>
+                        <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
+                          <Field label="GST issue date" icon={CalendarDays}>
+                            <input name="gstIssueDate" type="date" className={inp}
+                              value={data.gstIssueDate} onChange={(e) => upd({ gstIssueDate: e.target.value })} />
                           </Field>
-                          <p className="pb-2.5"><span className="status-ok"><Check className="h-3 w-3" /> TDS switched on</span></p>
                         </div>
-                      )}
-                      <SwitchRow icon={Percent} title="TCS" caption="Tax collected at source on sales" on={data.tcs_applicable}
-                        onChange={(v) => upd({ tcs_applicable: v })} />
-                    </Group>
-                  </>
+                      </div>
+                      <button type="button"
+                        onClick={() => setShowEinvoiceModal(false)}
+                        className="btn-pill-primary mt-4 w-full">
+                        Done <Check className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
                 )}
               </>
             )}
@@ -995,55 +797,39 @@ export default function CreateCompanyPage() {
             {currentKey === 'review' && (() => {
               const k = kind ?? 'individual';
               const cfg = ENTITY_TYPES[data.entity_type as EntityType];
-              const addr = [data.address, data.address2, data.city, data.state && `${data.state} ${data.pincode}`.trim()].filter(Boolean).join(', ');
-              const sections: { step: StepKey; title: string; rows: [string, string, boolean?][] }[] = [
+              const addr = [data.address, data.district, data.city, data.state && `${data.state} ${data.pincode}`.trim()].filter(Boolean).join(', ');
+              const sections: { step: StepKey; title: string; rows: [string, string, boolean?][] }[] = k === 'company' ? [
                 {
-                  step: 'identity', title: STEP_LABEL.identity, rows: [
+                  step: 'identity', title: 'Company', rows: [
                     ['Type', cfg?.label ?? '—'],
-                    [nameLabel.replace(/ \(as on PAN\)$/, ''), data.name || '—'],
+                    ['Company name', data.name || '—'],
                     ['PAN', data.pan || '—', true],
-                    ...(personal ? [['Date of birth', fmtDate(data.dob), true] as [string, string, boolean]] : [[formedLabel, fmtDate(data.dateOfIncorporation), true] as [string, string, boolean]]),
-                    ...(personal && data.aadhaar ? [['Aadhaar', 'XXXX XXXX ' + data.aadhaar.slice(-4), true] as [string, string, boolean]] : []),
-                    ...(k === 'company' && data.cin ? [['CIN', data.cin, true] as [string, string, boolean]] : []),
-                    ...(data.entity_type === 'llp' && data.llpin ? [['LLPIN', data.llpin, true] as [string, string, boolean]] : []),
-                    ...(k === 'huf' && data.kartaName ? [['Karta', data.kartaName] as [string, string]] : []),
-                    ...(k === 'trust' && data.registrationNumber ? [['Registration no.', data.registrationNumber, true] as [string, string, boolean]] : []),
-                  ],
-                },
-                ...(k === 'proprietor' ? [{
-                  step: 'business' as StepKey, title: STEP_LABEL.business, rows: [
-                    ['Trade name', data.tradeName || '—'],
-                    ['Nature', data.businessNature.join(', ') || '—'],
-                    ['Started on', fmtDate(data.dateOfIncorporation), true],
-                  ] as [string, string, boolean?][],
-                }] : []),
-                ...(k === 'firm' ? [{
-                  step: 'partners' as StepKey, title: STEP_LABEL.partners, rows: [
-                    ['Partners', data.partners.filter((p) => p.name).map((p) => `${p.name} (${p.profitSharingRatio}%)`).join(', ') || '—'],
-                    ['Capital', data.capitalMethod === 'fixed' ? 'Fixed' : 'Fluctuating'],
-                  ] as [string, string, boolean?][],
-                }] : []),
-                {
-                  step: 'contact', title: STEP_LABEL.contact, rows: [
+                    ['TAN', data.tan || '—', true],
+                    ['Incorporation', fmtDate(data.dateOfIncorporation), true],
+                    ...(data.uin ? [['UIN', data.uin, true] as [string, string, boolean]] : []),
+                    ['GST', data.gstChoice ? `${data.gstin}` : 'Not applicable', !!data.gstChoice],
+                    ...(data.gstChoice && data.eInvoice ? [['E-Invoice', 'Yes'] as [string, string]] : []),
+                    ...(data.gstChoice && data.eWaybill ? [['E-Waybill', 'Yes'] as [string, string]] : []),
+                    ...(data.gstChoice && data.gstIssueDate ? [['GST issue date', fmtDate(data.gstIssueDate)] as [string, string]] : []),
                     ['Mobile', data.phone || '—', true],
-                    ['Email', data.email || '—'],
                     ['Address', addr || '—'],
                   ],
                 },
+              ] : [
                 {
-                  step: 'tax', title: STEP_LABEL.tax, rows: [
-                    ['Return', data.itrForm ? ITR_META[data.itrForm].label : itrForms.length === 1 ? ITR_META[itrForms[0]].label : '—'],
-                    ...(k === 'individual'
-                      ? [
-                          ['TDS', data.tds_applicable ? 'Applies' : 'No'] as [string, string],
-                          ['TCS', data.tcs_applicable ? 'Applies' : 'No'] as [string, string],
-                        ]
-                      : [
-                          ['GST', data.gstChoice ? `${data.gstScheme === 'composition' ? 'Composition' : 'Regular'} · ${data.gstin}` : 'Not applicable', !!data.gstChoice] as [string, string, boolean],
-                          ...(data.gstChoice && data.portalUsername ? [['Portal user', data.portalUsername] as [string, string]] : []),
-                          ['TDS', data.hasTan ? `On · TAN ${data.tan}` : 'No'] as [string, string],
-                          ['TCS', data.tcs_applicable ? 'Applies' : 'No'] as [string, string],
-                        ]),
+                  step: 'identity', title: 'Details', rows: [
+                    ['Type', cfg?.label ?? '—'],
+                    [nameLabel.replace(/ \(as on PAN\)$/, ''), data.name || '—'],
+                    ['PAN', data.pan || '—', true],
+                    ...(data.tan ? [['TAN', data.tan, true] as [string, string, boolean]] : []),
+                    ['Incorporation', fmtDate(data.dateOfIncorporation), true],
+                    ...(data.uin ? [['UIN', data.uin, true] as [string, string, boolean]] : []),
+                    ['GST', data.gstChoice ? `${data.gstin}` : 'Not applicable', !!data.gstChoice],
+                    ...(data.gstChoice && data.eInvoice ? [['E-Invoice', 'Yes'] as [string, string]] : []),
+                    ...(data.gstChoice && data.eWaybill ? [['E-Waybill', 'Yes'] as [string, string]] : []),
+                    ...(data.gstChoice && data.gstIssueDate ? [['GST issue date', fmtDate(data.gstIssueDate)] as [string, string]] : []),
+                    ['Mobile', data.phone || '—', true],
+                    ['Address', addr || '—'],
                   ],
                 },
               ];
@@ -1127,10 +913,7 @@ export default function CreateCompanyPage() {
                 {saving ? 'Creating…' : 'Create'}
               </button>
             ) : (
-              <button type="submit" disabled={currentKey === 'entity' && !data.entity_type}
-                className="btn-pill-primary ml-auto disabled:cursor-not-allowed disabled:!bg-[var(--sand)] disabled:!text-[var(--ink-3)] disabled:[filter:none]">
-                Proceed <ArrowRight className="h-4 w-4" />
-              </button>
+              <button type="submit" className="sr-only" tabIndex={-1} aria-hidden>Proceed</button>
             )}
           </div>
         </form>

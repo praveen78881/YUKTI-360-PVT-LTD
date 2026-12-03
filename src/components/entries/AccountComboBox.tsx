@@ -19,7 +19,7 @@ const PG_ORDER: PrimaryGroup[] = ['Capital & Liabilities', 'Assets', 'Income', '
 
 const PG_COLORS: Record<PrimaryGroup, { card: string; badge: string; border: string }> = {
   'Capital & Liabilities': { card: 'hover:border-orange-300 hover:bg-orange-50', badge: 'bg-orange-100 text-orange-700', border: 'border-orange-300 bg-orange-50' },
-  'Assets':               { card: 'hover:border-blue-300 hover:bg-blue-50',   badge: 'bg-blue-100 text-blue-700',   border: 'border-blue-300 bg-blue-50' },
+  'Assets':               { card: 'hover:border-[var(--sand-2)] hover:bg-[var(--cream)]',   badge: 'bg-[var(--cream)] text-[var(--navy-2)]',   border: 'border-[var(--sand-2)] bg-[var(--cream)]' },
   'Income':               { card: 'hover:border-green-300 hover:bg-green-50', badge: 'bg-green-100 text-green-700', border: 'border-green-300 bg-green-50' },
   'Expenses':             { card: 'hover:border-red-300 hover:bg-red-50',     badge: 'bg-red-100 text-red-700',     border: 'border-red-300 bg-red-50' },
 };
@@ -52,12 +52,12 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
       <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[90vh]">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--cream)] shrink-0">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Create New Account</h2>
-            <p className="text-[11px] text-gray-400 mt-0.5">Give this account a name and place it under the right group</p>
+            <h2 className="text-sm font-bold text-[var(--ink)]">Create New Account</h2>
+            <p className="text-[11px] text-[var(--ink-3)] mt-0.5">Give this account a name and place it under the right group</p>
           </div>
-          <button onClick={onCancel} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+          <button onClick={onCancel} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -68,19 +68,19 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
             {/* Account name */}
             <div className="px-6 pt-5 pb-3">
               {error && <div className="mb-3 text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</div>}
-              <label className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Account Name *</label>
+              <label className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1.5">Account Name *</label>
               <input
                 autoFocus
                 value={accountName}
                 onChange={e => setAccountName(e.target.value)}
                 placeholder="e.g. Ramesh Traders, Office Rent Expense, SBI Current Account"
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400/40 focus:border-blue-400"
+                className="w-full border border-[var(--sand)] rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--navy)]/40 focus:border-[var(--navy)]"
               />
             </div>
 
             {/* Primary group tabs */}
             <div className="px-6 pb-2">
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Under Group *</p>
+              <p className="text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-2">Under Group *</p>
               <div className="flex gap-1.5 flex-wrap mb-3">
                 {PG_ORDER.map(pg => {
                   const colors = PG_COLORS[pg];
@@ -93,7 +93,7 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
                       className={`h-7 px-3 rounded-full text-[11px] font-semibold transition-colors ${
                         isActive
                           ? `${colors.badge} ring-1 ring-current`
-                          : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                          : 'bg-[var(--cream)] text-[var(--ink-3)] hover:bg-[var(--sand)]'
                       }`}
                     >
                       {pg}
@@ -115,11 +115,11 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
                       className={`text-left p-3 rounded-xl border transition-colors ${
                         isSelected
                           ? colors.border
-                          : `border-gray-100 bg-gray-50/50 ${colors.card}`
+                          : `border-[var(--cream)] bg-[var(--cream-2)] ${colors.card}`
                       }`}
                     >
-                      <p className={`text-[11px] font-bold mb-0.5 ${isSelected ? '' : 'text-gray-700'}`}>{group.label}</p>
-                      <p className="text-[10px] text-gray-400 leading-tight">{group.description}</p>
+                      <p className={`text-[11px] font-bold mb-0.5 ${isSelected ? '' : 'text-[var(--ink-2)]'}`}>{group.label}</p>
+                      <p className="text-[10px] text-[var(--ink-3)] leading-tight">{group.description}</p>
                     </button>
                   );
                 })}
@@ -128,12 +128,12 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
 
             {/* Selected group indicator */}
             {selectedGroup && (
-              <div className="mx-6 mb-4 px-3 py-2 rounded-lg bg-blue-50 border border-blue-200">
-                <p className="text-[11px] text-blue-700">
+              <div className="mx-6 mb-4 px-3 py-2 rounded-lg bg-[var(--cream)] border border-[var(--sand)]">
+                <p className="text-[11px] text-[var(--navy-2)]">
                   <span className="font-semibold">{selectedGroup.label}</span>
-                  <span className="text-blue-400 mx-1.5">·</span>
+                  <span className="text-[var(--slate-blue)] mx-1.5">·</span>
                   <span className="capitalize">{selectedGroup.nature}</span>
-                  <span className="text-blue-400 mx-1.5">·</span>
+                  <span className="text-[var(--slate-blue)] mx-1.5">·</span>
                   <span>{selectedGroup.primaryGroup}</span>
                 </p>
               </div>
@@ -141,11 +141,11 @@ export function NewAccountDialog({ name, onConfirm, onCancel }: NewAccountDialog
           </div>
 
           {/* Footer */}
-          <div className="flex gap-2 px-6 py-4 border-t border-gray-100 bg-gray-50/50 rounded-b-2xl shrink-0">
-            <button type="button" onClick={onCancel} className="flex-1 h-9 text-sm text-gray-600 hover:bg-gray-100 rounded-xl transition-colors border border-gray-200 bg-white">
+          <div className="flex gap-2 px-6 py-4 border-t border-[var(--cream)] bg-[var(--cream-2)] rounded-b-2xl shrink-0">
+            <button type="button" onClick={onCancel} className="flex-1 h-9 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] rounded-xl transition-colors border border-[var(--sand)] bg-white">
               Cancel
             </button>
-            <button type="submit" disabled={!selectedGroupId || !accountName.trim()} className="flex-1 h-9 text-sm bg-blue-600 text-white rounded-xl hover:bg-blue-700 disabled:opacity-40 transition-colors font-semibold">
+            <button type="submit" disabled={!selectedGroupId || !accountName.trim()} className="flex-1 h-9 text-sm bg-[var(--navy)] text-white rounded-xl hover:bg-[var(--navy-2)] disabled:opacity-40 transition-colors font-semibold">
               Create Account
             </button>
           </div>
@@ -174,8 +174,8 @@ const GST_SHORTCUTS: Array<{
     nature: 'asset',
     badge: 'CGST + SGST',
     desc: 'Purchase · Dr CGST & SGST Input Tax Credit',
-    itemColor: 'text-blue-700 hover:bg-blue-50',
-    badgeColor: 'bg-blue-100 text-blue-600',
+    itemColor: 'text-[var(--navy-2)] hover:bg-[var(--cream)]',
+    badgeColor: 'bg-[var(--cream)] text-[var(--navy)]',
   },
   {
     name: 'Intra GST Output',
@@ -344,20 +344,20 @@ export function AccountComboBox({
             else if (e.key === 'Escape') setOpen(false);
           }}
           placeholder={placeholder}
-          className={`w-full border border-gray-200 rounded-lg px-2.5 pr-7 bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 ${className}`}
+          className={`w-full border border-[var(--sand)] rounded-lg px-2.5 pr-7 bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] ${className}`}
           autoComplete="off"
         />
-        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-400 pointer-events-none" />
+        <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3 text-[var(--ink-3)] pointer-events-none" />
 
         {showDropdown && (
           <div
             ref={listRef}
-            className="absolute z-50 top-full left-0 right-0 mt-0.5 max-h-64 overflow-auto bg-white border border-gray-200 rounded-xl shadow-lg"
+            className="absolute z-50 top-full left-0 right-0 mt-0.5 max-h-64 overflow-auto bg-white border border-[var(--sand)] rounded-xl shadow-lg"
           >
             {/* GST Shortcut Items */}
             {visibleGstShortcuts.length > 0 && (
-              <div className="border-b border-gray-100">
-                <p className="px-3 pt-2 pb-1 text-[9px] font-bold text-gray-400 uppercase tracking-widest">GST Shortcuts</p>
+              <div className="border-b border-[var(--cream)]">
+                <p className="px-3 pt-2 pb-1 text-[9px] font-bold text-[var(--ink-3)] uppercase tracking-widest">GST Shortcuts</p>
                 {visibleGstShortcuts.map(sc => (
                   <div
                     key={sc.subGroup}
@@ -394,7 +394,7 @@ export function AccountComboBox({
                     else { setPendingNew(normalized); setOpen(false); }
                   }
                 }}
-                className={`flex items-center justify-between gap-2 px-3 py-2 cursor-pointer border-b border-gray-100 ${existingMatch ? 'text-amber-700 bg-amber-50' : 'text-blue-700 bg-blue-50'} ${highlightIdx === 0 ? 'brightness-95' : ''}`}
+                className={`flex items-center justify-between gap-2 px-3 py-2 cursor-pointer border-b border-[var(--cream)] ${existingMatch ? 'text-amber-700 bg-amber-50' : 'text-[var(--navy-2)] bg-[var(--cream)]'} ${highlightIdx === 0 ? 'brightness-95' : ''}`}
               >
                 <span className="text-xs font-medium">
                   {existingMatch
@@ -414,7 +414,7 @@ export function AccountComboBox({
                   onMouseDown={e => { e.preventDefault(); selectName(name); }}
                   onMouseEnter={() => setHighlightIdx(idx)}
                   className={`px-3 py-1.5 cursor-pointer text-sm truncate ${
-                    idx === highlightIdx ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-50'
+                    idx === highlightIdx ? 'bg-[var(--cream)] text-[var(--navy-2)]' : 'text-[var(--ink-2)] hover:bg-[var(--cream-2)]'
                   }`}
                 >
                   {name}

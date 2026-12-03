@@ -2,13 +2,12 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, Search, Download, FileDown, FileText, FileSpreadsheet, Loader2, SlidersHorizontal } from 'lucide-react';
+import { Plus, Search, SlidersHorizontal, CalendarDays } from 'lucide-react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { JournalFormat } from '@/components/formats/JournalFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
-import { exportToPDF, exportToExcel, exportToCSV } from '@/components/export/exportUtils';
+import { ExportButtons } from '@/components/export/ExportButtons';
 import { ManualEntryDialog } from '@/components/entries/ManualEntryDialog';
 import { getCurrentFY } from '@/lib/utils/dateUtils';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
@@ -41,10 +40,8 @@ export default function JournalPage() {
   const [accountFilter, setAccountFilter] = useState<string>('');
   const [entryCodeFilter, setEntryCodeFilter] = useState<string>(entryCodeFromUrl);
   const [showNewEntry, setShowNewEntry] = useState(false);
-  const [showTransferMenu, setShowTransferMenu] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
-  const [downloadLoading, setDownloadLoading] = useState<string | null>(null);
-  const transferMenuRef = useRef<HTMLDivElement | null>(null);
+  const [showCalendar, setShowCalendar] = useState(false);
   const filterRef = useRef<HTMLDivElement | null>(null);
   const dateRangeInitialized = useRef(false);
 
@@ -66,27 +63,6 @@ export default function JournalPage() {
   useEffect(() => {
     setEntryCodeFilter(entryCodeFromUrl);
   }, [entryCodeFromUrl]);
-
-  useEffect(() => {
-    if (!showTransferMenu) return undefined;
-
-    const onPointerDown = (event: MouseEvent) => {
-      if (!transferMenuRef.current) return;
-      if (!transferMenuRef.current.contains(event.target as Node)) {
-        setShowTransferMenu(false);
-      }
-    };
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setShowTransferMenu(false);
-    };
-
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onEscape);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onEscape);
-    };
-  }, [showTransferMenu]);
 
   useEffect(() => {
     if (!showFilters) return undefined;
@@ -144,13 +120,13 @@ export default function JournalPage() {
     if (!selectMode) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (showNewEntry || editingEntry || showTransferMenu || showFilters) return;
+      if (showNewEntry || editingEntry || showFilters) return;
       setSelectedCodes(new Set());
       setSelectMode(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectMode, showNewEntry, editingEntry, showTransferMenu, showFilters]);
+  }, [selectMode, showNewEntry, editingEntry, showFilters]);
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
@@ -204,18 +180,6 @@ export default function JournalPage() {
 
   // Journal JSON export/import now lives on the companies page (right-click a
   // company → Export company; New Company → Import) — see journalTransfer.ts.
-  const handleDownload = async (type: 'pdf' | 'excel' | 'csv') => {
-    setDownloadLoading(type);
-    setShowTransferMenu(false);
-    try {
-      if (type === 'pdf') await exportToPDF('Journal', company.name, entityLabel, `${fromDate} to ${toDate}`, exportColumns, exportData);
-      else if (type === 'excel') await exportToExcel('Journal', exportColumns, exportData);
-      else exportToCSV(exportColumns, exportData, 'Journal');
-    } finally {
-      setDownloadLoading(null);
-    }
-  };
-
   const handleSave = async (entry: Parameters<typeof createEntry>[0]) => {
     const created = await createEntry(entry);
     // Ensure the new entry is visible by expanding the date range if needed
@@ -271,12 +235,10 @@ export default function JournalPage() {
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Toolbar */}
-      <div className="shrink-0 mb-3">
-        <PageHeader title="Journal" description={`${entries.length} entr${entries.length === 1 ? 'y' : 'ies'} in view`}>
-          <div className="flex items-center gap-1.5">
+      <div className="shrink-0 mb-3 flex items-center justify-end gap-1.5">
             <button
               onClick={() => setShowNewEntry(true)}
-              className="inline-flex items-center gap-1 h-7 px-2.5 text-xs font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center gap-1 h-7 px-2.5 text-xs font-semibold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors"
             >
               <Plus className="h-3 w-3" /> New Entry
             </button>
@@ -311,61 +273,35 @@ export default function JournalPage() {
               </div>
             )}
 
-            {/* Date Filters */}
-            <DateRangeFilter
-              fromDate={fromDate}
-              toDate={toDate}
-              onDateChange={(from, to) => { setFromDate(from); setToDate(to); }}
-              allRange={allRange}
-            />
+            {/* Date Filters — toggled from 3-dot menu */}
+            {showCalendar && (
+              <DateRangeFilter
+                fromDate={fromDate}
+                toDate={toDate}
+                onDateChange={(from, to) => { setFromDate(from); setToDate(to); }}
+                allRange={allRange}
+              />
+            )}
 
-            {/* Download dropdown */}
-            <div className="relative" ref={transferMenuRef}>
-              <button
-                type="button"
-                onClick={() => setShowTransferMenu(v => !v)}
-                className="inline-flex items-center justify-center h-7 w-7 border border-gray-200 rounded-lg text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors"
-                title="Download"
-              >
-                {downloadLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-              </button>
-              {showTransferMenu && (
-                <div className="absolute right-0 mt-1 w-44 bg-white border border-gray-200 rounded-lg shadow-lg z-20 p-1">
-                  <button type="button" onClick={() => handleDownload('pdf')} disabled={!!downloadLoading}
-                    className="w-full h-8 px-2 text-left text-xs text-gray-700 hover:bg-gray-50 rounded flex items-center gap-2 disabled:opacity-40">
-                    <FileText className="h-3.5 w-3.5" /> PDF
-                  </button>
-                  <button type="button" onClick={() => handleDownload('excel')} disabled={!!downloadLoading}
-                    className="w-full h-8 px-2 text-left text-xs text-gray-700 hover:bg-gray-50 rounded flex items-center gap-2 disabled:opacity-40">
-                    <FileSpreadsheet className="h-3.5 w-3.5" /> Excel
-                  </button>
-                  <button type="button" onClick={() => handleDownload('csv')} disabled={!!downloadLoading}
-                    className="w-full h-8 px-2 text-left text-xs text-gray-700 hover:bg-gray-50 rounded flex items-center gap-2 disabled:opacity-40">
-                    <FileDown className="h-3.5 w-3.5" /> CSV
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Filter toggle */}
+            {/* 3-dot menu: downloads + filter */}
             <div className="relative" ref={filterRef}>
-              <button
-                type="button"
-                onClick={() => setShowFilters(v => !v)}
-                className={`inline-flex items-center justify-center h-7 w-7 border rounded-lg transition-colors ${
-                  showFilters
-                    ? 'border-blue-500 bg-blue-50 text-blue-600'
-                    : 'border-gray-200 text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-                title="Filters"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-              </button>
+              <ExportButtons
+                title="Journal"
+                companyName={company.name}
+                entityType={entityLabel}
+                dateRange={`${fromDate} to ${toDate}`}
+                columns={exportColumns}
+                data={exportData}
+                extraItems={[
+                  { label: 'Calendar', icon: <CalendarDays className="h-3.5 w-3.5" />, onClick: () => setShowCalendar(v => !v) },
+                  { label: 'Filters', icon: <SlidersHorizontal className="h-3.5 w-3.5" />, onClick: () => setShowFilters(v => !v) },
+                ]}
+              />
 
               {showFilters && (
-                <div className="absolute right-0 mt-1 w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-30 p-4 space-y-4">
+                <div className="absolute right-0 mt-1 w-80 bg-white border border-[var(--sand)] rounded-xl shadow-xl z-30 p-4 space-y-4">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-semibold text-gray-700">Filters</span>
+                    <span className="text-xs font-semibold text-[var(--ink-2)]">Filters</span>
                     {hasActiveFilter && (
                       <button
                         type="button"
@@ -376,34 +312,32 @@ export default function JournalPage() {
                           setAccountFilter('');
                           setEntryCodeFilter('');
                         }}
-                        className="text-[11px] text-blue-600 hover:underline"
+                        className="text-[11px] text-[var(--navy)] hover:underline"
                       >
                         Reset all
                       </button>
                     )}
                   </div>
-
-                  {/* Search */}
                   <div>
-                    <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wide mb-1.5">Search</p>
+                    <p className="text-[10px] font-semibold text-[var(--ink-3)] uppercase tracking-wide mb-1.5">Search</p>
                     <div className="space-y-2">
                       <div className="relative">
-                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-400" />
+                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[var(--ink-3)]" />
                         <input
                           value={entryCodeFilter}
                           onChange={e => setEntryCodeFilter(e.target.value)}
                           placeholder="Voucher no. e.g. JE001"
                           maxLength={8}
-                          className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-full h-7 pl-7 pr-2 text-xs border border-[var(--sand)] rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                         />
                       </div>
                       <div className="relative">
-                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-gray-400" />
+                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[var(--ink-3)]" />
                         <input
                           value={accountFilter}
                           onChange={e => setAccountFilter(e.target.value)}
                           placeholder="Account name…"
-                          className="w-full h-7 pl-7 pr-2 text-xs border border-gray-200 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                          className="w-full h-7 pl-7 pr-2 text-xs border border-[var(--sand)] rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]"
                         />
                       </div>
                     </div>
@@ -411,8 +345,6 @@ export default function JournalPage() {
                 </div>
               )}
             </div>
-          </div>
-        </PageHeader>
       </div>
 
       {/* Scrollable content */}
@@ -447,23 +379,23 @@ export default function JournalPage() {
 
         {/* Pagination Controls */}
         {!loading && totalPages > 1 && (
-          <div className="shrink-0 flex items-center justify-between px-3 py-1 bg-white border-t border-gray-200">
-            <div className="text-[10px] text-gray-400 font-medium">
+          <div className="shrink-0 flex items-center justify-between px-3 py-1 bg-white border-t border-[var(--sand)]">
+            <div className="text-[10px] text-[var(--ink-3)] font-medium">
               {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, journalEntries.length)} of {journalEntries.length}
             </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="h-5 px-2 text-[10px] font-semibold border border-gray-200 rounded text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
+                className="h-5 px-2 text-[10px] font-semibold border border-[var(--sand)] rounded text-[var(--ink-3)] hover:bg-[var(--cream-2)] disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
               >
                 ‹ Prev
               </button>
-              <span className="px-1.5 text-[10px] font-bold text-gray-600">{currentPage}/{totalPages}</span>
+              <span className="px-1.5 text-[10px] font-bold text-[var(--ink-2)]">{currentPage}/{totalPages}</span>
               <button
                 onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="h-5 px-2 text-[10px] font-semibold border border-gray-200 rounded text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
+                className="h-5 px-2 text-[10px] font-semibold border border-[var(--sand)] rounded text-[var(--ink-3)] hover:bg-[var(--cream-2)] disabled:opacity-40 disabled:hover:bg-transparent transition-colors"
               >
                 Next ›
               </button>

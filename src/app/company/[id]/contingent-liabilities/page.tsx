@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { ENTITY_TYPES } from '@/lib/constants/entityTypes';
@@ -69,7 +68,7 @@ export default function ContingentLiabilitiesPage() {
   if (companyLoading || !company) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -90,10 +89,7 @@ export default function ContingentLiabilitiesPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Contingent Liabilities & Contingent Assets (AS 29)"
-        description="Disclosures for guarantees, claims not acknowledged as debt, and contingent assets — link to Balance Sheet Notes"
-      >
+      <div className="flex items-center justify-end gap-2 mb-4">
         <ExportButtons
           title="Contingent Liabilities and Assets"
           companyName={company.name}
@@ -102,29 +98,29 @@ export default function ContingentLiabilitiesPage() {
           columns={exportColumns}
           data={exportData}
         />
-      </PageHeader>
+      </div>
 
       <div className="space-y-4">
-        <div className="bg-white border border-gray-200 rounded-xl p-4">
-          <h3 className="text-sm font-semibold text-gray-800 mb-3">Add item</h3>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-4">
+          <h3 className="text-sm font-semibold text-[var(--ink)] mb-3">Add item</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Type</label>
+              <label className="block text-xs text-[var(--ink-3)] mb-1">Type</label>
               <select
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as 'liability' | 'asset' }))}
-                className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm"
+                className="w-full border border-[var(--sand-2)] rounded px-2 py-1.5 text-sm"
               >
                 <option value="liability">Contingent Liability</option>
                 <option value="asset">Contingent Asset</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Category</label>
+              <label className="block text-xs text-[var(--ink-3)] mb-1">Category</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm"
+                className="w-full border border-[var(--sand-2)] rounded px-2 py-1.5 text-sm"
               >
                 <option value="">— Select —</option>
                 {(form.type === 'liability' ? CATEGORIES_LIABILITY : CATEGORIES_ASSET).map((c) => (
@@ -133,55 +129,55 @@ export default function ContingentLiabilitiesPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Description</label>
+              <label className="block text-xs text-[var(--ink-3)] mb-1">Description</label>
               <input
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="e.g. Bank guarantee for ₹10,00,000"
-                className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm"
+                className="w-full border border-[var(--sand-2)] rounded px-2 py-1.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Amount (₹)</label>
+              <label className="block text-xs text-[var(--ink-3)] mb-1">Amount (₹)</label>
               <input
                 type="number"
                 min={0}
                 value={form.amount || ''}
                 onChange={(e) => setForm((f) => ({ ...f, amount: parseFloat(e.target.value) || 0 }))}
-                className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm"
+                className="w-full border border-[var(--sand-2)] rounded px-2 py-1.5 text-sm"
               />
             </div>
             <button
               type="button"
               onClick={handleAdd}
-              className="px-3 py-1.5 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700"
+              className="px-3 py-1.5 bg-[var(--navy)] text-white rounded text-sm font-medium hover:bg-[var(--navy-2)]"
             >
               Add
             </button>
           </div>
         </div>
 
-        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-200">
-                <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Type</th>
-                <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Description</th>
-                <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-48">Category</th>
-                <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-32">Amount (₹)</th>
+              <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Type</th>
+                <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Description</th>
+                <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-48">Category</th>
+                <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-32">Amount (₹)</th>
                 <th className="px-3 py-2 w-24" />
               </tr>
             </thead>
             <tbody>
               {items.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-3 py-4 text-gray-500 text-center">
+                  <td colSpan={5} className="px-3 py-4 text-[var(--ink-3)] text-center">
                     No contingent liabilities or assets. Add items above; they will appear in Balance Sheet Notes (Note 17).
                   </td>
                 </tr>
               )}
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-gray-100">
+                <tr key={item.id} className="border-b border-[var(--cream)]">
                   <td className="px-3 py-2 capitalize">{item.type}</td>
                   <td className="px-3 py-2">
                     {editingId === item.id ? (
@@ -207,7 +203,7 @@ export default function ContingentLiabilitiesPage() {
                       <span onDoubleClick={() => { setEditingId(item.id); setEditingText(item.description); }}>{item.description}</span>
                     )}
                   </td>
-                  <td className="px-3 py-2 text-gray-600">{item.category ?? '—'}</td>
+                  <td className="px-3 py-2 text-[var(--ink-2)]">{item.category ?? '—'}</td>
                   <td className="px-3 py-2 text-right font-mono">{formatIndianCurrency(item.amount)}</td>
                   <td className="px-3 py-2">
                     <button
@@ -222,15 +218,15 @@ export default function ContingentLiabilitiesPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr className="bg-gray-50 border-t border-gray-200">
-                <td colSpan={3} className="px-3 py-2 text-xs font-semibold text-gray-600">
+              <tr className="bg-[var(--cream-2)] border-t border-[var(--sand)]">
+                <td colSpan={3} className="px-3 py-2 text-xs font-semibold text-[var(--ink-2)]">
                   Contingent Liabilities total
                 </td>
                 <td className="px-3 py-2 text-right font-mono font-semibold">{formatIndianCurrency(totalLiabilities)}</td>
                 <td />
               </tr>
-              <tr className="bg-gray-50">
-                <td colSpan={3} className="px-3 py-2 text-xs font-semibold text-gray-600">
+              <tr className="bg-[var(--cream-2)]">
+                <td colSpan={3} className="px-3 py-2 text-xs font-semibold text-[var(--ink-2)]">
                   Contingent Assets total
                 </td>
                 <td className="px-3 py-2 text-right font-mono font-semibold">{formatIndianCurrency(totalAssets)}</td>
@@ -239,7 +235,7 @@ export default function ContingentLiabilitiesPage() {
             </tfoot>
           </table>
         </div>
-        <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">
+        <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">
           This schedule is linked to Balance Sheet Notes (Note 17 — Contingent Liabilities & Contingent Assets). Export from here or view in BS Notes.
         </p>
       </div>

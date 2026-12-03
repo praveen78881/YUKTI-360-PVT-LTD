@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { ReturnModal } from '@/components/invoices/ReturnModal';
 import {
   deleteInvoiceV2,
@@ -59,21 +58,21 @@ export default function SalesReturnsPage() {
   if (loading || !company || !companyId) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Sales Returns" description="Credit notes issued to customers">
+      <div className="flex items-center justify-end gap-2 mb-4">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="h-9 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+          className="h-9 rounded-lg bg-[var(--navy)] px-4 text-sm font-semibold text-white hover:bg-[var(--navy-2)]"
         >
           + New Sales Return
         </button>
-      </PageHeader>
+      </div>
 
       {(isModalOpen || editing) && (
         <ReturnModal
@@ -87,49 +86,49 @@ export default function SalesReturnsPage() {
       )}
 
       {/* ── Summary Card ── */}
-      <div className="rounded-xl border border-gray-200 bg-white p-4">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total Credit Notes</p>
-        <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-gray-900">
-          <span className="text-sm text-gray-400">&#8377;</span>{inr(totalAmount)}
+      <div className="rounded-xl border border-[var(--sand)] bg-white p-4">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Total Credit Notes</p>
+        <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--ink)]">
+          <span className="text-sm text-[var(--ink-3)]">&#8377;</span>{inr(totalAmount)}
         </p>
-        <p className="mt-0.5 text-[11px] text-gray-500">{creditNotes.length} note{creditNotes.length !== 1 ? 's' : ''} issued</p>
+        <p className="mt-0.5 text-[11px] text-[var(--ink-3)]">{creditNotes.length} note{creditNotes.length !== 1 ? 's' : ''} issued</p>
       </div>
 
       {/* ── Credit Notes Table ── */}
-      <div className="rounded-xl border border-gray-200 bg-white">
-        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5">
-          <h3 className="text-sm font-bold text-gray-800">Credit Notes</h3>
-          <span className="text-[11px] text-gray-400">{creditNotes.length} entries</span>
+      <div className="rounded-xl border border-[var(--sand)] bg-white">
+        <div className="flex items-center justify-between border-b border-[var(--cream)] px-4 py-2.5">
+          <h3 className="text-sm font-bold text-[var(--ink)]">Credit Notes</h3>
+          <span className="text-[11px] text-[var(--ink-3)]">{creditNotes.length} entries</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[700px] text-xs">
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50/80">
-                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Date</th>
-                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">CN No</th>
-                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Original Inv</th>
-                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Customer</th>
-                <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Amount</th>
-                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Reason</th>
+              <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Date</th>
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">CN No</th>
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Original Inv</th>
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Customer</th>
+                <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Amount</th>
+                <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Reason</th>
                 <th className="w-24 px-4 py-2.5"></th>
               </tr>
             </thead>
             <tbody>
               {creditNotes.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-12 text-center text-xs text-gray-400">
+                  <td colSpan={7} className="px-4 py-12 text-center text-xs text-[var(--ink-3)]">
                     No credit notes issued yet.
                   </td>
                 </tr>
               ) : (
                 creditNotes.map((r) => (
-                  <tr key={r.id} className="border-t border-gray-50 hover:bg-gray-50/60" onDoubleClick={() => startEdit(r)} title="Double-click to edit">
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-gray-600">{r.invoice_date}</td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] font-semibold text-gray-800">{r.invoice_no}</td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-gray-600">{r.original_invoice_no || '—'}</td>
-                    <td className="max-w-[200px] truncate px-4 py-2.5 text-[11px] font-medium text-gray-700">{r.buyer_name}</td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-gray-900">{inr(r.total_amount)}</td>
-                    <td className="px-4 py-2.5 text-[11px] text-gray-500">{REASON_LABELS[r.cdn_reason as CdnReason] || r.cdn_reason || '—'}</td>
+                  <tr key={r.id} className="border-t border-[var(--cream-2)] hover:bg-[var(--cream-2)]/60" onDoubleClick={() => startEdit(r)} title="Double-click to edit">
+                    <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--ink-2)]">{r.invoice_date}</td>
+                    <td className="px-4 py-2.5 font-mono text-[11px] font-semibold text-[var(--ink)]">{r.invoice_no}</td>
+                    <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--ink-2)]">{r.original_invoice_no || '—'}</td>
+                    <td className="max-w-[200px] truncate px-4 py-2.5 text-[11px] font-medium text-[var(--ink-2)]">{r.buyer_name}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-[var(--ink)]">{inr(r.total_amount)}</td>
+                    <td className="px-4 py-2.5 text-[11px] text-[var(--ink-3)]">{REASON_LABELS[r.cdn_reason as CdnReason] || r.cdn_reason || '—'}</td>
                     <td className="px-4 py-2.5 text-right">
                       <span className="inline-flex items-center gap-1.5">
                         <button

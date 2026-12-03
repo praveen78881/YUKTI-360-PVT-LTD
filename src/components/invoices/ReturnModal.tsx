@@ -319,11 +319,11 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div className="ca-modal-panel flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-          <h2 className="text-base font-bold text-gray-900">{title}</h2>
+        <div className="flex items-center justify-between border-b border-[var(--cream)] px-6 py-4">
+          <h2 className="text-base font-bold text-[var(--ink)]">{title}</h2>
           <button
             onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-3)] hover:bg-[var(--cream)] hover:text-[var(--ink-2)]"
           >
             ✕
           </button>
@@ -332,40 +332,44 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
         <div className="flex-1 overflow-y-auto px-6 py-4 space-y-5">
           {/* Original invoice — found by typing; its details show once chosen */}
           <div ref={searchRef} className="relative">
-            <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-gray-400">
-              Original Invoice
-            </label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" aria-hidden />
-              <input
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setActiveIdx(0);
-                  setListOpen(true);
-                  if (selectedId) { setSelectedId(''); setReturnItems([]); }
-                }}
-                onFocus={() => { if (!selectedId) setListOpen(true); }}
-                onKeyDown={(e) => {
-                  if (!listOpen || matches.length === 0) return;
-                  if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx((i) => (i + 1) % matches.length); }
-                  else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIdx((i) => (i - 1 + matches.length) % matches.length); }
-                  else if (e.key === 'Enter') { e.preventDefault(); selectSource(matches[activeIdx]); }
-                  else if (e.key === 'Escape') { e.stopPropagation(); setListOpen(false); }
-                }}
-                placeholder={returnType === 'SALES' ? 'Invoice number, customer, date or amount…' : 'Invoice number, vendor, date or amount…'}
-                aria-label="Find the original invoice"
-                role="combobox"
-                aria-expanded={listOpen && matches.length > 0}
-                aria-autocomplete="list"
-                autoComplete="off"
-                className="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-9 text-sm text-gray-800 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
-              />
-              {(query || selectedId) && (
-                <button type="button" onClick={clearSelection} aria-label="Clear" title="Clear" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+            <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
+              <div className="flex items-center gap-0">
+                <label className="flex w-[160px] shrink-0 items-center self-stretch bg-[var(--cream-2)] px-3 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)] border-r border-[var(--cream)]">
+                  Original Invoice
+                </label>
+                <div className="flex-1 min-w-0 px-2 py-1.5 relative">
+                  <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]" aria-hidden />
+                  <input
+                    value={query}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setActiveIdx(0);
+                      setListOpen(true);
+                      if (selectedId) { setSelectedId(''); setReturnItems([]); }
+                    }}
+                    onFocus={() => { if (!selectedId) setListOpen(true); }}
+                    onKeyDown={(e) => {
+                      if (!listOpen || matches.length === 0) return;
+                      if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx((i) => (i + 1) % matches.length); }
+                      else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIdx((i) => (i - 1 + matches.length) % matches.length); }
+                      else if (e.key === 'Enter') { e.preventDefault(); selectSource(matches[activeIdx]); }
+                      else if (e.key === 'Escape') { e.stopPropagation(); setListOpen(false); }
+                    }}
+                    placeholder={returnType === 'SALES' ? 'Invoice number, customer, date or amount…' : 'Invoice number, vendor, date or amount…'}
+                    aria-label="Find the original invoice"
+                    role="combobox"
+                    aria-expanded={listOpen && matches.length > 0}
+                    aria-autocomplete="list"
+                    autoComplete="off"
+                    className="h-9 w-full rounded-lg border border-[var(--sand)] bg-white pl-9 pr-9 text-[13px] text-[var(--ink)] focus:outline-none focus:border-[var(--slate-blue)] focus:shadow-[0_0_0_2px_rgba(23,69,127,0.10)]"
+                  />
+                  {(query || selectedId) && (
+                    <button type="button" onClick={clearSelection} aria-label="Clear" title="Clear" className="absolute right-4 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-3)] hover:bg-[var(--cream)] hover:text-[var(--ink-2)]">
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
 
             {listOpen && !selectedId && q && matches.length > 0 && (
@@ -379,12 +383,12 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
                       aria-selected={i === activeIdx}
                       onMouseDown={(e) => { e.preventDefault(); selectSource(s); }}
                       onMouseEnter={() => setActiveIdx(i)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-xs ${i === activeIdx ? 'bg-[var(--navy-soft)] text-[var(--navy-2)]' : 'text-gray-700'}`}
+                      className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-xs ${i === activeIdx ? 'bg-[var(--navy-soft)] text-[var(--navy-2)]' : 'text-[var(--ink-2)]'}`}
                     >
                       <span className="font-mono font-semibold">{s.data.invoice_no}</span>
-                      {d.extra && <span className="font-mono text-gray-500">({d.extra})</span>}
+                      {d.extra && <span className="font-mono text-[var(--ink-3)]">({d.extra})</span>}
                       <span className="truncate">{d.party}</span>
-                      <span className="ml-auto shrink-0 text-gray-500">{s.data.invoice_date}</span>
+                      <span className="ml-auto shrink-0 text-[var(--ink-3)]">{s.data.invoice_date}</span>
                       <span className="shrink-0 font-mono font-semibold">₹{inr(d.total)}</span>
                     </li>
                   );
@@ -401,7 +405,7 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
               </div>
             )}
             {!q && !selectedId && (
-              <p className="mt-1 text-[11px] text-gray-400">
+              <p className="mt-1 text-[11px] text-[var(--ink-3)]">
                 {sourceInvoices.length === 0
                   ? `No ${returnType === 'SALES' ? 'sales invoices' : 'purchase invoices'} yet — type its number and create it from here.`
                   : 'Start typing to find the invoice this return is against.'}
@@ -416,25 +420,25 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
 
           {/* Selected invoice summary */}
           {selectedSource && (
-            <div className="rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-[11px]">
+            <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream)]/60 px-4 py-3 text-[11px]">
               {selectedSource.kind === 'v2' ? (
                 <>
-                  <span className="font-semibold text-gray-700">{selectedSource.data.buyer_name}</span>
+                  <span className="font-semibold text-[var(--ink-2)]">{selectedSource.data.buyer_name}</span>
                   {selectedSource.data.buyer_gstin && (
-                    <span className="ml-2 font-mono text-gray-500">{selectedSource.data.buyer_gstin}</span>
+                    <span className="ml-2 font-mono text-[var(--ink-3)]">{selectedSource.data.buyer_gstin}</span>
                   )}
-                  <span className="ml-3 text-gray-500">Supply: {selectedSource.data.supply_type}</span>
-                  <span className="ml-3 text-gray-500">GSTR-1: {selectedSource.data.gstr1_table}</span>
-                  <span className="ml-3 font-semibold text-gray-800">₹{inr(selectedSource.data.total_amount)}</span>
+                  <span className="ml-3 text-[var(--ink-3)]">Supply: {selectedSource.data.supply_type}</span>
+                  <span className="ml-3 text-[var(--ink-3)]">GSTR-1: {selectedSource.data.gstr1_table}</span>
+                  <span className="ml-3 font-semibold text-[var(--ink)]">₹{inr(selectedSource.data.total_amount)}</span>
                 </>
               ) : (
                 <>
-                  <span className="font-semibold text-gray-700">{selectedSource.data.vendor_name}</span>
+                  <span className="font-semibold text-[var(--ink-2)]">{selectedSource.data.vendor_name}</span>
                   {selectedSource.data.vendor_gstin && (
-                    <span className="ml-2 font-mono text-gray-500">{selectedSource.data.vendor_gstin}</span>
+                    <span className="ml-2 font-mono text-[var(--ink-3)]">{selectedSource.data.vendor_gstin}</span>
                   )}
-                  <span className="ml-3 text-gray-500">Supply: {selectedSource.data.supply_type}</span>
-                  <span className="ml-3 font-semibold text-gray-800">₹{inr(selectedSource.data.total)}</span>
+                  <span className="ml-3 text-[var(--ink-3)]">Supply: {selectedSource.data.supply_type}</span>
+                  <span className="ml-3 font-semibold text-[var(--ink)]">₹{inr(selectedSource.data.total)}</span>
                 </>
               )}
             </div>
@@ -444,28 +448,28 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
           {returnItems.length > 0 && (
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
+                <label className="text-[11px] font-bold uppercase tracking-widest text-[var(--ink-3)]">
                   Return Items
                 </label>
                 <div className="flex gap-2">
                   <button
                     onClick={handleSelectAll}
-                    className="text-[10px] font-semibold text-blue-600 hover:underline"
+                    className="text-[10px] font-semibold text-[var(--navy)] hover:underline"
                   >
                     Select All
                   </button>
                   <button
                     onClick={handleClearAll}
-                    className="text-[10px] font-semibold text-gray-400 hover:underline"
+                    className="text-[10px] font-semibold text-[var(--ink-3)] hover:underline"
                   >
                     Clear All
                   </button>
                 </div>
               </div>
-              <div className="overflow-x-auto rounded-lg border border-gray-100">
+              <div className="overflow-x-auto rounded-lg border border-[var(--cream)]">
                 <table className="w-full min-w-[540px] text-xs">
                   <thead>
-                    <tr className="bg-gray-50/80 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                    <tr className="bg-[var(--cream-2)]/80 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">
                       <th className="px-3 py-2 text-left">#</th>
                       <th className="px-3 py-2 text-left">Description</th>
                       <th className="px-3 py-2 text-right">Orig Qty</th>
@@ -480,18 +484,18 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
                       const proportion = item.origQty > 0 ? item.returnQty / item.origQty : 0;
                       const amt = item.origQty * item.rate * proportion;
                       return (
-                        <tr key={i} className="border-t border-gray-50">
-                          <td className="px-3 py-2 text-gray-500">{item.itemIndex + 1}</td>
-                          <td className="max-w-[180px] truncate px-3 py-2 font-medium text-gray-700">
+                        <tr key={i} className="border-t border-[var(--cream-2)]">
+                          <td className="px-3 py-2 text-[var(--ink-3)]">{item.itemIndex + 1}</td>
+                          <td className="max-w-[180px] truncate px-3 py-2 font-medium text-[var(--ink-2)]">
                             {item.description || '—'}
                           </td>
-                          <td className="px-3 py-2 text-right font-mono text-gray-600">
+                          <td className="px-3 py-2 text-right font-mono text-[var(--ink-2)]">
                             {item.origQty}
                           </td>
-                          <td className="px-3 py-2 text-right font-mono text-gray-600">
+                          <td className="px-3 py-2 text-right font-mono text-[var(--ink-2)]">
                             {inr(item.rate)}
                           </td>
-                          <td className="px-3 py-2 text-right text-gray-600">{item.gstRate}%</td>
+                          <td className="px-3 py-2 text-right text-[var(--ink-2)]">{item.gstRate}%</td>
                           <td className="px-3 py-2 text-right">
                             <input
                               type="number"
@@ -501,10 +505,10 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
                               value={item.returnQty === 0 ? '' : item.returnQty}
                               placeholder="0"
                               onChange={(e) => updateReturnQty(i, e.target.value)}
-                              className="w-20 rounded border border-gray-200 px-2 py-0.5 text-right font-mono text-xs focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-100"
+                              className="w-20 rounded border border-[var(--sand)] px-2 py-0.5 text-right font-mono text-xs focus:border-[var(--navy)] focus:outline-none focus:ring-1 focus:ring-[var(--sand)]"
                             />
                           </td>
-                          <td className="px-3 py-2 text-right font-mono font-semibold text-gray-800">
+                          <td className="px-3 py-2 text-right font-mono font-semibold text-[var(--ink)]">
                             {inr(amt)}
                           </td>
                         </tr>
@@ -517,68 +521,72 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
           )}
 
           {/* Return details */}
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-gray-400">
+          <div className="rounded-xl border border-[var(--sand)] overflow-hidden bg-white">
+            <div className="flex items-center gap-0 border-b border-[var(--cream)]">
+              <label className="flex w-[160px] shrink-0 items-center self-stretch bg-[var(--cream-2)] px-3 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)] border-r border-[var(--cream)]">
                 Return Date
               </label>
-              <input
-                type="date"
-                value={returnDate}
-                onChange={(e) => setReturnDate(e.target.value)}
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
-              />
+              <div className="flex-1 min-w-0 px-2 py-1.5">
+                <input
+                  type="date"
+                  value={returnDate}
+                  onChange={(e) => setReturnDate(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-[var(--sand)] bg-white px-3 text-[13px] text-[var(--ink)] focus:outline-none focus:border-[var(--slate-blue)] focus:shadow-[0_0_0_2px_rgba(23,69,127,0.10)]"
+                />
+              </div>
             </div>
-            <div>
-              <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-widest text-gray-400">
+            <div className="flex items-center gap-0">
+              <label className="flex w-[160px] shrink-0 items-center self-stretch bg-[var(--cream-2)] px-3 py-2.5 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink-2)] border-r border-[var(--cream)]">
                 Reason
               </label>
-              <select
-                value={reason}
-                onChange={(e) => setReason(e.target.value as CdnReason)}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100"
-              >
-                {reasonOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+              <div className="flex-1 min-w-0 px-2 py-1.5">
+                <select
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value as CdnReason)}
+                  className="h-9 w-full rounded-lg border border-[var(--sand)] bg-white px-3 text-[13px] text-[var(--ink)] focus:outline-none focus:border-[var(--slate-blue)] focus:shadow-[0_0_0_2px_rgba(23,69,127,0.10)]"
+                >
+                  {reasonOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
           </div>
 
           {/* Auto-derived totals */}
           {selectedSource && (
-            <div className="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <div className="rounded-xl border border-[var(--cream)] bg-[var(--cream-2)] px-4 py-3">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">
                 Auto-Derived
               </p>
               <div className="flex flex-wrap gap-4 text-[11px]">
                 <span>
-                  <span className="text-gray-400">Doc Type: </span>
-                  <span className="font-semibold text-gray-700">
+                  <span className="text-[var(--ink-3)]">Doc Type: </span>
+                  <span className="font-semibold text-[var(--ink-2)]">
                     {returnType === 'SALES' ? 'Credit Note' : 'Debit Note'}
                   </span>
                 </span>
                 {selectedSource.kind === 'v2' && (
                   <span>
-                    <span className="text-gray-400">GSTR-1: </span>
-                    <span className="font-semibold text-gray-700">
+                    <span className="text-[var(--ink-3)]">GSTR-1: </span>
+                    <span className="font-semibold text-[var(--ink-2)]">
                       {selectedSource.data.buyer_gstin ? 'CDNR' : 'CDNUR'}
                     </span>
                   </span>
                 )}
                 <span>
-                  <span className="text-gray-400">Taxable: </span>
-                  <span className="font-mono font-semibold text-gray-800">₹{inr(totals.taxable)}</span>
+                  <span className="text-[var(--ink-3)]">Taxable: </span>
+                  <span className="font-mono font-semibold text-[var(--ink)]">₹{inr(totals.taxable)}</span>
                 </span>
                 <span>
-                  <span className="text-gray-400">GST: </span>
-                  <span className="font-mono font-semibold text-gray-800">₹{inr(totals.gstAmount)}</span>
+                  <span className="text-[var(--ink-3)]">GST: </span>
+                  <span className="font-mono font-semibold text-[var(--ink)]">₹{inr(totals.gstAmount)}</span>
                 </span>
                 <span>
-                  <span className="text-gray-400">Total Return: </span>
-                  <span className="font-mono text-base font-bold text-gray-900">₹{inr(totals.total)}</span>
+                  <span className="text-[var(--ink-3)]">Total Return: </span>
+                  <span className="font-mono text-base font-bold text-[var(--ink)]">₹{inr(totals.total)}</span>
                 </span>
               </div>
             </div>
@@ -592,17 +600,17 @@ export function ReturnModal({ companyId, returnType, initial, onClose, onSave }:
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 border-t border-gray-100 px-6 py-4">
+        <div className="flex items-center justify-end gap-3 border-t border-[var(--cream)] px-6 py-4">
           <button
             onClick={onClose}
-            className="h-9 rounded-lg border border-gray-200 px-4 text-sm font-medium text-gray-600 hover:bg-gray-50"
+            className="h-9 rounded-lg border border-[var(--sand)] px-4 text-sm font-medium text-[var(--ink-2)] hover:bg-[var(--cream-2)]"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving || !selectedId}
-            className="h-9 rounded-lg bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="h-9 rounded-lg bg-[var(--navy)] px-5 text-sm font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50"
           >
             {saving ? 'Saving…' : initial ? 'Update' : returnType === 'SALES' ? 'Create Credit Note' : 'Create Debit Note'}
           </button>

@@ -27,8 +27,8 @@ interface PurchaseOrigProps {
 type OriginalInvoiceSectionProps = SalesOrigProps | PurchaseOrigProps;
 
 const menuCls =
-  'absolute left-0 right-0 top-full z-10 mt-1 max-h-48 overflow-y-auto rounded-md border border-gray-200 bg-white shadow-lg';
-const menuBtnCls = 'flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-gray-50';
+  'absolute left-0 right-0 top-full z-10 mt-1 max-h-48 overflow-y-auto rounded-md border border-[var(--sand)] bg-white shadow-lg';
+const menuBtnCls = 'flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-[var(--cream-2)]';
 
 export function OriginalInvoiceSection(props: OriginalInvoiceSectionProps) {
   const [searchTerm, setSearchTerm] = useState('');

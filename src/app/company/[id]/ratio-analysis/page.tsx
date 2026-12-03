@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
 import { useReportDateRange } from '@/hooks/useReportDateRange';
@@ -26,7 +25,7 @@ export default function RatioAnalysisPage() {
   const ratioData = useMemo(() => computeRatioAnalysis(entries), [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -62,27 +61,27 @@ export default function RatioAnalysisPage() {
 
   return (
     <div>
-      <PageHeader title="Ratio Analysis" description="Key financial ratios auto-computed from journal-only books">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter
             fromDate={fromDate}
             toDate={toDate}
             onDateChange={(f, t) => { setFromDate(f); setToDate(t); }}
           />
-          <ExportButtons
-            title="Ratio Analysis"
-            companyName={company.name}
-            entityType={entityLabel}
-            dateRange={`${fromDate} to ${toDate}`}
-            columns={exportColumns}
-            data={exportData}
-          />
         </div>
-      </PageHeader>
+        <ExportButtons
+          title="Ratio Analysis"
+          companyName={company.name}
+          entityType={entityLabel}
+          dateRange={`${fromDate} to ${toDate}`}
+          columns={exportColumns}
+          data={exportData}
+        />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+          <div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <div className="space-y-4">
@@ -115,25 +114,25 @@ export default function RatioAnalysisPage() {
             const rows = ratioData.ratios.filter(r => r.category === cat.key);
             if (rows.length === 0) return null;
             return (
-              <div key={cat.key} className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-                <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-                  <h3 className="text-sm font-bold text-gray-800">{cat.title}</h3>
-                  <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">{cat.description}</p>
+              <div key={cat.key} className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+                <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+                  <h3 className="text-sm font-bold text-white">{cat.title}</h3>
+                  <p className="text-[11px] text-white/60 font-semibold uppercase tracking-wider">{cat.description}</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-gray-50 border-b border-gray-200">
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Ratio</th>
-                        <th className="px-3 py-2.5 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Formula</th>
-                        <th className="px-3 py-2.5 text-right text-[11px] font-semibold text-gray-500 uppercase tracking-wider w-32">Value</th>
+                      <tr className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
+                        <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Ratio</th>
+                        <th className="px-3 py-2.5 text-left text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Formula</th>
+                        <th className="px-3 py-2.5 text-right text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider w-32">Value</th>
                       </tr>
                     </thead>
                     <tbody>
                       {rows.map(r => (
-                        <tr key={r.label} className="border-b border-gray-100">
-                          <td className="px-3 py-2 text-gray-800">{r.label}</td>
-                          <td className="px-3 py-1.5 text-xs text-gray-500">{r.formula}</td>
+                        <tr key={r.label} className="border-b border-[var(--cream)]">
+                          <td className="px-3 py-2 text-[var(--ink)]">{r.label}</td>
+                          <td className="px-3 py-1.5 text-xs text-[var(--ink-3)]">{r.formula}</td>
                           <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-sm">
                             {formatValue(r.label, r.value)}
                           </td>
@@ -144,21 +143,21 @@ export default function RatioAnalysisPage() {
                 </div>
                 {/* Key components footer for liquidity/solvency */ }
                 {cat.key === 'liquidity' && (
-                  <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
+                  <div className="px-4 py-2 bg-[var(--cream-2)] border-t border-[var(--sand)] text-xs text-[var(--ink-2)]">
                     <span>Working Capital: </span>
                     <span className="font-mono font-semibold">
                       {formatIndianCurrency(ratioData.components.currentAssets - ratioData.components.currentLiabilities)}
                     </span>
-                    <span className="ml-2 text-gray-400">(Current Assets − Current Liabilities)</span>
+                    <span className="ml-2 text-[var(--ink-3)]">(Current Assets − Current Liabilities)</span>
                   </div>
                 )}
                 {cat.key === 'solvency' && (
-                  <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
+                  <div className="px-4 py-2 bg-[var(--cream-2)] border-t border-[var(--sand)] text-xs text-[var(--ink-2)]">
                     <span>Total Debt: </span>
                     <span className="font-mono font-semibold">
                       {formatIndianCurrency(ratioData.components.longTermDebt + ratioData.components.currentLiabilities)}
                     </span>
-                    <span className="ml-2 text-gray-400">(Long-term Borrowings + Current Liabilities)</span>
+                    <span className="ml-2 text-[var(--ink-3)]">(Long-term Borrowings + Current Liabilities)</span>
                   </div>
                 )}
               </div>
@@ -172,10 +171,10 @@ export default function RatioAnalysisPage() {
 
 function SummaryCard({ title, value, subtitle }: { title: string; value: string; subtitle: string }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl px-4 py-3">
-      <p className="text-[11px] text-gray-500 font-semibold uppercase tracking-wider">{subtitle}</p>
-      <p className="mt-1 text-sm font-semibold text-gray-800">{title}</p>
-      <p className="mt-1 text-xl font-bold font-mono text-blue-700">{value}</p>
+    <div className="bg-white border border-[var(--sand)] rounded-xl px-4 py-3">
+      <p className="text-[11px] text-[var(--ink-3)] font-semibold uppercase tracking-wider">{subtitle}</p>
+      <p className="mt-1 text-sm font-semibold text-[var(--ink)]">{title}</p>
+      <p className="mt-1 text-xl font-bold font-mono text-[var(--navy-2)]">{value}</p>
     </div>
   );
 }

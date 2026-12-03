@@ -1,6 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useCompany } from '@/hooks/useCompany';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { formatIndianCurrency } from '@/lib/utils/currencyFormat';
 import { isValidHsnSac } from '@/lib/gst/hsnLookup';
 import {
@@ -21,7 +20,7 @@ const MOVEMENT_LABELS: Record<MovementType, string> = {
 const MOVEMENT_COLORS: Record<MovementType, string> = {
   INWARD: 'bg-emerald-50 text-emerald-700',
   OUTWARD: 'bg-red-50 text-red-700',
-  RETURN_IN: 'bg-blue-50 text-blue-700',
+  RETURN_IN: 'bg-[var(--cream)] text-[var(--navy-2)]',
   RETURN_OUT: 'bg-amber-50 text-amber-700',
   ISSUE_PRODUCTION: 'bg-purple-50 text-purple-700',
 };
@@ -70,11 +69,11 @@ export default function InventoryPage() {
   }, [companyId, issueItemName, issueItemHsn, issueQty, issueRate, issueNarration]);
 
   if (companyLoading || !company || !companyId) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   if (!summary) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const filteredMovements = selectedItem
@@ -83,14 +82,14 @@ export default function InventoryPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Inventory" description="Stock tracker — Inward, Outward, Production, Returns">
+      <div className="flex items-center justify-end gap-2 mb-4">
         <button
           onClick={() => setShowIssueModal(true)}
           className="inline-flex items-center gap-1 h-8 px-3 text-xs font-semibold bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
         >
           + Issue to Production
         </button>
-      </PageHeader>
+      </div>
 
       {/* ── KPI Cards ── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -102,9 +101,9 @@ export default function InventoryPage() {
           <p className="text-[10px] font-bold uppercase tracking-widest text-red-600">Total Outward</p>
           <p className="mt-1 font-mono text-lg font-bold tabular-nums text-red-800">₹{inr(summary.totalOutwardValue)}</p>
         </div>
-        <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-blue-600">Sales Returns In</p>
-          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-blue-800">₹{inr(summary.totalReturnInValue)}</p>
+        <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream)]/50 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--navy)]">Sales Returns In</p>
+          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[var(--navy-2)]">₹{inr(summary.totalReturnInValue)}</p>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
           <p className="text-[10px] font-bold uppercase tracking-widest text-amber-600">Purchase Returns Out</p>
@@ -114,20 +113,20 @@ export default function InventoryPage() {
           <p className="text-[10px] font-bold uppercase tracking-widest text-purple-600">In Production</p>
           <p className="mt-1 font-mono text-lg font-bold tabular-nums text-purple-800">₹{inr(summary.totalIssuedValue)}</p>
         </div>
-        <div className="rounded-xl border border-gray-300 bg-gray-50 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-600">Net Stock</p>
-          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-gray-900">₹{inr(summary.totalNetStockValue)}</p>
+        <div className="rounded-xl border border-[var(--sand-2)] bg-[var(--cream-2)] p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--ink-2)]">Net Stock</p>
+          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[var(--ink)]">₹{inr(summary.totalNetStockValue)}</p>
         </div>
       </div>
 
       {/* ── Tab Switcher ── */}
-      <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5 w-fit">
+      <div className="flex gap-1 bg-[var(--cream)] rounded-lg p-0.5 w-fit">
         {(['stock', 'movements'] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-              activeTab === tab ? 'bg-white shadow-sm text-gray-900' : 'text-gray-500 hover:text-gray-700'
+              activeTab === tab ? 'bg-white shadow-sm text-[var(--ink)]' : 'text-[var(--ink-3)] hover:text-[var(--ink-2)]'
             }`}
           >
             {tab === 'stock' ? 'Stock Levels' : 'Movement Log'}
@@ -137,22 +136,22 @@ export default function InventoryPage() {
 
       {/* ── Stock Levels Tab ── */}
       {activeTab === 'stock' && (
-        <div className="rounded-xl border border-gray-200 bg-white">
-          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5">
-            <h3 className="text-sm font-bold text-gray-800">Stock Items</h3>
-            <span className="text-[11px] text-gray-400">{summary.items.length} items</span>
+        <div className="rounded-xl border border-[var(--sand)] bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--cream)] px-4 py-2.5">
+            <h3 className="text-sm font-bold text-[var(--ink)]">Stock Items</h3>
+            <span className="text-[11px] text-[var(--ink-3)]">{summary.items.length} items</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[800px] text-xs">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50/80">
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Item</th>
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">HSN</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">In (Qty)</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">In (₹)</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Out (Qty)</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Out (₹)</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">In Prod.</th>
+                <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Item</th>
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">HSN</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">In (Qty)</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">In (₹)</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Out (Qty)</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Out (₹)</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">In Prod.</th>
                   <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-emerald-600">Net Qty</th>
                   <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-emerald-600">Net Value</th>
                 </tr>
@@ -160,7 +159,7 @@ export default function InventoryPage() {
               <tbody>
                 {summary.items.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-12 text-center text-xs text-gray-400">
+                    <td colSpan={9} className="px-4 py-12 text-center text-xs text-[var(--ink-3)]">
                       No items in inventory. Purchase goods through the Purchase Register to populate.
                     </td>
                   </tr>
@@ -172,10 +171,10 @@ export default function InventoryPage() {
                         setSelectedItem(item.itemName.toLowerCase().trim());
                         setActiveTab('movements');
                       }}
-                      className="border-t border-gray-50 hover:bg-gray-50/60 cursor-pointer"
+                      className="border-t border-[var(--cream-2)] hover:bg-[var(--cream-2)]/60 cursor-pointer"
                     >
-                      <td className="px-4 py-2.5 text-[11px] font-medium text-gray-800">{item.itemName}</td>
-                      <td className="px-4 py-2.5 font-mono text-[11px] text-gray-500">
+                      <td className="px-4 py-2.5 text-[11px] font-medium text-[var(--ink)]">{item.itemName}</td>
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--ink-3)]">
                         {item.itemHsn || '—'}
                         {item.itemHsn && !isValidHsnSac(item.itemHsn) && (
                           <span className="status-bad ml-1.5 !px-1.5 !text-[9px]" title="HSN / SAC must be 4, 6 or 8 digits">Invalid</span>
@@ -186,8 +185,8 @@ export default function InventoryPage() {
                       <td className="px-4 py-2.5 text-right font-mono text-[11px] text-red-600">{item.totalOutwardQty + item.totalReturnOutQty}</td>
                       <td className="px-4 py-2.5 text-right font-mono text-[11px] text-red-600">{inr(item.totalOutwardValue + item.totalReturnOutValue)}</td>
                       <td className="px-4 py-2.5 text-right font-mono text-[11px] text-purple-600">{item.totalIssuedQty}</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-gray-900">{item.netStockQty}</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-gray-900">{inr(item.netStockValue)}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-[var(--ink)]">{item.netStockQty}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-[var(--ink)]">{inr(item.netStockValue)}</td>
                     </tr>
                   ))
                 )}
@@ -199,55 +198,55 @@ export default function InventoryPage() {
 
       {/* ── Movement Log Tab ── */}
       {activeTab === 'movements' && (
-        <div className="rounded-xl border border-gray-200 bg-white">
-          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-2.5">
+        <div className="rounded-xl border border-[var(--sand)] bg-white">
+          <div className="flex items-center justify-between border-b border-[var(--cream)] px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-gray-800">Movement Log</h3>
+              <h3 className="text-sm font-bold text-[var(--ink)]">Movement Log</h3>
               {selectedItem && (
                 <button
                   onClick={() => setSelectedItem(null)}
-                  className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-600 hover:bg-blue-100"
+                  className="inline-flex items-center gap-1 rounded-full bg-[var(--cream)] px-2 py-0.5 text-[10px] font-semibold text-[var(--navy)] hover:bg-[var(--cream)]"
                 >
                   {selectedItem} ✕
                 </button>
               )}
             </div>
-            <span className="text-[11px] text-gray-400">{filteredMovements.length} movements</span>
+            <span className="text-[11px] text-[var(--ink-3)]">{filteredMovements.length} movements</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-xs">
               <thead>
-                <tr className="border-b border-gray-100 bg-gray-50/80">
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Date</th>
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Type</th>
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Item</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Qty</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Rate</th>
-                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-gray-400">Value</th>
-                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-gray-400">Party / Ref</th>
+                <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)]/80">
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Date</th>
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Type</th>
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Item</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Qty</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Rate</th>
+                  <th className="px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Value</th>
+                  <th className="px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-[var(--ink-3)]">Party / Ref</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredMovements.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-12 text-center text-xs text-gray-400">
+                    <td colSpan={7} className="px-4 py-12 text-center text-xs text-[var(--ink-3)]">
                       No movements recorded yet.
                     </td>
                   </tr>
                 ) : (
                   filteredMovements.map((mv, i) => (
-                    <tr key={`${mv.id}-${i}`} className="border-t border-gray-50 hover:bg-gray-50/60">
-                      <td className="px-4 py-2.5 font-mono text-[11px] text-gray-600">{mv.date}</td>
+                    <tr key={`${mv.id}-${i}`} className="border-t border-[var(--cream-2)] hover:bg-[var(--cream-2)]/60">
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--ink-2)]">{mv.date}</td>
                       <td className="px-4 py-2.5">
                         <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold ${MOVEMENT_COLORS[mv.type]}`}>
                           {MOVEMENT_LABELS[mv.type]}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-[11px] font-medium text-gray-800 max-w-[200px] truncate">{mv.itemName}</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-semibold text-gray-900">{mv.qty}</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] text-gray-600">{inr(mv.rate)}</td>
-                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-gray-900">{inr(mv.value)}</td>
-                      <td className="px-4 py-2.5 text-[11px] text-gray-500 max-w-[200px] truncate">{mv.partyName}</td>
+                      <td className="px-4 py-2.5 text-[11px] font-medium text-[var(--ink)] max-w-[200px] truncate">{mv.itemName}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-semibold text-[var(--ink)]">{mv.qty}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] text-[var(--ink-2)]">{inr(mv.rate)}</td>
+                      <td className="px-4 py-2.5 text-right font-mono text-[11px] font-bold text-[var(--ink)]">{inr(mv.value)}</td>
+                      <td className="px-4 py-2.5 text-[11px] text-[var(--ink-3)] max-w-[200px] truncate">{mv.partyName}</td>
                     </tr>
                   ))
                 )}
@@ -261,15 +260,15 @@ export default function InventoryPage() {
       {showIssueModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="ca-modal-panel w-full max-w-md rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3">
-              <span className="text-sm font-semibold text-gray-800">Issue to Production</span>
-              <button onClick={() => setShowIssueModal(false)} className="rounded-md p-1 text-gray-500 hover:bg-gray-200 hover:text-gray-700">
+            <div className="flex items-center justify-between border-b border-[var(--sand)] px-5 py-3">
+              <span className="text-sm font-semibold text-[var(--ink)]">Issue to Production</span>
+              <button onClick={() => setShowIssueModal(false)} className="rounded-md p-1 text-[var(--ink-3)] hover:bg-[var(--sand)] hover:text-[var(--ink-2)]">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
             <div className="p-5 space-y-3">
               <label>
-                <span className="mb-1 block text-[11px] font-semibold text-gray-500">Item Name *</span>
+                <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">Item Name *</span>
                 <select
                   value={issueItemName}
                   onChange={(e) => {
@@ -282,7 +281,7 @@ export default function InventoryPage() {
                       }
                     }
                   }}
-                  className="h-9 w-full rounded-lg border border-gray-300 px-3 text-sm"
+                  className="h-9 w-full rounded-lg border border-[var(--sand-2)] px-3 text-sm"
                 >
                   <option value="">Select item from inventory...</option>
                   {summary.items.filter(i => i.netStockQty > 0).map(item => (
@@ -294,17 +293,17 @@ export default function InventoryPage() {
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label>
-                  <span className="mb-1 block text-[11px] font-semibold text-gray-500">Quantity *</span>
-                  <input type="number" value={issueQty} onChange={(e) => setIssueQty(e.target.value)} className="h-9 w-full rounded-lg border border-gray-300 px-3 font-mono text-sm text-right" min={1} />
+                  <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">Quantity *</span>
+                  <input type="number" value={issueQty} onChange={(e) => setIssueQty(e.target.value)} className="h-9 w-full rounded-lg border border-[var(--sand-2)] px-3 font-mono text-sm text-right" min={1} />
                 </label>
                 <label>
-                  <span className="mb-1 block text-[11px] font-semibold text-gray-500">Rate (₹)</span>
-                  <input type="number" value={issueRate} onChange={(e) => setIssueRate(e.target.value)} className="h-9 w-full rounded-lg border border-gray-300 px-3 font-mono text-sm text-right" />
+                  <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">Rate (₹)</span>
+                  <input type="number" value={issueRate} onChange={(e) => setIssueRate(e.target.value)} className="h-9 w-full rounded-lg border border-[var(--sand-2)] px-3 font-mono text-sm text-right" />
                 </label>
               </div>
               <label>
-                <span className="mb-1 block text-[11px] font-semibold text-gray-500">Narration</span>
-                <input value={issueNarration} onChange={(e) => setIssueNarration(e.target.value)} className="h-9 w-full rounded-lg border border-gray-300 px-3 text-sm" placeholder="e.g. Issued for Batch #42" />
+                <span className="mb-1 block text-[11px] font-semibold text-[var(--ink-3)]">Narration</span>
+                <input value={issueNarration} onChange={(e) => setIssueNarration(e.target.value)} className="h-9 w-full rounded-lg border border-[var(--sand-2)] px-3 text-sm" placeholder="e.g. Issued for Batch #42" />
               </label>
               <button
                 onClick={handleIssue}

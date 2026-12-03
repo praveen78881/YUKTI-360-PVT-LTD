@@ -1,17 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-/* ═══ FOUR FACES, FOUR JOBS ═══
-   Playfair   → DISPLAY (page titles, sidebar nav labels, the brand wordmark) —
-                a high-contrast premium serif, always MIXED CASE at ≥13px.
-                This is the "look" from the reference crop (2026-10-06).
-   Oswald      → LABELS  (buttons, table headers, eyebrows, badges, small h3–h6)
-   Mulish      → READ    (body, form values, table cells)
-   Inter       → FIGURES (money, PAN, GSTIN, CIN, dates, codes) — plain,
-                 undesigned numerals; tabular so columns line up and Indian
-                 comma grouping (₹10,00,000.00) sits evenly. The user chose
-                 Inter over a monospace face (2026-09-27). */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Oswald:wght@400;500;600;700&family=Mulish:ital,wght@0,400..800;1,400..700&family=Inter:wght@400..700&display=swap');
+/* ═══ PORTAL-STYLE TYPOGRAPHY ═══
+   Roboto     → ALL text (body, headings, labels, figures) — clean, modern,
+                plain sans-serif matching the Income Tax portal style.
+   Noto Sans  → FALLBACK for Indian-language text (Devanagari, Kannada, etc.)
+   Rules: normal/upright only (no italics), high contrast (dark on white),
+   regular weight for text/inputs, bold for headings/totals. */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
@@ -23,101 +19,93 @@
    colour (navy), one ink ramp, one soft ground, three status colours.
    ══════════════════════════════════════════════════════════════════════════ */
 @theme {
-  /* ── Faces ── */
-  --font-sans: 'Mulish', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* `font-mono` is what every page already uses for figures, so re-pointing it
-     at Inter switches all amounts/PAN/GSTIN/dates at once. Real code blocks
-     keep a true monospace via --font-code. */
-  --font-mono: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* ── Faces — all Roboto, portal-style ── */
+  --font-sans: 'Roboto', 'Noto Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Roboto', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
   --font-code: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --font-display: 'Oswald', 'Mulish', ui-sans-serif, system-ui, sans-serif;
-  /* Premium high-contrast serif (Playfair Display) — the "look" from the
-     reference crop. Used for DISPLAY headings in MIXED CASE only: page titles,
-     the sidebar's structural nav labels, the brand wordmark. Never for the
-     small caps utility labels (buttons, badges, eyebrows, table headers) —
-     hairline serifs go spidery and vanish below ~13px. */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-display: 'Roboto', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Roboto', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* ── INK / GROUND ── gray, slate, zinc, neutral and stone all collapse onto
-        the one blue-grey ink ramp so nothing drifts warm or green. ── */
+        one cool blue-grey ink ramp — white + navy theme. ── */
   --color-gray-50:  #F5FAFE;  /* cream-2  — table headers, field wells */
   --color-gray-100: #E7F0F9;  /* cream    — soft separators, quiet fills */
   --color-gray-200: #D4E2F0;  /* sand     — hairlines and borders */
   --color-gray-300: #B7CCE0;  /* sand-2   — heavier rules, scrollbar thumbs */
   --color-gray-400: #8496A7;  /* ink-3    — captions, hints, placeholders */
-  --color-gray-500: #6C7E90;
+  --color-gray-500: #6B7D8F;
   --color-gray-600: #4C5A6A;  /* ink-2    — body text */
-  --color-gray-700: #3B4856;
-  --color-gray-800: #273240;
+  --color-gray-700: #3A4858;
+  --color-gray-800: #283646;
   --color-gray-900: #14191F;  /* ink      — headings and figures */
-  --color-gray-950: #0B0F14;
+  --color-gray-950: #0C1017;
 
   --color-slate-50:  #F5FAFE; --color-slate-100: #E7F0F9; --color-slate-200: #D4E2F0;
-  --color-slate-300: #B7CCE0; --color-slate-400: #8496A7; --color-slate-500: #6C7E90;
-  --color-slate-600: #4C5A6A; --color-slate-700: #3B4856; --color-slate-800: #273240;
-  --color-slate-900: #14191F; --color-slate-950: #0B0F14;
+  --color-slate-300: #B7CCE0; --color-slate-400: #8496A7; --color-slate-500: #6B7D8F;
+  --color-slate-600: #4C5A6A; --color-slate-700: #3A4858; --color-slate-800: #283646;
+  --color-slate-900: #14191F; --color-slate-950: #0C1017;
 
   --color-zinc-50:  #F5FAFE; --color-zinc-100: #E7F0F9; --color-zinc-200: #D4E2F0;
-  --color-zinc-300: #B7CCE0; --color-zinc-400: #8496A7; --color-zinc-500: #6C7E90;
-  --color-zinc-600: #4C5A6A; --color-zinc-700: #3B4856; --color-zinc-800: #273240;
-  --color-zinc-900: #14191F; --color-zinc-950: #0B0F14;
+  --color-zinc-300: #B7CCE0; --color-zinc-400: #8496A7; --color-zinc-500: #6B7D8F;
+  --color-zinc-600: #4C5A6A; --color-zinc-700: #3A4858; --color-zinc-800: #283646;
+  --color-zinc-900: #14191F; --color-zinc-950: #0C1017;
 
   --color-neutral-50:  #F5FAFE; --color-neutral-100: #E7F0F9; --color-neutral-200: #D4E2F0;
-  --color-neutral-300: #B7CCE0; --color-neutral-400: #8496A7; --color-neutral-500: #6C7E90;
-  --color-neutral-600: #4C5A6A; --color-neutral-700: #3B4856; --color-neutral-800: #273240;
-  --color-neutral-900: #14191F; --color-neutral-950: #0B0F14;
+  --color-neutral-300: #B7CCE0; --color-neutral-400: #8496A7; --color-neutral-500: #6B7D8F;
+  --color-neutral-600: #4C5A6A; --color-neutral-700: #3A4858; --color-neutral-800: #283646;
+  --color-neutral-900: #14191F; --color-neutral-950: #0C1017;
 
   --color-stone-50:  #F5FAFE; --color-stone-100: #E7F0F9; --color-stone-200: #D4E2F0;
-  --color-stone-300: #B7CCE0; --color-stone-400: #8496A7; --color-stone-500: #6C7E90;
-  --color-stone-600: #4C5A6A; --color-stone-700: #3B4856; --color-stone-800: #273240;
-  --color-stone-900: #14191F; --color-stone-950: #0B0F14;
+  --color-stone-300: #B7CCE0; --color-stone-400: #8496A7; --color-stone-500: #6B7D8F;
+  --color-stone-600: #4C5A6A; --color-stone-700: #3A4858; --color-stone-800: #283646;
+  --color-stone-900: #14191F; --color-stone-950: #0C1017;
 
-  /* ── NAVY ── the ONLY action colour. blue-600 is navy, blue-700 is pressed. ── */
-  --color-blue-50:  #EFF6FE;
-  --color-blue-100: #DFEAF9;  /* navy-soft — selected rows, chips, hovers */
-  --color-blue-200: #C6D9F1;
-  --color-blue-300: #9DBCE3;
-  --color-blue-400: #6D97CF;
-  --color-blue-500: #2A5C9C;
-  --color-blue-600: #17457F;  /* navy */
-  --color-blue-700: #0F3162;  /* navy-2 — pressed / hover */
-  --color-blue-800: #0C2850;
-  --color-blue-900: #0A1F3E;
-  --color-blue-950: #07162C;
+  /* ── PRIMARY ── navy action colour. blue-600 is primary, blue-700 is pressed. ── */
+  --color-blue-50:  #EDF4FB;
+  --color-blue-100: #DFEAF9;  /* primary-soft — selected rows, chips, hovers */
+  --color-blue-200: #BDD3E8;
+  --color-blue-300: #8FB4D4;
+  --color-blue-400: #5B8FBA;
+  --color-blue-500: #2A6EA0;
+  --color-blue-600: #17457F;  /* primary */
+  --color-blue-700: #0F3162;  /* primary-2 — pressed / hover */
+  --color-blue-800: #0C2750;
+  --color-blue-900: #091D3C;
+  --color-blue-950: #061328;
 
-  /* indigo + sky fold into navy — nothing decorative gets its own hue */
-  --color-indigo-50:  #EFF6FE; --color-indigo-100: #DFEAF9; --color-indigo-200: #C6D9F1;
-  --color-indigo-300: #9DBCE3; --color-indigo-400: #6D97CF; --color-indigo-500: #2A5C9C;
-  --color-indigo-600: #17457F; --color-indigo-700: #0F3162; --color-indigo-800: #0C2850;
-  --color-indigo-900: #0A1F3E; --color-indigo-950: #07162C;
+  /* indigo + sky fold into primary — nothing decorative gets its own hue */
+  --color-indigo-50:  #EDF4FB; --color-indigo-100: #DFEAF9; --color-indigo-200: #BDD3E8;
+  --color-indigo-300: #8FB4D4; --color-indigo-400: #5B8FBA; --color-indigo-500: #2A6EA0;
+  --color-indigo-600: #17457F; --color-indigo-700: #0F3162; --color-indigo-800: #0C2750;
+  --color-indigo-900: #091D3C; --color-indigo-950: #061328;
 
-  --color-sky-50:  #EFF6FE; --color-sky-100: #DFEAF9; --color-sky-200: #C6D9F1;
-  --color-sky-300: #9DBCE3; --color-sky-400: #6D97CF; --color-sky-500: #3C5E86;
-  --color-sky-600: #17457F; --color-sky-700: #0F3162; --color-sky-800: #0C2850;
-  --color-sky-900: #0A1F3E; --color-sky-950: #07162C;
+  --color-sky-50:  #EDF4FB; --color-sky-100: #DFEAF9; --color-sky-200: #BDD3E8;
+  --color-sky-300: #8FB4D4; --color-sky-400: #5B8FBA; --color-sky-500: #3C5E86;
+  --color-sky-600: #17457F; --color-sky-700: #0F3162; --color-sky-800: #0C2750;
+  --color-sky-900: #091D3C; --color-sky-950: #061328;
 
-  /* ── SLATE-BLUE ── the quiet secondary (icons at rest, categorical chips).
+  /* ── COOL SECONDARY ── the quiet secondary (icons at rest, categorical chips).
         violet, purple, fuchsia and cyan all resolve here so the screen keeps
         exactly one loud colour. ── */
-  --color-violet-50:  #F1F6FB; --color-violet-100: #E1EBF5; --color-violet-200: #CBDCEC;
-  --color-violet-300: #A9C2DA; --color-violet-400: #7698BC; --color-violet-500: #4E709A;
-  --color-violet-600: #3C5E86; --color-violet-700: #2F4B6D; --color-violet-800: #263C58;
-  --color-violet-900: #1E3045; --color-violet-950: #141F2D;
+  --color-violet-50:  #F3F8FC; --color-violet-100: #E0EBF5; --color-violet-200: #C5D6E6;
+  --color-violet-300: #9EB8D0; --color-violet-400: #7196B4; --color-violet-500: #3C5E86;
+  --color-violet-600: #2E4C6E; --color-violet-700: #233C58; --color-violet-800: #1C3048;
+  --color-violet-900: #152438; --color-violet-950: #0E1924;
 
-  --color-purple-50:  #F1F6FB; --color-purple-100: #E1EBF5; --color-purple-200: #CBDCEC;
-  --color-purple-300: #A9C2DA; --color-purple-400: #7698BC; --color-purple-500: #4E709A;
-  --color-purple-600: #3C5E86; --color-purple-700: #2F4B6D; --color-purple-800: #263C58;
-  --color-purple-900: #1E3045; --color-purple-950: #141F2D;
+  --color-purple-50:  #F3F8FC; --color-purple-100: #E0EBF5; --color-purple-200: #C5D6E6;
+  --color-purple-300: #9EB8D0; --color-purple-400: #7196B4; --color-purple-500: #3C5E86;
+  --color-purple-600: #2E4C6E; --color-purple-700: #233C58; --color-purple-800: #1C3048;
+  --color-purple-900: #152438; --color-purple-950: #0E1924;
 
-  --color-fuchsia-50:  #F1F6FB; --color-fuchsia-100: #E1EBF5; --color-fuchsia-200: #CBDCEC;
-  --color-fuchsia-300: #A9C2DA; --color-fuchsia-400: #7698BC; --color-fuchsia-500: #4E709A;
-  --color-fuchsia-600: #3C5E86; --color-fuchsia-700: #2F4B6D; --color-fuchsia-800: #263C58;
-  --color-fuchsia-900: #1E3045; --color-fuchsia-950: #141F2D;
+  --color-fuchsia-50:  #F3F8FC; --color-fuchsia-100: #E0EBF5; --color-fuchsia-200: #C5D6E6;
+  --color-fuchsia-300: #9EB8D0; --color-fuchsia-400: #7196B4; --color-fuchsia-500: #3C5E86;
+  --color-fuchsia-600: #2E4C6E; --color-fuchsia-700: #233C58; --color-fuchsia-800: #1C3048;
+  --color-fuchsia-900: #152438; --color-fuchsia-950: #0E1924;
 
-  --color-cyan-50:  #F1F6FB; --color-cyan-100: #E1EBF5; --color-cyan-200: #CBDCEC;
-  --color-cyan-300: #A9C2DA; --color-cyan-400: #7698BC; --color-cyan-500: #4E709A;
-  --color-cyan-600: #3C5E86; --color-cyan-700: #2F4B6D; --color-cyan-800: #263C58;
-  --color-cyan-900: #1E3045; --color-cyan-950: #141F2D;
+  --color-cyan-50:  #F3F8FC; --color-cyan-100: #E0EBF5; --color-cyan-200: #C5D6E6;
+  --color-cyan-300: #9EB8D0; --color-cyan-400: #7196B4; --color-cyan-500: #3C5E86;
+  --color-cyan-600: #2E4C6E; --color-cyan-700: #233C58; --color-cyan-800: #1C3048;
+  --color-cyan-900: #152438; --color-cyan-950: #0E1924;
 
   /* ── OK ── #2F7D5A on #DCEFE7 — positive figures, healthy status ── */
   --color-emerald-50:  #EDF7F2; --color-emerald-100: #DCEFE7; --color-emerald-200: #BBDFCE;
@@ -175,11 +163,11 @@
   /* ── TWO SHADOWS, BOTH COOL-TINTED. There is no third. ── */
   --shadow-2xs: 0 1px 2px rgba(24, 44, 70, 0.05);
   --shadow-xs:  0 1px 2px rgba(24, 44, 70, 0.05);
-  --shadow-sm:  0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.32);
-  --shadow-md:  0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.32);
-  --shadow-lg:  0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.42);
-  --shadow-xl:  0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.42);
-  --shadow-2xl: 0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.42);
+  --shadow-sm:  0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.22);
+  --shadow-md:  0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.22);
+  --shadow-lg:  0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.28);
+  --shadow-xl:  0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.28);
+  --shadow-2xl: 0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.28);
 
   /* ── Motion: short, and always explaining something ── */
   --ease-reveal: cubic-bezier(0.2, 0.8, 0.3, 1);
@@ -275,14 +263,13 @@
   --radius: 0.625rem;   /* 10px — fields, icon tiles, nav pills */
   --radius-panel: 14px;
 
-  /* ── The ground. Never flat white. The warm cream in the far corner is
-        deliberate — it stops the screen going cold and clinical. ── */
-  --page-ground: linear-gradient(158deg, #DCE9F7 0%, #EDF4FB 38%, #F3F8FC 64%, #F7F4EC 100%);
+  /* ── The ground. Pure white. ── */
+  --page-ground: #FFFFFF;
 
-  /* ── Two shadows, both cool-tinted, wide and faint ── */
-  --shadow-rest: 0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.32);
-  --shadow-lift: 0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.42);
-  --shadow-navy: 0 8px 20px -10px rgba(23, 69, 127, 0.55);
+  /* ── Two shadows, both warm-tinted, wide and faint ── */
+  --shadow-rest: 0 1px 2px rgba(24, 44, 70, 0.05), 0 10px 24px -16px rgba(24, 44, 70, 0.22);
+  --shadow-lift: 0 2px 4px rgba(24, 44, 70, 0.06), 0 26px 48px -24px rgba(24, 44, 70, 0.28);
+  --shadow-navy: 0 8px 20px -10px rgba(23, 69, 127, 0.45);
   /* legacy aliases — every existing `var(--shadow-float)` resolves correctly */
   --shadow-float: var(--shadow-rest);
   --shadow-float-lg: var(--shadow-lift);
@@ -293,7 +280,7 @@
   --t-layout: 280ms;
 
   /* ── shadcn semantic tokens, pointed at the CA palette ── */
-  --background: #EDF4FB;
+  --background: #FFFFFF;
   --foreground: var(--ink);
   --card: #FFFFFF;
   --card-foreground: var(--ink);
@@ -325,7 +312,7 @@
   --sidebar-border: var(--sand);
   --sidebar-ring: var(--navy);
 
-  /* Legacy "hero" surfaces now read as deep navy instead of teal */
+  /* Legacy "hero" surfaces read as navy */
   --hero: #0F3162;
   --hero-2: #17457F;
   --hero-foreground: #FFFFFF;
@@ -342,7 +329,7 @@
   body {
     @apply text-foreground;
     background: var(--page-ground) fixed;
-    background-color: #EDF4FB;
+    background-color: #FFFFFF;
     font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 400;
@@ -352,33 +339,24 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* ── THE DISCIPLINE THAT MAKES IT COHERE ──
-     The smaller the label, the wider its tracking. A 9.5px header is spaced
-     roughly twice as wide as a 23px title. ── */
+  /* ── HEADING HIERARCHY — portal style ──
+     Bold for headings, regular for body. Normal case throughout,
+     no italics, no decorative fonts. */
   h1, h2, h3, h4, h5, h6 {
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-style: normal;
     color: var(--ink);
-    line-height: 1.18;
-  }
-  /* Display headings wear the premium serif (Playfair Display) in mixed case —
-     the "look" from the reference crop. */
-  h1, h2 {
-    font-family: var(--font-serif);
-    letter-spacing: 0.005em;
+    line-height: 1.25;
     text-transform: none;
+    letter-spacing: normal;
   }
-  /* Smaller headings keep the Oswald caps discipline — hairline serifs go
-     spidery at this size. */
-  h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-  }
-  h1 { font-size: 26px; line-height: 1.14; }
+  h1 { font-size: 24px; }
   h2 { font-size: 18px; }
-  h3 { font-size: 14px; letter-spacing: 0.05em; }
-  h4 { font-size: 12.5px; letter-spacing: 0.07em; }
-  h5 { font-size: 11px; letter-spacing: 0.12em; }
-  h6 { font-size: 10.5px; letter-spacing: 0.16em; }
+  h3 { font-size: 15px; }
+  h4 { font-size: 13px; font-weight: 600; }
+  h5 { font-size: 12px; font-weight: 600; }
+  h6 { font-size: 11px; font-weight: 600; }
 
   /* Navy means "act" — links carry it, nothing decorative does. */
   a { color: inherit; }
@@ -467,11 +445,11 @@ a[class*="bg-blue-6"][class*="px-"], a[class*="from-blue-6"][class*="px-"],
 button[class*="bg-primary"], .btn-primary {
   clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   border-radius: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  filter: drop-shadow(0 6px 14px rgba(23, 69, 127, 0.38));
+  filter: drop-shadow(0 6px 14px rgba(192, 117, 48, 0.38));
   padding-left: max(1.1rem, 12px);
   padding-right: max(1.1rem, 12px);
 }
@@ -499,31 +477,34 @@ button[class*="from-blue-6"][class*="h-full"] {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LABELS — Oswald, uppercase, weight 600
+   LABELS — Roboto, normal case, portal style
    ══════════════════════════════════════════════════════════════════════════ */
 [data-slot="button"],
 [data-slot="badge"],
 [data-slot="tabs-trigger"],
 .btn-pill, .btn-pill-primary, .btn-pill-outline, .btn-pill-dark,
 .label-caps, .eyebrow, .section-eyebrow {
-  font-family: var(--font-display);
-  font-weight: 600;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
 }
 
 .eyebrow, .section-eyebrow {
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--ink-3);
+  text-transform: uppercase;
 }
 .label-caps {
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
+  text-transform: uppercase;
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   FIGURES — Inter, tabular, never wrapping
+   FIGURES — Roboto, tabular, never wrapping
    ══════════════════════════════════════════════════════════════════════════ */
 .num, .mono, .amount, .acc-table td.r, .acc-table tfoot td.r,
 .text-dr, .text-cr, .text-bal {
@@ -567,14 +548,14 @@ button[class*="from-blue-6"][class*="h-full"] {
    Edges are drawn with light, not lines — a hairline inside the shadow and a
    long soft falloff, never a hard border. */
 .frost, .side-surface {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 246, 252, 0.93) 100%);
-  backdrop-filter: blur(12px) saturate(1.15);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(245, 248, 252, 0.96) 100%);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border: 0 !important;
   box-shadow:
-    inset -1px 0 0 rgba(255, 255, 255, 0.9),
-    1px 0 0 rgba(212, 226, 240, 0.55),
-    10px 0 30px -18px rgba(24, 44, 70, 0.35);
+    inset -1px 0 0 rgba(255, 255, 255, 0.95),
+    1px 0 0 rgba(23, 69, 127, 0.08),
+    6px 0 20px -12px rgba(23, 69, 127, 0.12);
 }
 .frost-top {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 246, 252, 0.92) 100%);
@@ -583,7 +564,7 @@ button[class*="from-blue-6"][class*="h-full"] {
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.9),
     0 1px 0 rgba(212, 226, 240, 0.6),
-    0 10px 28px -20px rgba(24, 44, 70, 0.42);
+    0 10px 28px -20px rgba(70, 50, 24, 0.42);
 }
 
 /* Long lists fade at their ends with a mask rather than being sliced. */
@@ -613,11 +594,11 @@ button[class*="from-blue-6"][class*="h-full"] {
   background: linear-gradient(180deg, #FFFFFF 0%, var(--cream-2) 100%);
 }
 .panel-head > h1, .panel-head > h2, .panel-head > h3, .panel-title {
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--ink);
 }
 .panel-body { padding: 14px 15px; }
@@ -751,7 +732,7 @@ button[class*="from-blue-6"][class*="h-full"] {
 /* ── Brand mark ── */
 .brand-mark {
   @apply inline-flex items-center justify-center text-white shrink-0;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.06em;
   border-radius: 10px;
@@ -781,7 +762,7 @@ button[class*="from-blue-6"][class*="h-full"] {
   clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   border-radius: 0;
   padding: 0 1.6rem;
-  filter: drop-shadow(0 8px 18px rgba(23, 69, 127, 0.42));
+  filter: drop-shadow(0 8px 18px rgba(192, 117, 48, 0.42));
 }
 .btn-pill-primary:hover { background: var(--navy-2); transform: translateY(-1px); }
 .btn-pill-primary:active { background: var(--navy-2); transform: translateY(0); }
@@ -811,10 +792,10 @@ table { border-collapse: collapse; width: 100%; }
 /* Colour is deliberately NOT set here: a header row on a filled navy surface
    must keep its own white text. */
 th {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -823,10 +804,10 @@ th {
 .acc-table thead th {
   padding: 8px 14px;
   text-align: left;
-  font-family: var(--font-display);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink-2);
   white-space: nowrap;
@@ -871,11 +852,11 @@ th {
 /* ── Statement sections ── */
 .stmt-heading {
   padding: 6px 14px;
-  font-family: var(--font-display);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--ink-2);
   background: var(--cream-2);
   border-bottom: 1px solid var(--cream);
@@ -913,11 +894,11 @@ th {
   gap: 5px;
   padding: 2px 10px;
   border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
   white-space: nowrap;
 }
 .status-ok   { background: var(--ok-soft);   color: #245F45; }
@@ -955,11 +936,11 @@ th {
 /* ── Voucher-type badges — quiet, separated by lightness not hue ── */
 .vtype-JRN, .vtype-SLS, .vtype-PUR, .vtype-RCT, .vtype-PMT,
 .vtype-CNT, .vtype-DN, .vtype-CN, .vtype-PAY {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  text-transform: none;
   border-radius: 999px;
 }
 .vtype-JRN { background: var(--cream);      color: var(--ink-2); }
@@ -1010,49 +991,51 @@ th {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-2);
+  letter-spacing: 0.005em;
   transition: background-color var(--t-state) ease, color var(--t-state) ease,
               transform var(--t-state) ease;
 }
-.nav-pill:hover { background: rgba(231, 240, 249, 0.85); color: var(--ink); }
+.nav-pill:hover { background: rgba(23, 69, 127, 0.05); color: var(--ink); }
 /* The current page INSIDE a group is a sub-heading, so it is marked quietly —
    a soft navy tint with navy text and a navy › — not the full dark-navy fill
    (that stays for the top-level rows). User request 2026-10-03: a sub-heading
    need not go dark blue. */
 .nav-pill-active:not(.nav-top) {
-  background: var(--navy-soft);
+  background: rgba(23, 69, 127, 0.08);
   color: var(--navy);
-  font-weight: 700;
-  box-shadow: none;
+  font-weight: 600;
+  box-shadow: -17px 0 0 -15px var(--navy);
 }
-.nav-pill-active:not(.nav-top):hover { background: var(--navy-soft); color: var(--navy); }
+.nav-pill-active:not(.nav-top):hover { background: rgba(23, 69, 127, 0.10); color: var(--navy); }
 
 /* The › bullet before every item inside a group marks it as a sub-point: quiet
    by default, ink on hover, navy on the current page. (User request 2026-10-03.) */
 .nav-sub-mark {
   color: var(--ink-3);
-  opacity: 0.6;
-  margin-right: -4px;
+  opacity: 0;
+  width: 0;
+  margin-right: -6px;
   transition: color var(--t-state) ease, opacity var(--t-state) ease;
 }
-.nav-pill:hover .nav-sub-mark { color: var(--ink-2); opacity: 1; }
+.nav-pill:hover .nav-sub-mark { color: var(--ink-2); opacity: 0.7; }
 .nav-pill-active:not(.nav-top) .nav-sub-mark { color: var(--navy); opacity: 1; }
 .nav-group-tile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px; height: 30px;
-  border-radius: 9px;
-  background: var(--cream);
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: rgba(23, 69, 127, 0.07);
   color: var(--slate-blue);
   flex-shrink: 0;
   transition: background-color var(--t-state) ease, color var(--t-state) ease;
 }
-.nav-group-row[data-active="true"] .nav-group-tile { background: var(--navy-soft); color: var(--navy); }
+.nav-group-row[data-active="true"] .nav-group-tile { background: rgba(23, 69, 127, 0.14); color: var(--navy); }
 
 /* ── Open panel: group headings are rounded rows led by an icon tile, with a
       chevron that flips when open; opening one pushes what is below it
@@ -1061,29 +1044,30 @@ th {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 40px;
+  min-height: 38px;
   padding: 5px 10px;
   border-radius: 10px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 14.5px;
-  letter-spacing: 0.005em;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
   color: var(--ink-2);
   text-align: left;
   transition: background-color var(--t-state) ease, color var(--t-state) ease;
 }
-.nav-group-row:hover { background: rgba(231, 240, 249, 0.85); color: var(--ink); }
+.nav-group-row:hover { background: rgba(23, 69, 127, 0.05); color: var(--ink); }
 .nav-group-row[aria-expanded="true"] { color: var(--navy); }
 .nav-group-row[data-active="true"] { color: var(--navy); }
 
 /* Top-level links (Dashboard, Ledger, Settings) wear the same tile + caps label
    as the group rows, so the first column of the panel reads as one list. */
 .nav-top {
-  min-height: 40px;
+  min-height: 38px;
   padding: 5px 10px;
-  font-family: var(--font-serif);
-  font-size: 14.5px;
-  letter-spacing: 0.005em;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .nav-pill-active .nav-group-tile { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 
@@ -1092,10 +1076,9 @@ th {
    padding grows so the icon tile and the chevron clear the slanted corners;
    clip-path would hide an outline or shadow, so focus is drawn inset. */
 .nav-top, .nav-group-row {
-  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-  border-radius: 0;
-  padding-left: 14px;
-  padding-right: 14px;
+  border-radius: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
 }
 .nav-top.nav-pill-active { box-shadow: none; }
 .nav-top:focus-visible, .nav-group-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--navy); }
@@ -1104,26 +1087,26 @@ th {
    text, the tile and chevron in white too. (Items inside a group keep their
    quiet cream hover.) */
 .nav-top:not(.nav-pill-active):hover, .nav-group-row:hover {
-  background: linear-gradient(158deg, var(--navy) 0%, var(--navy-2) 100%);
-  color: #FFFFFF;
+  background: rgba(23, 69, 127, 0.06);
+  color: var(--navy);
 }
-.nav-top:hover .nav-group-tile, .nav-group-row:hover .nav-group-tile { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.nav-top:hover .nav-group-tile, .nav-group-row:hover .nav-group-tile { background: rgba(23, 69, 127, 0.14); color: var(--navy); }
 .nav-top:hover .mn, .nav-group-row:hover .mn { color: inherit; }
-.nav-group-row:hover > svg { color: #FFFFFF; }
-.nav-top:hover .mn-key, .nav-group-row:hover .mn-key { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.nav-group-row:hover > svg { color: var(--navy); }
+.nav-top:hover .mn-key, .nav-group-row:hover .mn-key { border-color: var(--sand); background: var(--cream); color: var(--navy); }
 
 /* The current page's main row is not filled: it stays white with its text in
    navy — like an open group heading — and lights up only on hover, as the
    others do. (The current page inside a group keeps its navy pill.) */
-.nav-top.nav-pill-active { background: none; box-shadow: none; color: var(--navy); }
-.nav-top.nav-pill-active .nav-group-tile { background: var(--navy-soft); color: var(--navy); }
-.nav-top.nav-pill-active .mn-key { border-color: var(--sand); background: var(--cream); color: var(--ink-2); }
-.nav-top.nav-pill-active:hover { background: linear-gradient(158deg, var(--navy) 0%, var(--navy-2) 100%); color: #FFFFFF; }
+.nav-top.nav-pill-active { background: var(--navy); box-shadow: 0 2px 8px -2px rgba(23, 69, 127, 0.35); color: #FFFFFF; }
+.nav-top.nav-pill-active .nav-group-tile { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.nav-top.nav-pill-active .mn-key { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.nav-top.nav-pill-active:hover { background: var(--navy-2); color: #FFFFFF; }
 .nav-top.nav-pill-active:hover .nav-group-tile { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 .nav-top.nav-pill-active:hover .mn-key { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 .nav-heading-static {
   padding: 6px 10px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 12.5px;
   letter-spacing: 0.01em;
@@ -1142,8 +1125,8 @@ th {
    pill carries a dot that sits exactly on that line. */
 /* Items are indented to line up with the heading text after its 30px tile;
    the navy pill alone marks the current page (no guide line, no dot). */
-.nav-items { margin: 1px 0 6px 29px; padding-left: 15px; }
-.nav-items .nav-pill { padding: 6px 10px; font-size: 13px; }
+.nav-items { margin: 2px 0 8px 23px; padding-left: 14px; border-left: 1.5px solid rgba(23, 69, 127, 0.10); }
+.nav-items .nav-pill { padding: 6px 10px; font-size: 12.5px; font-weight: 500; }
 nav .nav-pill + .nav-pill { margin-top: 1px; }
 
 /* Small square icon button inside the panel (e.g. "New file") */
@@ -1181,13 +1164,13 @@ nav .nav-pill + .nav-pill { margin-top: 1px; }
   border-radius: 0 11px 11px 0;
   background: linear-gradient(180deg, #FFFFFF 0%, var(--cream-2) 100%);
   color: var(--navy);
-  box-shadow: 4px 2px 12px -6px rgba(24, 44, 70, 0.38);
+  box-shadow: 4px 2px 12px -6px rgba(70, 50, 24, 0.38);
   cursor: pointer;
 }
 .nav-bookmark:hover {
   width: 26px;
   background: #FFFFFF;
-  box-shadow: 6px 3px 16px -6px rgba(24, 44, 70, 0.45);
+  box-shadow: 6px 3px 16px -6px rgba(70, 50, 24, 0.45);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -1244,10 +1227,10 @@ input[type="number"] {
    opens it. The first page on a letter takes the plain key (heaviest mark),
    the second Ctrl + letter, the third Shift + letter (lightest).
    ══════════════════════════════════════════════════════════════════════════ */
-.mn { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1.5px; }
-.mn.t0 { font-weight: 800; color: var(--navy); }
-.mn.t1 { font-weight: 700; color: var(--slate-blue); text-decoration-style: dotted; }
-.mn.t2 { font-weight: 600; color: var(--ink-3); text-decoration-style: dashed; }
+.mn { text-decoration: none; }
+.mn.t0 { }
+.mn.t1 { }
+.mn.t2 { }
 .nav-pill-active .mn { color: inherit; }
 /* the key itself, shown at the end of the row while it is hovered or focused */
 .mn-key {

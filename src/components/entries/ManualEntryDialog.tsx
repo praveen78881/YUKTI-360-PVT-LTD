@@ -92,7 +92,7 @@ function lineSide(line: { debit: string; credit: string }): 'dr' | 'cr' | null {
 }
 
 /* Field styling for this dialog. Un-layered on purpose: it must beat the Tailwind
-   utilities AccountComboBox puts on its own input (border-gray-200, bg-white,
+   utilities AccountComboBox puts on its own input (border-[var(--sand)], bg-white,
    ring-blue), and un-layered CSS always wins over @layer utilities. Debit fields
    carry the app's ok-green, credit fields its bad-red, softer at rest and full on
    focus, so Dr and Cr read apart at a glance. */
@@ -672,19 +672,19 @@ export function ManualEntryDialog({
           <div className="ca-modal-panel bg-white rounded-2xl shadow-2xl w-full max-w-md" onClick={e => e.stopPropagation()}>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--cream)]">
               <div>
-                <h3 className="text-sm font-bold text-gray-900">
+                <h3 className="text-sm font-bold text-[var(--ink)]">
                   {gstMeta.mode === 'intra_input' && 'Intra-State GST · Purchase (ITC)'}
                   {gstMeta.mode === 'intra_output' && 'Intra-State GST · Sales'}
                   {gstMeta.mode === 'inter_input' && 'Inter-State IGST · Purchase (ITC)'}
                   {gstMeta.mode === 'inter_output' && 'Inter-State IGST · Sales'}
                 </h3>
-                <p className="text-[10px] text-gray-400 mt-0.5">
+                <p className="text-[10px] text-[var(--ink-3)] mt-0.5">
                   {gstMeta.mode.includes('input') ? 'Dr lines will be inserted · GSTR-3B ITC registry' : 'Cr lines will be inserted · GSTR-1 / GSTR-3B registry'}
                 </p>
               </div>
-              <button onClick={handleGstPopupDismiss} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+              <button onClick={handleGstPopupDismiss} className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)] transition-colors">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -693,22 +693,22 @@ export function ManualEntryDialog({
               {/* Party + Invoice fields */}
               <div className="grid grid-cols-2 gap-3">
                 <label className="col-span-2">
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">
                     {gstMeta.type === 'purchase' ? 'Supplier Name' : 'Customer Name'} *
                   </span>
-                  <input value={gstMeta.partyName} onChange={e => handleGstChange('partyName', e.target.value)} className="h-8 w-full px-2.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400" placeholder="Party name" />
+                  <input value={gstMeta.partyName} onChange={e => handleGstChange('partyName', e.target.value)} className="h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]" placeholder="Party name" />
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">
                     {gstMeta.type === 'purchase' ? 'Supplier GSTIN' : 'Customer GSTIN'}
                   </span>
-                  <input value={gstMeta.gstin} onChange={e => handleGstinChange(e.target.value)} className="h-8 w-full px-2.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 uppercase font-mono" placeholder="GSTIN" maxLength={15} />
+                  <input value={gstMeta.gstin} onChange={e => handleGstinChange(e.target.value)} className="h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] uppercase font-mono" placeholder="GSTIN" maxLength={15} />
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Place of Supply *</span>
-                  <select value={gstMeta.pos} onChange={e => handleGstChange('pos', e.target.value)} className="h-8 w-full px-2 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400">
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">Place of Supply *</span>
+                  <select value={gstMeta.pos} onChange={e => handleGstChange('pos', e.target.value)} className="h-8 w-full px-2 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]">
                     <option value="">Select State</option>
                     {Object.entries(STATE_CODES).map(([code, name]) => (
                       <option key={code} value={code}>{code} — {name}</option>
@@ -717,25 +717,25 @@ export function ManualEntryDialog({
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">
                     {gstMeta.type === 'purchase' ? 'Supplier Invoice No.' : 'Invoice Number'}
                   </span>
-                  <input value={gstMeta.invoiceNo} onChange={e => handleGstChange('invoiceNo', e.target.value)} className="h-8 w-full px-2.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400" placeholder="INV-001" />
+                  <input value={gstMeta.invoiceNo} onChange={e => handleGstChange('invoiceNo', e.target.value)} className="h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]" placeholder="INV-001" />
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Invoice Date</span>
-                  <input type="date" value={gstMeta.invoiceDate} onChange={e => handleGstChange('invoiceDate', e.target.value)} className="h-8 w-full px-2 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400" />
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">Invoice Date</span>
+                  <input type="date" value={gstMeta.invoiceDate} onChange={e => handleGstChange('invoiceDate', e.target.value)} className="h-8 w-full px-2 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]" />
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Taxable Value</span>
-                  <input type="number" value={gstMeta.taxableValue} onChange={e => handleGstChange('taxableValue', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">Taxable Value</span>
+                  <input type="number" value={gstMeta.taxableValue} onChange={e => handleGstChange('taxableValue', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
                 </label>
 
                 <label>
-                  <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">GST Rate</span>
-                  <select value={gstMeta.gstRate} onChange={e => handleGstChange('gstRate', e.target.value)} className="h-8 w-full px-2 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400">
+                  <span className="block text-[10px] font-bold text-[var(--ink-3)] uppercase tracking-widest mb-1">GST Rate</span>
+                  <select value={gstMeta.gstRate} onChange={e => handleGstChange('gstRate', e.target.value)} className="h-8 w-full px-2 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)]">
                     <option value="0">0%</option>
                     <option value="5">5%</option>
                     <option value="12">12%</option>
@@ -747,35 +747,35 @@ export function ManualEntryDialog({
               </div>
 
               {/* Auto-computed tax amounts (editable) */}
-              <div className="rounded-xl border border-blue-100 bg-blue-50/40 p-3.5">
-                <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-3">
+              <div className="rounded-xl border border-[var(--sand)] bg-[var(--cream)]/40 p-3.5">
+                <p className="text-[10px] font-bold text-[var(--navy)] uppercase tracking-widest mb-3">
                   Tax Lines
-                  <span className="ml-1.5 font-normal text-blue-400 normal-case tracking-normal">(auto-computed · editable)</span>
+                  <span className="ml-1.5 font-normal text-[var(--slate-blue)] normal-case tracking-normal">(auto-computed · editable)</span>
                 </p>
 
                 {(gstMeta.mode === 'intra_input' || gstMeta.mode === 'intra_output') ? (
                   <div className="grid grid-cols-2 gap-3">
                     <label>
-                      <span className="block text-[10px] font-semibold text-gray-500 mb-1">
+                      <span className="block text-[10px] font-semibold text-[var(--ink-3)] mb-1">
                         CGST ({parseFloat((Number(gstMeta.gstRate) / 2).toFixed(4)).toString()}%)
                       </span>
-                      <input type="number" value={gstMeta.cgstAmt} onChange={e => handleGstChange('cgstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
+                      <input type="number" value={gstMeta.cgstAmt} onChange={e => handleGstChange('cgstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
                     </label>
                     <label>
-                      <span className="block text-[10px] font-semibold text-gray-500 mb-1">
+                      <span className="block text-[10px] font-semibold text-[var(--ink-3)] mb-1">
                         SGST/UTGST ({parseFloat((Number(gstMeta.gstRate) / 2).toFixed(4)).toString()}%)
                       </span>
-                      <input type="number" value={gstMeta.sgstAmt} onChange={e => handleGstChange('sgstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
+                      <input type="number" value={gstMeta.sgstAmt} onChange={e => handleGstChange('sgstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
                     </label>
                   </div>
                 ) : (
                   <label>
-                    <span className="block text-[10px] font-semibold text-gray-500 mb-1">IGST ({gstMeta.gstRate}%)</span>
-                    <input type="number" value={gstMeta.igstAmt} onChange={e => handleGstChange('igstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-blue-400 font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
+                    <span className="block text-[10px] font-semibold text-[var(--ink-3)] mb-1">IGST ({gstMeta.gstRate}%)</span>
+                    <input type="number" value={gstMeta.igstAmt} onChange={e => handleGstChange('igstAmt', e.target.value)} className={`h-8 w-full px-2.5 text-xs border border-[var(--sand)] rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-[var(--navy)] font-mono text-right ${noSpinner}`} placeholder="0.00" min={0} />
                   </label>
                 )}
 
-                <p className="mt-2.5 text-[10px] text-gray-400">
+                <p className="mt-2.5 text-[10px] text-[var(--ink-3)]">
                   {gstMeta.mode.includes('input')
                     ? '→ These will be inserted as Debit (Dr) lines in the journal entry'
                     : '→ These will be inserted as Credit (Cr) lines in the journal entry'}
@@ -783,8 +783,8 @@ export function ManualEntryDialog({
               </div>
             </div>
 
-            <div className="px-5 py-3.5 border-t border-gray-100 bg-gray-50/50 rounded-b-2xl flex justify-end">
-              <button onClick={handleGstPopupSave} className="h-8 px-5 text-xs font-bold bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            <div className="px-5 py-3.5 border-t border-[var(--cream)] bg-[var(--cream-2)] rounded-b-2xl flex justify-end">
+              <button onClick={handleGstPopupSave} className="h-8 px-5 text-xs font-bold bg-[var(--navy)] text-white rounded-lg hover:bg-[var(--navy-2)] transition-colors">
                 Save &amp; Insert Lines
               </button>
             </div>

@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -35,7 +34,7 @@ export default function IncompleteRecordsPage() {
   const bs = useMemo(() => computeBalanceSheet(entries, profitLoss.netProfit, 'traditional'), [entries, profitLoss.netProfit]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -77,40 +76,40 @@ export default function IncompleteRecordsPage() {
 
   return (
     <div>
-      <PageHeader title="Incomplete Records" description="Statement of Affairs & Profit estimation">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Statement of Affairs" companyName={company.name} entityType={entityLabel} dateRange={`As at ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Statement of Affairs" companyName={company.name} entityType={entityLabel} dateRange={`As at ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No entries found. Create journal entries to generate a Statement of Affairs.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No entries found. Create journal entries to generate a Statement of Affairs.</p>
         </div>
       ) : (
         <div className="space-y-6">
           {/* Profit Summary */}
-          <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-            <div className="text-center py-3 border-b border-gray-200 bg-gray-50/50">
-              <h3 className="text-sm font-bold text-gray-900">Profit Estimation (from Statement of Affairs)</h3>
-              <p className="text-xs text-gray-400 mt-0.5">Capital = Total Assets − Total Liabilities (balancing figure)</p>
+          <div className="bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+            <div className="text-center py-3.5 border-b border-[var(--navy-2)] bg-[var(--navy)]">
+              <h3 className="text-sm font-bold text-white">Profit Estimation (from Statement of Affairs)</h3>
+              <p className="text-xs text-white/60 mt-0.5">Capital = Total Assets − Total Liabilities (balancing figure)</p>
             </div>
             <div className="p-4">
               <table className="w-full text-sm">
                 <tbody>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2 text-gray-700">Closing Capital (as per Statement of Affairs)</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2 text-[var(--ink-2)]">Closing Capital (as per Statement of Affairs)</td>
                     <td className="py-2 text-right font-mono font-semibold">{formatIndianCurrency(closingCapital)}</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="py-2 text-gray-700">Add: Drawings during the year</td>
+                  <tr className="border-b border-[var(--cream)]">
+                    <td className="py-2 text-[var(--ink-2)]">Add: Drawings during the year</td>
                     <td className="py-2 text-right font-mono">{formatIndianCurrency(drawings)}</td>
                   </tr>
-                  <tr className="border-b border-gray-100 bg-gray-50 font-bold">
-                    <td className="py-2 text-gray-900">Estimated Profit / (Loss)</td>
+                  <tr className="border-b border-[var(--cream)] bg-[var(--cream-2)] font-bold">
+                    <td className="py-2 text-[var(--ink)]">Estimated Profit / (Loss)</td>
                     <td className={`py-2 text-right font-mono ${profitLoss.netProfit >= 0 ? 'text-green-700' : 'text-red-700'}`}>
                       {formatIndianCurrency(Math.abs(profitLoss.netProfit))} {profitLoss.netProfit >= 0 ? '' : '(Loss)'}
                     </td>
@@ -142,7 +141,7 @@ export default function IncompleteRecordsPage() {
           />
 
           {/* Note */}
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-sm text-blue-700">
+          <div className="bg-[var(--cream)] border border-[var(--sand)] rounded-xl px-4 py-3 text-sm text-[var(--navy-2)]">
             <p className="font-medium">Note on Incomplete Records:</p>
             <p className="mt-1">When complete double-entry books are not maintained, the Statement of Affairs method is used to estimate profit. Capital is computed as a balancing figure (Assets - Liabilities). The difference in opening and closing capital, adjusted for drawings and additional capital, gives the estimated profit.</p>
           </div>

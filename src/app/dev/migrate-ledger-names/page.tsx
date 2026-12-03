@@ -29,8 +29,8 @@ export default function MigrateLedgerNamesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200">
+    <div className="min-h-screen bg-[var(--cream-2)]">
+      <header className="bg-white border-b border-[var(--sand)]">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center gap-4">
           <Link to="/companies">
             <Button variant="ghost" size="icon">
@@ -38,8 +38,8 @@ export default function MigrateLedgerNamesPage() {
             </Button>
           </Link>
           <div className="flex items-center gap-2">
-            <RefreshCw className="h-5 w-5 text-blue-600" />
-            <h1 className="text-xl font-bold text-gray-900">Migrate Ledger Names</h1>
+            <RefreshCw className="h-5 w-5 text-[var(--navy)]" />
+            <h1 className="text-xl font-bold text-[var(--ink)]">Migrate Ledger Names</h1>
           </div>
         </div>
       </header>
@@ -84,9 +84,9 @@ export default function MigrateLedgerNamesPage() {
                   </span>
                 </div>
                 {result.sampleFixes.length > 0 && (
-                  <div className="rounded-lg bg-blue-50 border border-blue-100 p-3 max-h-64 overflow-y-auto">
-                    <p className="text-xs font-medium text-blue-700 mb-2">Sample fixes (first 20):</p>
-                    <ul className="text-xs text-blue-800 space-y-1 font-mono">
+                  <div className="rounded-lg bg-[var(--cream)] border border-[var(--sand)] p-3 max-h-64 overflow-y-auto">
+                    <p className="text-xs font-medium text-[var(--navy-2)] mb-2">Sample fixes (first 20):</p>
+                    <ul className="text-xs text-[var(--navy-2)] space-y-1 font-mono">
                       {result.sampleFixes.map((f, i) => (
                         <li key={i}>{f}</li>
                       ))}

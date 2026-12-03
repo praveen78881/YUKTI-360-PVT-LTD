@@ -90,8 +90,8 @@ const CSS = `
 .yk-ask.yk-ask-out{animation:yk-ask-out 280ms cubic-bezier(.2,.8,.3,1) both}
 .yk-ask input{flex:1;min-width:0;height:38px;border:0!important;background:transparent!important;box-shadow:none!important;padding:0;font-size:14px;color:var(--ink)}
 .yk-ask input:focus{outline:none}
-.yk-ask-send{height:38px;padding:0 20px;flex-shrink:0;background:var(--navy);color:#fff;font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);filter:drop-shadow(0 6px 14px rgba(23,69,127,.38));transition:background-color 160ms ease,transform 160ms ease}
+.yk-ask-send{height:38px;padding:0 20px;flex-shrink:0;background:var(--navy);color:#fff;font-family:var(--font-sans);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);filter:drop-shadow(0 6px 14px rgba(192,117,48,.38));transition:background-color 160ms ease,transform 160ms ease}
 .yk-ask-send:hover:not(:disabled){background:var(--navy-2);transform:translateY(-1px)}
 .yk-ask-send:disabled{background:var(--sand);color:var(--ink-3);filter:none}
 /* arrival greeting — a speech bubble that points down toward the orb */
@@ -106,7 +106,7 @@ const CSS = `
 .yk-bubble-sub{margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
 .yk-bubble-x{position:absolute;top:7px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:7px;color:var(--ink-3);transition:background-color 150ms ease,color 150ms ease}
 .yk-bubble-x:hover{background:var(--navy-soft);color:var(--navy)}
-.yk-hint{font-family:var(--font-display);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:2px 6px;animation:yk-hint-in 500ms ease both}
+.yk-hint{font-family:var(--font-sans);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:2px 6px;animation:yk-hint-in 500ms ease both}
 .yk-thread{display:flex;flex-direction:column;min-height:0;border-radius:14px;
   background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(245,250,254,.6));border:1px solid rgba(255,255,255,.85);
   box-shadow:0 1px 2px rgba(24,44,70,.05),0 18px 36px -20px rgba(24,44,70,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -117,11 +117,11 @@ const CSS = `
 .yk-msg-user{align-self:flex-end;background:var(--navy-soft);color:var(--navy-2);border-bottom-right-radius:4px}
 .yk-msg-bot{align-self:flex-start;background:#fff;color:var(--ink-2);border:1px solid var(--sand);border-bottom-left-radius:4px}
 .yk-msg-err{background:var(--bad-soft);color:#8C2E27;border-color:#F2C4C0}
-.yk-chip{display:inline-flex;align-items:center;gap:5px;margin:6px 4px 0 0;padding:2px 9px;border-radius:999px;font-family:var(--font-display);font-weight:600;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#DDF9F5;color:#0E5E57}
+.yk-chip{display:inline-flex;align-items:center;gap:5px;margin:6px 4px 0 0;padding:2px 9px;border-radius:999px;font-family:var(--font-sans);font-weight:600;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#DDF9F5;color:#0E5E57}
 .yk-dots{display:inline-flex;gap:4px;padding:3px 2px}
 .yk-dots i{width:6px;height:6px;border-radius:50%;background:var(--sand-2);animation:yk-dot 1.1s ease-in-out infinite}
 .yk-dots i:nth-child(2){animation-delay:.15s}.yk-dots i:nth-child(3){animation-delay:.3s}
-.yk-tool-btn{height:28px;padding:0 10px;border-radius:999px;font-family:var(--font-display);font-weight:600;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--sand);background:rgba(255,255,255,.7);transition:color 160ms ease,border-color 160ms ease}
+.yk-tool-btn{height:28px;padding:0 10px;border-radius:999px;font-family:var(--font-sans);font-weight:600;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--sand);background:rgba(255,255,255,.7);transition:color 160ms ease,border-color 160ms ease}
 .yk-tool-btn:hover{color:var(--navy);border-color:var(--sand-2)}
 @keyframes yk-ask-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes yk-ask-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(8px)}}
@@ -171,12 +171,12 @@ export function AssistantStage() {
   }, []);
 
   /* ── the arrival sequence: centre → greet → dock ── */
-  const [phase, setPhase] = useState<'intro' | 'docked'>('intro');
+  const [phase, setPhase] = useState<'intro' | 'docked'>('docked');
   const [greet, setGreet] = useState<{ open: boolean; title: string; sub: string }>({ open: false, title: '', sub: '' });
+  const docked = useRef(true);
   const [greetLeaving, setGreetLeaving] = useState(false);
   const sceneReady = useRef(false);
   const pendingGreet = useRef<string | null>(null);
-  const docked = useRef(false);
   const fallbackTimer = useRef<number | undefined>(undefined);
   const holdTimer = useRef<number | undefined>(undefined);
 
@@ -217,19 +217,14 @@ export function AssistantStage() {
     if (s) { pendingGreet.current = null; void runGreeting(s); }
   }, [runGreeting]);
 
-  // Run the whole sequence on arrival, and again whenever the company changes.
+  // Orb intro disabled — starts docked. Keep the effect so it re-docks on
+  // company switch, but skip the centre-greet animation entirely.
   useEffect(() => {
     if (!companyId) return;
-    docked.current = false;
-    setPhase('intro');
-    const { title, sub, speech } = buildGreeting(getUserFirstName());
-    setGreetLeaving(false);
-    setGreet({ open: true, title, sub });
-    if (sceneReady.current) void runGreeting(speech);
-    else pendingGreet.current = speech;
-    fallbackTimer.current = window.setTimeout(dock, FALLBACK_DOCK_MS);
-    return () => { window.clearTimeout(fallbackTimer.current); window.clearTimeout(holdTimer.current); };
-  }, [companyId, runGreeting, dock]);
+    docked.current = true;
+    setPhase('docked');
+    setGreet({ open: false, title: '', sub: '' });
+  }, [companyId]);
 
   /* ── ask-bar ── */
   const [askOpen, setAskOpen] = useState(false);

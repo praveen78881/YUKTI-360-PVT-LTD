@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import {
   AssistantAvatar,
   EXPRESSION_NAMES,
@@ -48,10 +47,6 @@ export default function AvatarPlaygroundPage() {
   return (
     <div className="min-h-screen app-surface">
       <div className="max-w-6xl mx-auto px-5 pt-[18px] pb-10">
-        <PageHeader
-          title="Assistant Avatar"
-          description="A procedural orb — shell, visor, ear cups and face are all generated in code. Move the pointer over it; it follows."
-        />
 
         <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
           {/* wide card */}

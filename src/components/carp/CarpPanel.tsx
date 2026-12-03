@@ -250,23 +250,23 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
   const panelContent = (
     <>
       {/* ── Header ── */}
-      <div className="h-8 border-b border-gray-100 flex items-center px-3 gap-2 shrink-0 bg-white">
+      <div className="h-8 border-b border-[var(--cream)] flex items-center px-3 gap-2 shrink-0 bg-white">
         <div className="flex-1 min-w-0 flex items-baseline gap-1.5">
-          <span className="text-[11px] font-bold text-gray-900 tracking-tight">Aleza</span>
-          <span className="text-[9px] text-gray-400 truncate">
+          <span className="text-[11px] font-bold text-[var(--ink)] tracking-tight">Aleza</span>
+          <span className="text-[9px] text-[var(--ink-3)] truncate">
             {company?.name ?? ''}
           </span>
         </div>
         <button
           onClick={clearChat}
-          className="p-1 rounded text-gray-300 hover:text-gray-500 hover:bg-gray-50 transition-colors"
+          className="p-1 rounded text-[var(--sand-2)] hover:text-[var(--ink-3)] hover:bg-[var(--cream-2)] transition-colors"
           title="Clear chat"
         >
           <RotateCcw className="h-3 w-3" />
         </button>
         <button
           onClick={onClose}
-          className="p-1 rounded text-gray-300 hover:text-gray-500 hover:bg-gray-50 transition-colors"
+          className="p-1 rounded text-[var(--sand-2)] hover:text-[var(--ink-3)] hover:bg-[var(--cream-2)] transition-colors"
         >
           <X className="h-3 w-3" />
         </button>
@@ -290,7 +290,7 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
       )}
 
       {/* ── Input area ── */}
-      <div className="border-t border-gray-100 p-2.5 shrink-0 bg-white">
+      <div className="border-t border-[var(--cream)] p-2.5 shrink-0 bg-white">
 
         {/* Uploaded file badge */}
         {uploadedFile && (
@@ -306,7 +306,7 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
             </div>
             <button
               onClick={removeUploadedFile}
-              className="p-1 rounded text-gray-400 hover:text-red-500 transition-colors"
+              className="p-1 rounded text-[var(--ink-3)] hover:text-red-500 transition-colors"
               title="Remove uploaded file"
             >
               <X className="h-3 w-3" />
@@ -320,7 +320,7 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading || isLoading}
             title="Upload Excel / CSV"
-            className="h-8 w-8 rounded-lg border border-gray-200 bg-white flex items-center justify-center shrink-0 text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="h-8 w-8 rounded-lg border border-[var(--sand)] bg-white flex items-center justify-center shrink-0 text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:border-[var(--sand-2)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {uploading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -337,10 +337,10 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
             placeholder={isLoading ? 'Thinking...' : uploadedFile ? 'What should I do with this file?' : 'Ask anything...'}
             disabled={isLoading}
             rows={1}
-            className="flex-1 resize-none rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs
-              focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500
-              disabled:opacity-50 disabled:bg-gray-50
-              placeholder:text-gray-300 min-h-[32px] max-h-[100px]"
+            className="flex-1 resize-none rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-xs
+              focus:outline-none focus:ring-1 focus:ring-[var(--navy)] focus:border-[var(--navy)]
+              disabled:opacity-50 disabled:bg-[var(--cream-2)]
+              placeholder:text-[var(--sand-2)] min-h-[32px] max-h-[100px]"
             style={{ height: 'auto' }}
             onInput={(e) => {
               const t = e.target as HTMLTextAreaElement;
@@ -380,13 +380,13 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
     return (
       <div
         className={`shrink-0 bg-white overflow-hidden relative ${
-          open ? 'border-l border-gray-200' : ''
+          open ? 'border-l border-[var(--sand)]' : ''
         } ${panelResizing ? '' : 'transition-[width] duration-200'}`}
         style={{ width: open ? width : 0 }}
       >
         {/* Resize handle — 4px wide for easy grabbing */}
         <div
-          className="absolute left-0 top-0 bottom-0 w-1.5 cursor-col-resize z-10 hover:bg-blue-400/40 active:bg-blue-400/60 transition-colors"
+          className="absolute left-0 top-0 bottom-0 w-1.5 cursor-col-resize z-10 hover:bg-[var(--slate-blue)]/40 active:bg-[var(--slate-blue)]/60 transition-colors"
           onMouseDown={startResize}
         />
         <div className="flex flex-col h-full min-w-0" style={{ width, minWidth: width }}>
@@ -403,7 +403,7 @@ export function CarpPanel({ open, onClose, width, onWidthChange }: CarpPanelProp
         <div className="fixed inset-0 bg-black/20 z-50" onClick={onClose} />
       )}
       <div
-        className={`fixed right-0 top-0 h-full z-50 bg-white border-l border-gray-200 shadow-2xl
+        className={`fixed right-0 top-0 h-full z-50 bg-white border-l border-[var(--sand)] shadow-2xl
           flex flex-col transition-transform duration-300 ease-out
           w-full sm:w-[380px]
           ${open ? 'translate-x-0' : 'translate-x-full'}
@@ -427,7 +427,7 @@ function ConfirmCard({
   return (
     <div className="mx-3 mb-2 p-3 bg-amber-50 border border-amber-200 rounded-xl shrink-0">
       <p className="text-[10px] font-semibold text-amber-700 mb-1.5">Aleza wants to:</p>
-      <p className="text-xs text-gray-800 font-medium mb-3 leading-relaxed">{action.summary}</p>
+      <p className="text-xs text-[var(--ink)] font-medium mb-3 leading-relaxed">{action.summary}</p>
       <div className="flex gap-2">
         <button
           onClick={onYes}
@@ -437,7 +437,7 @@ function ConfirmCard({
         </button>
         <button
           onClick={onNo}
-          className="flex-1 py-1.5 bg-white border border-gray-300 text-gray-700 text-xs font-semibold rounded-lg hover:bg-gray-50 transition-colors"
+          className="flex-1 py-1.5 bg-white border border-[var(--sand-2)] text-[var(--ink-2)] text-xs font-semibold rounded-lg hover:bg-[var(--cream-2)] transition-colors"
         >
           ❌ Cancel
         </button>
@@ -479,18 +479,18 @@ function ThinkingBubble() {
       <div className="h-5 w-5 rounded-md bg-slate-100 flex items-center justify-center shrink-0 mt-0.5">
         <Bot className="h-3 w-3 text-slate-400" />
       </div>
-      <div className="bg-gray-50 rounded-xl rounded-tl-sm px-3 py-2 flex items-center gap-2 min-w-[140px]">
+      <div className="bg-[var(--cream-2)] rounded-xl rounded-tl-sm px-3 py-2 flex items-center gap-2 min-w-[140px]">
         <div className="flex items-end gap-0.5 h-3">
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="w-1 bg-blue-400 rounded-full animate-bounce"
+              className="w-1 bg-[var(--slate-blue)] rounded-full animate-bounce"
               style={{ height: 4 + i * 2, animationDelay: `${i * 120}ms`, animationDuration: '0.8s' }}
             />
           ))}
         </div>
         <span
-          className="text-[11px] text-gray-500 transition-opacity duration-300"
+          className="text-[11px] text-[var(--ink-3)] transition-opacity duration-300"
           style={{ opacity: visible ? 1 : 0 }}
         >
           {THINKING_PHRASES[phraseIdx]}
@@ -561,7 +561,7 @@ function MessageBubble({ message }: { message: CarpMessage }) {
           <div>
             <button
               onClick={() => setToolsOpen(!toolsOpen)}
-              className="flex items-center gap-1 text-[10px] text-gray-400 hover:text-gray-600 transition-colors"
+              className="flex items-center gap-1 text-[10px] text-[var(--ink-3)] hover:text-[var(--ink-2)] transition-colors"
             >
               <Wrench className="h-2.5 w-2.5" />
               <span>
@@ -583,8 +583,8 @@ function MessageBubble({ message }: { message: CarpMessage }) {
 
         {/* Text content */}
         {message.content && (
-          <div className="bg-gray-50 rounded-xl rounded-tl-sm px-3 py-1.5">
-            <p className="text-xs text-gray-700 whitespace-pre-wrap leading-relaxed">
+          <div className="bg-[var(--cream-2)] rounded-xl rounded-tl-sm px-3 py-1.5">
+            <p className="text-xs text-[var(--ink-2)] whitespace-pre-wrap leading-relaxed">
               {message.content}
             </p>
           </div>
@@ -608,10 +608,10 @@ function ToolCallCard({
   const label = toolCall.name.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (
-    <div className="border border-gray-100 rounded-md bg-white text-[10px] overflow-hidden">
-      <div className="px-2 py-1 bg-gray-50/50 flex items-center gap-1.5">
-        <Wrench className="h-2.5 w-2.5 text-gray-300" />
-        <span className="font-medium text-gray-600">{label}</span>
+    <div className="border border-[var(--cream)] rounded-md bg-white text-[10px] overflow-hidden">
+      <div className="px-2 py-1 bg-[var(--cream-2)] flex items-center gap-1.5">
+        <Wrench className="h-2.5 w-2.5 text-[var(--sand-2)]" />
+        <span className="font-medium text-[var(--ink-2)]">{label}</span>
         {result &&
           (result.success ? (
             <Check className="h-2.5 w-2.5 text-emerald-500 ml-auto" />
@@ -631,7 +631,7 @@ function ToolCallCard({
         </div>
       )}
       {result?.success && result.displayType === 'navigation' && (
-        <div className="px-2 py-1 text-blue-600 bg-blue-50/50 flex items-center gap-1">
+        <div className="px-2 py-1 text-[var(--navy)] bg-[var(--cream)]/50 flex items-center gap-1">
           <ArrowRight className="h-2.5 w-2.5" /> Navigated
         </div>
       )}
@@ -670,26 +670,26 @@ function ExcelReadPreview({ data }: { data: Record<string, unknown> }) {
 
   return (
     <div className="px-2 py-1.5 overflow-x-auto">
-      <p className="text-[9px] text-gray-400 mb-1">
+      <p className="text-[9px] text-[var(--ink-3)] mb-1">
         Sheet: {String(data.sheet ?? '')} · {String(data.totalRows ?? '')} rows
         {data.hasMore ? ` (showing first ${String(data.returnedRows)})` : ''}
       </p>
       <table className="text-[9px] border-collapse min-w-full">
         <thead>
-          <tr className="border-b border-gray-100">
+          <tr className="border-b border-[var(--cream)]">
             {headers.slice(0, 6).map((h, i) => (
-              <th key={i} className="text-left px-1 py-0.5 font-semibold text-gray-500 whitespace-nowrap">{h}</th>
+              <th key={i} className="text-left px-1 py-0.5 font-semibold text-[var(--ink-3)] whitespace-nowrap">{h}</th>
             ))}
-            {headers.length > 6 && <th className="text-gray-400 px-1">…</th>}
+            {headers.length > 6 && <th className="text-[var(--ink-3)] px-1">…</th>}
           </tr>
         </thead>
         <tbody>
           {preview.map((row, ri) => (
-            <tr key={ri} className="border-b border-gray-50">
+            <tr key={ri} className="border-b border-[var(--cream-2)]">
               {row.slice(0, 6).map((cell, ci) => (
-                <td key={ci} className="px-1 py-0.5 text-gray-600 whitespace-nowrap max-w-[80px] truncate">{cell}</td>
+                <td key={ci} className="px-1 py-0.5 text-[var(--ink-2)] whitespace-nowrap max-w-[80px] truncate">{cell}</td>
               ))}
-              {row.length > 6 && <td className="text-gray-400 px-1">…</td>}
+              {row.length > 6 && <td className="text-[var(--ink-3)] px-1">…</td>}
             </tr>
           ))}
         </tbody>
@@ -708,8 +708,8 @@ function JournalPreview({ entry }: { entry: Record<string, unknown> }) {
 
   return (
     <div className="px-2 py-1.5 space-y-0.5">
-      <div className="flex items-center justify-between text-[9px] text-gray-400">
-        <span className="font-mono font-bold text-blue-600">
+      <div className="flex items-center justify-between text-[9px] text-[var(--ink-3)]">
+        <span className="font-mono font-bold text-[var(--navy)]">
           {String(entry.entry_code ?? '')}
         </span>
         <span>{String(entry.entry_date ?? '')}</span>
@@ -719,15 +719,15 @@ function JournalPreview({ entry }: { entry: Record<string, unknown> }) {
           <div key={i} className="flex justify-between">
             {Number(line.debit) > 0 ? (
               <>
-                <span className="text-gray-700">{String(line.account_name)} Dr.</span>
-                <span className="font-semibold text-gray-900 tabular-nums">
+                <span className="text-[var(--ink-2)]">{String(line.account_name)} Dr.</span>
+                <span className="font-semibold text-[var(--ink)] tabular-nums">
                   {formatIndianCurrency(Number(line.debit))}
                 </span>
               </>
             ) : (
               <>
-                <span className="text-gray-400 pl-3">To {String(line.account_name)}</span>
-                <span className="font-semibold text-gray-600 tabular-nums">
+                <span className="text-[var(--ink-3)] pl-3">To {String(line.account_name)}</span>
+                <span className="font-semibold text-[var(--ink-2)] tabular-nums">
                   {formatIndianCurrency(Number(line.credit))}
                 </span>
               </>
@@ -736,7 +736,7 @@ function JournalPreview({ entry }: { entry: Record<string, unknown> }) {
         ))}
       </div>
       {entry.narration != null && (
-        <p className="text-[9px] text-gray-400 italic">({String(entry.narration)})</p>
+        <p className="text-[9px] text-[var(--ink-3)] italic">({String(entry.narration)})</p>
       )}
     </div>
   );

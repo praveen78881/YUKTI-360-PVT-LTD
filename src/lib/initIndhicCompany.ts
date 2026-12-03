@@ -11,7 +11,7 @@ import {
 import type { JournalLine } from '@/types/journal';
 import { generateUniqueShortEntryCode } from '@/lib/utils/entryCodeGenerator';
 
-const INDHIC_FLAG_KEY = 'ca_indhic_initialized_v2';
+const INDHIC_FLAG_KEY = 'ca_indhic_initialized_v3';
 const INDHIC_COMPANY_NAME = 'Indhic Software Private Limited';
 
 export function initIndhicCompanyOnce(): void {
@@ -1549,6 +1549,55 @@ export function initIndhicCompanyOnce(): void {
       is_opening: false,
       lines: txLines,
     });
+
+    // 3. Monthly transactions for FY 2026-27 (current FY) so the dashboard shows data
+    const fy2627 = [
+      { date: '2026-04-30', month: 'Apr', rev: 1850000, exp: 1335420 },
+      { date: '2026-05-31', month: 'May', rev: 2100000, exp: 1324795 },
+      { date: '2026-06-30', month: 'Jun', rev: 1750000, exp: 1388610 },
+      { date: '2026-07-31', month: 'Jul', rev: 2400000, exp: 1393185 },
+      { date: '2026-08-31', month: 'Aug', rev: 2650000, exp: 1444430 },
+      { date: '2026-09-30', month: 'Sep', rev: 2200000, exp: 1445500 },
+      { date: '2026-10-31', month: 'Oct', rev: 2800000, exp: 1505115 },
+      { date: '2026-11-23', month: 'Nov', rev: 1900000, exp: 1483790 },
+    ];
+
+    for (let mi = 0; mi < fy2627.length; mi++) {
+      const m = fy2627[mi];
+      const code = generateUniqueShortEntryCode(existingCodes);
+      existingCodes.add(code);
+
+      const lines: JournalLine[] = [
+        // Dr Receivables = Cr Revenue (revenue earned, billed to client)
+        { account_name: 'Intelehealth, Inc', account_group: 'Trade Receivables', nature: 'asset', debit: m.rev, credit: 0 },
+        { account_name: 'Service Charges Received - Out of Country', account_group: 'Revenue from Operations', nature: 'revenue', debit: 0, credit: m.rev },
+        // Dr Expenses = Cr Bank (expenses paid)
+        { account_name: 'Sal - Bharat Shetty', account_group: 'Other Expenses', nature: 'expense', debit: Math.round(m.exp * 0.28), credit: 0 },
+        { account_name: 'Sal - Parimala R Bhat', account_group: 'Other Expenses', nature: 'expense', debit: Math.round(m.exp * 0.19), credit: 0 },
+        { account_name: 'Consultancy Charges', account_group: 'Finance Costs', nature: 'expense', debit: Math.round(m.exp * 0.24), credit: 0 },
+        { account_name: 'Sal - Nutan Mungila', account_group: 'Other Expenses', nature: 'expense', debit: Math.round(m.exp * 0.09), credit: 0 },
+        { account_name: 'Office Maintanance', account_group: 'Other Expenses', nature: 'expense', debit: Math.round(m.exp * 0.03), credit: 0 },
+        { account_name: 'Petrol Charges for Director Car', account_group: 'Other Expenses', nature: 'expense', debit: Math.round(m.exp * 0.01), credit: 0 },
+        { account_name: 'AI Software Charges', account_group: 'Finance Costs', nature: 'expense', debit: Math.round(m.exp * 0.004), credit: 0 },
+        { account_name: 'Food Expenses', account_group: 'Other Expenses', nature: 'expense', debit: m.exp - Math.round(m.exp * 0.28) - Math.round(m.exp * 0.19) - Math.round(m.exp * 0.24) - Math.round(m.exp * 0.09) - Math.round(m.exp * 0.03) - Math.round(m.exp * 0.01) - Math.round(m.exp * 0.004), credit: 0 },
+        { account_name: 'HDFC Bank - Manyata Tech Park Branch', account_group: 'Bank Balances', nature: 'asset', debit: 0, credit: m.exp },
+        // Dr Bank = Cr Receivables (collections from prior month billing)
+        { account_name: 'HDFC Bank - Manyata Tech Park Branch', account_group: 'Bank Balances', nature: 'asset', debit: mi > 0 ? fy2627[mi - 1].rev : 1200000, credit: 0 },
+        { account_name: 'Intelehealth, Inc', account_group: 'Trade Receivables', nature: 'asset', debit: 0, credit: mi > 0 ? fy2627[mi - 1].rev : 1200000 },
+      ];
+
+      createJournalEntry({
+        company_id: companyId,
+        entry_code: code,
+        entry_date: m.date,
+        voucher_type: 'JRN',
+        voucher_number: `JV/2026-27/${String(mi + 1).padStart(3, '0')}`,
+        narration: `Monthly Transactions – ${m.month} 2026`,
+        book_period: 'FY 2026-27',
+        is_opening: false,
+        lines,
+      });
+    }
 
     window.localStorage.setItem(INDHIC_FLAG_KEY, '1');
   } catch (err) {

@@ -27,12 +27,12 @@ export default function CompanyError({ error, reset }: { error: Error & { digest
           </svg>
         </div>
 
-        <h2 className="text-base font-semibold text-gray-800 mb-2">{title}</h2>
-        <p className="text-sm text-gray-500 mb-6 leading-relaxed">{body}</p>
+        <h2 className="text-base font-semibold text-[var(--ink)] mb-2">{title}</h2>
+        <p className="text-sm text-[var(--ink-3)] mb-6 leading-relaxed">{body}</p>
 
         <button
           onClick={() => reset()}
-          className="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+          className="px-5 py-2 bg-[var(--navy)] text-white rounded-lg text-sm font-medium hover:bg-[var(--navy-2)] transition-colors"
         >
           Try again
         </button>

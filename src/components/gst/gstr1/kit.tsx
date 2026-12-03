@@ -14,8 +14,8 @@ import {
 // ── Icon action button (compact, tooltip via title) ─────────────────────────
 type Tone = 'default' | 'primary' | 'danger' | 'success';
 const toneCls: Record<Tone, string> = {
-  default: 'text-gray-400 hover:text-gray-700 hover:bg-gray-100',
-  primary: 'text-blue-600 hover:text-blue-700 hover:bg-blue-50',
+  default: 'text-[var(--ink-3)] hover:text-[var(--ink-2)] hover:bg-[var(--cream)]',
+  primary: 'text-[var(--navy)] hover:text-[var(--navy-2)] hover:bg-[var(--cream)]',
   danger: 'text-red-400 hover:text-red-600 hover:bg-red-50',
   success: 'text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50',
 };
@@ -47,9 +47,9 @@ export function SectionBar({ title, sub, count, actions }: { title: string; sub?
   return (
     <div className="mb-2 flex items-center justify-between gap-3">
       <div className="flex items-baseline gap-2 min-w-0">
-        <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-        {typeof count === 'number' && <span className="rounded-full bg-gray-100 px-1.5 text-[10px] font-semibold text-gray-500">{count}</span>}
-        {sub && <span className="truncate text-[11px] text-gray-400">{sub}</span>}
+        <h3 className="text-sm font-bold text-[var(--ink)]">{title}</h3>
+        {typeof count === 'number' && <span className="rounded-full bg-[var(--cream)] px-1.5 text-[10px] font-semibold text-[var(--ink-3)]">{count}</span>}
+        {sub && <span className="truncate text-[11px] text-[var(--ink-3)]">{sub}</span>}
       </div>
       <div className="flex items-center gap-0.5">{actions}</div>
     </div>
@@ -59,10 +59,10 @@ export function SectionBar({ title, sub, count, actions }: { title: string; sub?
 // ── Compact table cells ──────────────────────────────────────────────────────
 export function Th({ ch, right, w }: { ch?: string; right?: boolean; w?: string }) {
   return <th style={w ? { width: w } : undefined}
-    className={`whitespace-nowrap bg-gray-50 px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-500 ${right ? 'text-right' : 'text-left'}`}>{ch}</th>;
+    className={`whitespace-nowrap bg-[var(--cream-2)] px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-3)] ${right ? 'text-right' : 'text-left'}`}>{ch}</th>;
 }
 export function Td({ children, mono, right, dim }: { children: ReactNode; mono?: boolean; right?: boolean; dim?: boolean }) {
-  return <td className={`border-b border-gray-100 px-2 py-1 text-[13px] ${mono ? 'font-mono tabular-nums' : ''} ${right ? 'text-right' : ''} ${dim ? 'text-gray-400' : 'text-gray-700'}`}>{children}</td>;
+  return <td className={`border-b border-[var(--cream)] px-2 py-1 text-[13px] ${mono ? 'font-mono tabular-nums' : ''} ${right ? 'text-right' : ''} ${dim ? 'text-[var(--ink-3)]' : 'text-[var(--ink-2)]'}`}>{children}</td>;
 }
 
 // ── Slide-over entry drawer ──────────────────────────────────────────────────
@@ -85,16 +85,16 @@ export function EntryDrawer({
       <div onClick={onClose} className={`fixed inset-0 z-40 bg-slate-900/20 transition-opacity duration-200 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} />
       {/* panel */}
       <div className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-          <p className="text-sm font-bold text-gray-900">{title}</p>
+        <div className="flex items-center justify-between border-b border-[var(--cream)] px-4 py-3">
+          <p className="text-sm font-bold text-[var(--ink)]">{title}</p>
           <IconBtn icon={<X className="h-4 w-4" />} title="Close" onClick={onClose} />
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>
-        <div className="flex items-center justify-end gap-2 border-t border-gray-100 bg-gray-50/60 px-4 py-3">
-          <button type="button" onClick={onClose} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50">
+        <div className="flex items-center justify-end gap-2 border-t border-[var(--cream)] bg-[var(--cream-2)]/60 px-4 py-3">
+          <button type="button" onClick={onClose} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--sand)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--cream-2)]">
             <X className="h-3.5 w-3.5" /> Cancel
           </button>
-          <button type="button" onClick={onSave} disabled={!canSave || busy} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+          <button type="button" onClick={onSave} disabled={!canSave || busy} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--navy-2)] disabled:opacity-50">
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />} {saveLabel}
           </button>
         </div>
@@ -107,8 +107,8 @@ export function EntryDrawer({
 export function DrawerGroup({ label, children, cols = 2 }: { label: string; children: ReactNode; cols?: 1 | 2 }) {
   return (
     <div className="mb-4">
-      <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400">
-        <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-500" />{label}
+      <p className="mb-2 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--ink-3)]">
+        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--cream)]0" />{label}
       </p>
       <div className={`grid gap-3 ${cols === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>{children}</div>
     </div>
@@ -119,13 +119,13 @@ export function DrawerGroup({ label, children, cols = 2 }: { label: string; chil
 export function Field({ label, children, hint, full }: { label: string; children: ReactNode; hint?: ReactNode; full?: boolean }) {
   return (
     <div className={full ? 'col-span-2' : ''}>
-      <label className="mb-0.5 block text-[11px] font-medium text-gray-500">{label}</label>
+      <label className="mb-0.5 block text-[11px] font-medium text-[var(--ink-3)]">{label}</label>
       {children}
-      {hint && <p className="mt-0.5 text-[10px] text-gray-400">{hint}</p>}
+      {hint && <p className="mt-0.5 text-[10px] text-[var(--ink-3)]">{hint}</p>}
     </div>
   );
 }
-const inputCls = 'w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100';
+const inputCls = 'w-full rounded-lg border border-[var(--sand)] px-2.5 py-1.5 text-sm focus:border-[var(--navy)] focus:outline-none focus:ring-2 focus:ring-[var(--sand)]';
 export function TextField({ value, onChange, placeholder, mono, right, upper }: { value: string; onChange: (v: string) => void; placeholder?: string; mono?: boolean; right?: boolean; upper?: boolean }) {
   return <input value={value} onChange={(e) => onChange(upper ? e.target.value.toUpperCase() : e.target.value)} placeholder={placeholder}
     className={`${inputCls} ${mono ? 'font-mono' : ''} ${right ? 'text-right' : ''}`} />;

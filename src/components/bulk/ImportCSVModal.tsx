@@ -50,12 +50,12 @@ export function ImportCSVModal({ companyId, fy, onSuccess, onClose }: Props) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div className="ca-modal-panel bg-white rounded-xl shadow-2xl w-full max-w-md">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--sand)]">
           <div>
-            <h2 className="font-semibold text-gray-900">Import Bank Statement</h2>
-            <p className="text-xs text-gray-500 mt-0.5">FY {fy} · CSV / Excel format</p>
+            <h2 className="font-semibold text-[var(--ink)]">Import Bank Statement</h2>
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">FY {fy} · CSV / Excel format</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <button onClick={onClose} className="text-[var(--ink-3)] hover:text-[var(--ink-2)]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -70,8 +70,8 @@ export function ImportCSVModal({ companyId, fy, onSuccess, onClose }: Props) {
                 onClick={() => inputRef.current?.click()}
                 className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
                   file
-                    ? 'border-blue-400 bg-blue-50'
-                    : 'border-gray-300 hover:border-blue-400 hover:bg-blue-50'
+                    ? 'border-[var(--navy)] bg-[var(--cream)]'
+                    : 'border-[var(--sand-2)] hover:border-[var(--navy)] hover:bg-[var(--cream)]'
                 }`}
               >
                 <input
@@ -83,26 +83,26 @@ export function ImportCSVModal({ companyId, fy, onSuccess, onClose }: Props) {
                 />
                 {file ? (
                   <>
-                    <FileSpreadsheet className="h-8 w-8 text-blue-500 mx-auto mb-2" />
-                    <p className="text-sm font-medium text-blue-700">{file.name}</p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <FileSpreadsheet className="h-8 w-8 text-[var(--navy)] mx-auto mb-2" />
+                    <p className="text-sm font-medium text-[var(--navy-2)]">{file.name}</p>
+                    <p className="text-xs text-[var(--ink-3)] mt-1">
                       {(file.size / 1024).toFixed(0)} KB · Click to change
                     </p>
                   </>
                 ) : (
                   <>
-                    <Upload className="h-8 w-8 text-gray-300 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">
+                    <Upload className="h-8 w-8 text-[var(--sand-2)] mx-auto mb-2" />
+                    <p className="text-sm text-[var(--ink-3)]">
                       Drop your bank statement here, or click to browse
                     </p>
-                    <p className="text-xs text-gray-400 mt-1">Supports .csv, .xlsx, .xls</p>
+                    <p className="text-xs text-[var(--ink-3)] mt-1">Supports .csv, .xlsx, .xls</p>
                   </>
                 )}
               </div>
 
               {/* Format hint */}
-              <div className="text-xs text-gray-500 bg-gray-50 rounded-md px-3 py-2 space-y-0.5">
-                <p className="font-medium text-gray-600 mb-1">Supported column names:</p>
+              <div className="text-xs text-[var(--ink-3)] bg-[var(--cream-2)] rounded-md px-3 py-2 space-y-0.5">
+                <p className="font-medium text-[var(--ink-2)] mb-1">Supported column names:</p>
                 <p>Date: <span className="font-mono">Date, Txn Date, Value Date, Posting Date</span></p>
                 <p>Narration: <span className="font-mono">Narration, Description, Particulars, Remarks</span></p>
                 <p>Debit: <span className="font-mono">Debit, Withdrawal, Dr Amount, Payment</span></p>
@@ -121,14 +121,14 @@ export function ImportCSVModal({ companyId, fy, onSuccess, onClose }: Props) {
               <div className="flex gap-2">
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors"
+                  className="flex-1 px-4 py-2 text-sm text-[var(--ink-2)] hover:bg-[var(--cream)] rounded-md transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   disabled={!file || loading}
                   onClick={handleImport}
-                  className="flex-1 px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-40 transition-colors font-medium flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-2 text-sm bg-[var(--navy)] text-white rounded-md hover:bg-[var(--navy-2)] disabled:opacity-40 transition-colors font-medium flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -168,23 +168,23 @@ export function ImportCSVModal({ companyId, fy, onSuccess, onClose }: Props) {
               )}
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-gray-50 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-500 mb-1">Total Payments</p>
-                  <p className="font-semibold text-gray-800">{fmt(result.totalPayments)}</p>
+                <div className="bg-[var(--cream-2)] rounded-lg p-3 text-center">
+                  <p className="text-xs text-[var(--ink-3)] mb-1">Total Payments</p>
+                  <p className="font-semibold text-[var(--ink)]">{fmt(result.totalPayments)}</p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-3 text-center">
-                  <p className="text-xs text-gray-500 mb-1">Total Receipts</p>
-                  <p className="font-semibold text-gray-800">{fmt(result.totalReceipts)}</p>
+                <div className="bg-[var(--cream-2)] rounded-lg p-3 text-center">
+                  <p className="text-xs text-[var(--ink-3)] mb-1">Total Receipts</p>
+                  <p className="font-semibold text-[var(--ink)]">{fmt(result.totalReceipts)}</p>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-500 text-center">
+              <p className="text-xs text-[var(--ink-3)] text-center">
                 All rows are in suspense. Use the workspace below to classify them.
               </p>
 
               <button
                 onClick={() => onSuccess(result)}
-                className="w-full px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors font-medium"
+                className="w-full px-4 py-2 text-sm bg-[var(--navy)] text-white rounded-md hover:bg-[var(--navy-2)] transition-colors font-medium"
               >
                 Open Workspace
               </button>

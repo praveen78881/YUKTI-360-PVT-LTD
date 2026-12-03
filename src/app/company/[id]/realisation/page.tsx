@@ -3,7 +3,6 @@
 import { useState, useMemo } from 'react';
 import { useCompany } from '@/hooks/useCompany';
 import { useJournalEntries } from '@/hooks/useJournalEntries';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { TAccountFormat } from '@/components/formats/TAccountFormat';
 import { DateRangeFilter } from '@/components/export/DateRangeFilter';
 import { ExportButtons } from '@/components/export/ExportButtons';
@@ -41,7 +40,7 @@ export default function RealisationPage() {
   }, [entries]);
 
   if (companyLoading || !company) {
-    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>;
+    return <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   const entityLabel = ENTITY_TYPES[company.entity_type as EntityType]?.label || company.entity_type;
@@ -90,12 +89,12 @@ export default function RealisationPage() {
 
   return (
     <div>
-      <PageHeader title="Realisation Account" description="Dissolution of partnership firm">
-        <div className="flex flex-col gap-2 items-end">
+      <div className="flex items-center justify-end gap-2 mb-4">
+        <div className="hidden">
           <DateRangeFilter fromDate={fromDate} toDate={toDate} onDateChange={(f, t) => { setFromDate(f); setToDate(t); }} />
-          <ExportButtons title="Realisation Account" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
         </div>
-      </PageHeader>
+        <ExportButtons title="Realisation Account" companyName={company.name} entityType={entityLabel} dateRange={`${fromDate} to ${toDate}`} columns={exportColumns} data={exportData} />
+      </div>
 
       {!loading && realisationLedger && (
         <div className={`${
@@ -103,7 +102,7 @@ export default function RealisationPage() {
             ? 'tally-ok'
             : crItems.find(i => i.name.includes('Loss'))
             ? 'tally-err'
-            : 'mb-4 px-4 py-2 rounded-xl text-sm font-medium bg-blue-50 text-blue-700 border border-blue-200'
+            : 'mb-4 px-4 py-2 rounded-xl text-sm font-medium bg-[var(--cream)] text-[var(--navy-2)] border border-[var(--sand)]'
         }`}>
           {drItems.find(i => i.name.includes('Profit'))
             ? `Profit on Realisation: ${formatIndianCurrency(drItems.find(i => i.name.includes('Profit'))!.amount)}`
@@ -114,11 +113,11 @@ export default function RealisationPage() {
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" /></div>
+        <div className="flex items-center justify-center py-16"><div className="h-6 w-6 border-2 border-[var(--navy)] border-t-transparent rounded-full animate-spin" /></div>
       ) : !realisationLedger || (drItems.length === 0 && crItems.length === 0) ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
-          <p className="text-sm text-gray-400">No realisation entries found. Create journal entries with a Realisation Account to see this statement.</p>
-          <p className="text-xs text-gray-400 mt-2">Realisation Account is prepared on dissolution of the firm — all assets transferred at book value, liabilities assumed, and actual realisation amounts recorded.</p>
+        <div className="bg-white border border-[var(--sand)] rounded-xl p-12 text-center">
+          <p className="text-sm text-[var(--ink-3)]">No realisation entries found. Create journal entries with a Realisation Account to see this statement.</p>
+          <p className="text-xs text-[var(--ink-3)] mt-2">Realisation Account is prepared on dissolution of the firm — all assets transferred at book value, liabilities assumed, and actual realisation amounts recorded.</p>
         </div>
       ) : (
         <TAccountFormat

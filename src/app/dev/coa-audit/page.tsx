@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { MASTER_COA, type MasterAccount } from '@/lib/masterCOA';
 
 type Issue =
@@ -51,19 +50,15 @@ export default function CoaAuditPage() {
 
   return (
     <div>
-      <PageHeader
-        title="COA Audit (Master)"
-        description="Checks that every MASTER_COA account is rooted and unique (case-insensitive)."
-      />
 
-      <div className="bg-white border border-gray-200 rounded-xl p-4">
+      <div className="bg-white border border-[var(--sand)] rounded-xl p-4">
         <div className="flex flex-wrap items-center gap-6">
           <div>
-            <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Total accounts</p>
-            <p className="text-lg font-bold text-gray-900">{result.total}</p>
+            <p className="text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Total accounts</p>
+            <p className="text-lg font-bold text-[var(--ink)]">{result.total}</p>
           </div>
           <div>
-            <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Issues</p>
+            <p className="text-[11px] font-bold text-[var(--navy)] uppercase tracking-wider">Issues</p>
             <p className={`text-lg font-bold ${result.issues.length === 0 ? 'text-green-700' : 'text-red-700'}`}>
               {result.issues.length}
             </p>
@@ -77,22 +72,22 @@ export default function CoaAuditPage() {
           case-insensitive duplicate names.
         </div>
       ) : (
-        <div className="mt-4 bg-white border border-gray-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-gray-200">
-            <p className="text-sm font-bold text-gray-900">Flagged items</p>
-            <p className="text-xs text-gray-500 mt-0.5">Fix the underlying COA data if any are unexpected.</p>
+        <div className="mt-4 bg-white border border-[var(--sand)] rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-[var(--sand)]">
+            <p className="text-sm font-bold text-[var(--ink)]">Flagged items</p>
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">Fix the underlying COA data if any are unexpected.</p>
           </div>
           <div className="overflow-auto">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 border-b border-gray-200">
+              <thead className="bg-[rgba(23,69,127,0.07)] border-b border-[var(--sand)]">
                 <tr>
-                  <th className="text-left px-3 py-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                  <th className="text-left px-3 py-2 text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider">
                     Issue
                   </th>
-                  <th className="text-left px-3 py-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                  <th className="text-left px-3 py-2 text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider">
                     Account
                   </th>
-                  <th className="text-left px-3 py-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                  <th className="text-left px-3 py-2 text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider">
                     Root
                   </th>
                 </tr>
@@ -101,20 +96,20 @@ export default function CoaAuditPage() {
                 {result.issues.map((it, idx) => {
                   if (it.kind === 'duplicate_name_case_insensitive') {
                     return (
-                      <tr key={idx} className="border-b border-gray-100">
+                      <tr key={idx} className="border-b border-[var(--cream)]">
                         <td className="px-3 py-2 text-red-700 font-semibold">Duplicate (case-insensitive)</td>
                         <td className="px-3 py-2 font-mono text-xs">{it.names.join(' | ')}</td>
-                        <td className="px-3 py-2 text-xs text-gray-500">key: {it.canonical}</td>
+                        <td className="px-3 py-2 text-xs text-[var(--ink-3)]">key: {it.canonical}</td>
                       </tr>
                     );
                   }
 
                   const a = it.account;
                   return (
-                    <tr key={idx} className="border-b border-gray-100">
+                    <tr key={idx} className="border-b border-[var(--cream)]">
                       <td className="px-3 py-2 text-red-700 font-semibold">{it.kind}</td>
                       <td className="px-3 py-2">{a.name}</td>
-                      <td className="px-3 py-2 text-xs text-gray-600">
+                      <td className="px-3 py-2 text-xs text-[var(--ink-2)]">
                         {a.primaryGroup || '—'} / {a.subGroup || '—'} / {a.nature || '—'}
                       </td>
                     </tr>
